@@ -1,0 +1,84 @@
+{
+ "images": [
+  {
+   "type": "cover",
+   "name": "cover",
+   "eyebrow": "AI Employee roles · Answering service",
+   "title": "The *AI answering service*, after hours",
+   "sub": "Complete messages, routine bookings, and a written ladder for the calls that can't wait.",
+   "avatar": "ai-receptionist",
+   "series": "The AI Employee · unhired.io"
+  },
+  {
+   "type": "breakdown",
+   "name": "duties",
+   "title": "After-hours calls, *type by type*",
+   "rows": [
+    ["Hours, directions, services", "Answers from your own information on the first ring.", "alone"],
+    ["Bookings and changes", "Books, moves or cancels in your calendar, inside your rules.", "alone"],
+    ["Messages for the morning", "Asks your team's questions so the message is complete, then sorts it by urgency.", "alone"],
+    ["Calls on your urgent list", "Runs the screening questions and starts the escalation ladder.", "reports"],
+    ["Advice, refunds, disputes", "Takes the details and queues them for the right person. Makes no promises.", "asks"],
+    ["Emergencies", "Gives your written emergency instructions first, then pages the on-call person.", "asks"]
+   ]
+  },
+  {
+   "type": "flow",
+   "name": "escalation",
+   "title": "The *escalation ladder*",
+   "steps": [
+    ["Screen the call", "Ask the questions written for this call type and compare the answers to the urgent list."],
+    ["Emergency instructions first", "If it's a real emergency, tell the caller what to do right now, such as leave and call 911."],
+    ["Page the on-call person", "Read tonight's rota and call, text or page whoever is on."],
+    ["Wait, then retry", "No answer after the set number of minutes? Try again."],
+    ["Go to the backup", "Still nobody? Move to the backup person on the rota."],
+    ["Tell the caller, log every step", "The caller hears what happens next. The manager sees every step with a time."]
+   ]
+  },
+  {
+   "type": "table",
+   "name": "by-industry",
+   "title": "What it handles, *by business*",
+   "head": ["Business", "Urgent list includes", "It hands to a person"],
+   "rows": [
+    ["Property manager", "Water leaks, no heat, gas smell, lockouts", "Rent disputes, lease questions"],
+    ["Vet clinic", "Toxins, breathing trouble, injuries", "Whether a symptom is serious"],
+    ["Law firm", "Arrests, deadlines inside 48 hours", "Whether someone has a case"],
+    ["Dental office", "Swelling, trauma, uncontrolled bleeding", "Treatment advice"],
+    ["Online store", "Order sent to the wrong address", "Refunds outside policy"]
+   ],
+   "source": "Examples. Every business writes its own urgent list."
+  },
+  {
+   "type": "timeline",
+   "name": "night-shift",
+   "eyebrow": "A night on shift",
+   "title": "A night at a *property manager*",
+   "avatar": "ai-receptionist",
+   "role": "AI answering service",
+   "roleSub": "Reports to the property manager",
+   "rows": [
+    ["6:20 pm", "A tenant asks how to get a visitor parking pass. It sends the form link by text."],
+    ["8:45 pm", "A prospective tenant asks to see a two-bedroom. It books a Thursday showing."],
+    ["10:05 pm", "A noise complaint. It takes the unit numbers and details for the morning queue."],
+    ["11:15 pm", "Water coming through a ceiling. It tells the tenant where the shut-off is and pages the on-call manager.", "you"],
+    ["11:24 pm", "No answer yet. It pages again, reaches the manager and tells the tenant a plumber is booked."],
+    ["2:40 am", "A caller asks for a person about a rent dispute. It takes the message and flags it.", "you"],
+    ["8:00 am", "Sends the manager a log of every call, page and booking from the night."]
+   ],
+   "source": "Example night"
+  },
+  {
+   "type": "stats",
+   "name": "the-numbers",
+   "eyebrow": "The numbers",
+   "title": "What the job *costs*",
+   "items": [
+    ["$38,630", "US median yearly wage, switchboard and answering service operators"],
+    ["$18.57", "Median hourly wage"],
+    ["40 hrs", "Covered by one full-time person, out of 168 hours in a week"]
+   ],
+   "source": "Source: US Bureau of Labor Statistics 2025 wage data, via O*NET"
+  }
+ ]
+}

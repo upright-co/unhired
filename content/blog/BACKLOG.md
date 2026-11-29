@@ -55,7 +55,7 @@ Every article must work for small and medium businesses across industries, never
 
 ## Added 2026-11-28 (backlog had run out again)
 - [x] AI Accounts Payable clerk: bills in, coded, approved and paid on time (keyword: AI accounts payable) → ai-accounts-payable
-- [ ] AI Answering Service: after-hours calls, messages and urgent hand-offs (keyword: AI answering service)
+- [x] AI Answering Service: after-hours calls, messages and urgent hand-offs (keyword: AI answering service) → ai-answering-service
 - [ ] AI Collections assistant: overdue accounts, reminders and payment plans (keyword: AI collections)
 - [ ] AI Employees for nonprofits: donors, volunteers and admin (keyword: AI for nonprofits)
 - [ ] AI Employees for logistics and distribution companies (keyword: AI for logistics companies)

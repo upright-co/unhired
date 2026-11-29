@@ -1,0 +1,161 @@
+<!doctype html><html><head><meta charset="utf-8">
+<title>AI Answering Service: the escalation ladder</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=block" rel="stylesheet">
+<!-- Animated LinkedIn post, 1080x1350 (4:5), seamless loop of DURATION seconds.
+     Layout: step ladder climbing bottom-left to top-right. Background: light paper with ink lines.
+     Open in a browser to watch it live. scripts/render-animation.mjs renders it to MP4. -->
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#F6F3EE}
+.b{position:relative;width:1080px;height:1350px;overflow:hidden;background:#F6F3EE;color:#09070F;font-family:'DM Sans',sans-serif}
+.lines{position:absolute;inset:0;background-image:linear-gradient(to bottom,rgba(9,7,15,.065) 1px,transparent 1px);background-size:100% 54px;background-position:0 26px}
+.margin{position:absolute;top:0;bottom:0;left:30px;width:2px;background:rgba(246,86,99,.35)}
+.head{position:absolute;left:44px;right:44px;top:42px;display:flex;align-items:center;justify-content:space-between}
+.head img{height:24px;opacity:.7;display:block}
+.tag{font:600 15px 'JetBrains Mono',monospace;letter-spacing:.16em;color:#9452F2;border:1.5px solid rgba(148,82,242,.5);border-radius:999px;padding:10px 20px;background:#F6F3EE}
+.stage{position:absolute;inset:0}
+
+/* incoming call */
+.call{position:absolute;left:44px;right:44px;top:108px;height:156px;border-radius:24px;background:#09070F;color:#fff;display:flex;align-items:center;padding:0 34px;gap:26px;overflow:hidden}
+.ph{position:relative;width:76px;height:76px;flex:none}
+.ph .dot{position:absolute;inset:14px;border-radius:50%;background:linear-gradient(135deg,#F65663,#9452F2)}
+.ph .dot svg{position:absolute;left:12px;top:12px;width:24px;height:24px}
+.ph .wave{position:absolute;inset:0;border-radius:50%;border:2px solid #F65663}
+.cw{flex:1;min-width:0}
+.cl{font:600 14px 'JetBrains Mono',monospace;letter-spacing:.16em;color:#FF8A94}
+.cq{margin-top:10px;font:600 30px/1.2 'Sora';letter-spacing:-.8px;white-space:nowrap}
+.caret{display:inline-block;width:3px;height:28px;background:#F65663;vertical-align:-4px;margin-left:3px}
+.clk{flex:none;text-align:right}
+.clk b{display:block;font:600 46px/1 'JetBrains Mono',monospace;letter-spacing:-1px}
+.clk span{display:block;margin-top:8px;font:500 13px 'JetBrains Mono',monospace;letter-spacing:.16em;color:rgba(255,255,255,.55)}
+
+/* ladder */
+svg.rail{position:absolute;left:0;top:0;width:1080px;height:1350px;overflow:visible}
+.step{position:absolute;width:604px;height:118px;border-radius:20px;background:#fff;border:2px solid rgba(9,7,15,.12);padding:16px 22px 0 84px}
+.num{position:absolute;left:20px;top:22px;width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font:600 18px 'JetBrains Mono',monospace;background:#EFEAF6;color:rgba(9,7,15,.45)}
+.st{display:flex;align-items:center;gap:10px}
+.st .n{font:700 23px 'Sora';letter-spacing:-.6px;color:rgba(9,7,15,.45);white-space:nowrap}
+.st .tm{margin-left:auto;font:600 14px 'JetBrains Mono',monospace;color:rgba(9,7,15,.35)}
+.badge{position:absolute;right:20px;bottom:16px;font:600 12px 'JetBrains Mono',monospace;letter-spacing:.12em;padding:5px 10px;border-radius:8px;border:1.5px solid rgba(9,7,15,.15);color:rgba(9,7,15,.35)}
+.d{margin-top:8px;font:400 19px/1.3 'DM Sans';color:rgba(9,7,15,.35);white-space:nowrap;padding-right:120px}
+.d .caret{height:18px;width:2px;vertical-align:-3px}
+.token{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#F65663;border:5px solid #fff;box-shadow:0 0 0 2px #F65663}
+
+/* headline at the bottom */
+h1{position:absolute;left:44px;right:44px;top:1052px;font:700 74px/1.0 'Sora',sans-serif;letter-spacing:-3px}
+h1 span{background:linear-gradient(90deg,#F65663,#9452F2);-webkit-background-clip:text;color:transparent}
+.sub{position:absolute;left:46px;right:44px;top:1214px;font:400 24px/1.4 'DM Sans';color:rgba(9,7,15,.7)}
+.sub b{font-weight:600;color:#09070F}
+.foot{position:absolute;left:44px;right:44px;bottom:30px;display:flex;justify-content:space-between;font:500 15px 'JetBrains Mono',monospace;letter-spacing:.08em;color:rgba(9,7,15,.45)}
+</style></head><body><div class="b">
+<div class="lines"></div><div class="margin"></div>
+<div class="head"><img src="../../public/unhired-logo.png" alt="Unhired"><div class="tag">AFTER HOURS · URGENT CALL</div></div>
+
+<div class="stage" id="stage">
+ <div class="call">
+  <div class="ph"><div class="wave" id="wave"></div><div class="dot"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></div></div>
+  <div class="cw"><div class="cl" id="cl">INCOMING · TENANT, UNIT 4B</div><div class="cq" id="cq"></div></div>
+  <div class="clk"><b id="clock">11:15</b><span>PM · OFFICE CLOSED</span></div>
+ </div>
+ <svg class="rail" id="svg"><path id="path" fill="none" stroke="url(#gr)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <defs><linearGradient id="gr" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#F65663"/><stop offset="1" stop-color="#9452F2"/></linearGradient></defs></svg>
+ <div id="ladder"></div>
+ <div class="token" id="token"></div>
+</div>
+
+<h1>Who gets the<br><span>11:15 pm call</span></h1>
+<p class="sub">An AI answering service follows a <b>written escalation ladder</b> for urgent calls.</p>
+<div class="foot"><span>Example urgent call at a property manager</span><span>unhired.io</span></div>
+</div>
+
+<script>
+window.DURATION=20;
+const Q='"Water is coming through my ceiling."';
+const S=[
+ {n:'Screen the call',d:'Water leak is on the urgent list',tm:'11:15',m:0,b:'✓ URGENT',k:'c'},
+ {n:'Emergency instructions',d:'Shut-off valve is under the sink',tm:'11:16',m:1,b:'✓ DONE',k:'c'},
+ {n:'Page the on-call manager',d:'Read tonight\'s rota, paged',tm:'11:17',m:2,b:'NO ANSWER',k:'x'},
+ {n:'Wait 7 minutes, page again',d:'Manager answers, books a plumber',tm:'11:24',m:9,b:'✓ ANSWERED',k:'v'},
+ {n:'Tell the tenant, log it',d:'Every step saved with a time',tm:'11:26',m:11,b:'✓ LOGGED',k:'c'},
+];
+const T=window.DURATION, START=2.4, STEP=2.55, RUN=2.0;
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+// geometry: step 0 at the bottom left, climbing to the top right
+const X=i=>44+i*96, Y=i=>876-i*142, W=604, H=118;
+S.forEach((s,i)=>{const el=document.createElement('div');el.className='step';el.id='s'+i;
+ el.style.left=X(i)+'px';el.style.top=Y(i)+'px';
+ el.innerHTML=`<div class="num">0${i+1}</div><div class="st"><span class="n">${s.n}</span><span class="tm">${s.tm} PM</span></div><div class="d"></div><div class="badge">WAITING</div>`;
+ $('ladder').appendChild(el);});
+// staircase line under the cards: tread under each step, riser up to the next
+const pts=[];S.forEach((s,i)=>{const yb=Y(i)+H+12;pts.push([X(i)-8,yb]);pts.push([X(i)+96-8,yb]);if(i<S.length-1)pts.push([X(i)+96-8,Y(i+1)+H+12]);});
+pts.push([X(S.length-1)+W,Y(S.length-1)+H+12]);
+$('path').setAttribute('d','M'+pts.map(p=>p.join(' ')).join(' L'));
+const segLen=[];let total=0;for(let i=1;i<pts.length;i++){const l=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);segLen.push(l);total+=l;}
+$('path').style.strokeDasharray=total;
+// length along the path to reach step i's tread start
+const lenTo=i=>{let idx=i*3,l=0;for(let j=0;j<idx&&j<segLen.length;j++)l+=segLen[j];return l;};
+const at=len=>{let l=0;for(let j=0;j<segLen.length;j++){if(l+segLen[j]>=len){const k=(len-l)/segLen[j];return [pts[j][0]+(pts[j+1][0]-pts[j][0])*k,pts[j][1]+(pts[j+1][1]-pts[j][1])*k];}l+=segLen[j];}return pts[pts.length-1];};
+const COL={c:'246,86,99',v:'148,82,242',x:'246,86,99'};
+
+window.render=function(tt){
+ let t=((tt%T)+T)%T, op=1;
+ const fo=T-1.2;
+ if(t>=fo&&t<fo+.5)op=1-ease((t-fo)/.5);
+ if(t>=fo+.5){op=ease(clamp((t-fo-.5)/.7));t=0;}
+ $('stage').style.opacity=op;
+
+ // incoming call types in
+ const qn=Math.round(Q.length*clamp((t-.3)/1.6));
+ $('cq').innerHTML=Q.slice(0,qn)+(t<2.3?'<span class="caret" style="opacity:'+(Math.floor(t*4)%2?0:1)+'"></span>':'');
+ const ring=t<START;const wk=(t*1.4)%1;
+ $('wave').style.transform=`scale(${1+.35*wk})`;$('wave').style.opacity=ring?(1-wk):0;
+ $('cl').textContent=ring?'INCOMING · TENANT, UNIT 4B':'ON THE LINE · TENANT, UNIT 4B';
+
+ let active=-1,done=0;
+ S.forEach((s,i)=>{const st=START+i*STEP;if(t>=st&&t<st+RUN)active=i;if(t>=st+RUN)done++;});
+
+ S.forEach((s,i)=>{
+  const st=START+i*STEP,p=clamp((t-st)/RUN),run=i===active,dn=t>=st+RUN;
+  const el=$('s'+i),num=el.querySelector('.num'),n=el.querySelector('.n'),d=el.querySelector('.d'),b=el.querySelector('.badge'),tm=el.querySelector('.tm');
+  const c=COL[s.k];
+  const pop=run?ease(clamp((t-st)/.3)):0;
+  el.style.transform=`translateY(${-6*pop}px)`;
+  if(run){el.style.borderColor=`rgba(${c},.9)`;el.style.boxShadow=`0 18px 40px -16px rgba(${c},.55)`;el.style.background='#fff';}
+  else if(dn){el.style.borderColor=s.k==='v'?'rgba(148,82,242,.55)':'rgba(9,7,15,.22)';el.style.boxShadow='none';el.style.background='#fff';}
+  else {el.style.borderColor='rgba(9,7,15,.1)';el.style.boxShadow='none';el.style.background='rgba(255,255,255,.6)';}
+  num.style.background=run?`rgb(${c})`:(dn?'#09070F':'#EFEAF6');
+  num.style.color=(run||dn)?'#fff':'rgba(9,7,15,.4)';
+  n.style.color=(run||dn)?'#09070F':'rgba(9,7,15,.38)';
+  tm.style.color=run?`rgb(${c})`:(dn?'rgba(9,7,15,.6)':'rgba(9,7,15,.3)');
+  if(run){const k=Math.round(s.d.length*clamp(p*1.4));d.innerHTML=s.d.slice(0,k)+'<span class="caret" style="opacity:'+(Math.floor(t*4)%2?0:1)+'"></span>';d.style.color='rgba(9,7,15,.85)';}
+  else {d.textContent=s.d;d.style.color=dn?'rgba(9,7,15,.7)':'rgba(9,7,15,.28)';}
+  if(run){b.textContent=s.k==='x'?'● PAGING':'● ON IT';b.style.color=`rgb(${c})`;b.style.borderColor=`rgba(${c},.6)`;b.style.background=`rgba(${c},.08)`;}
+  else if(dn){b.textContent=s.b;const cc=s.k==='x'?'246,86,99':(s.k==='v'?'148,82,242':'9,7,15');b.style.color=`rgb(${cc})`;b.style.borderColor=`rgba(${cc},.45)`;b.style.background=`rgba(${cc},.07)`;}
+  else {b.textContent='WAITING';b.style.color='rgba(9,7,15,.3)';b.style.borderColor='rgba(9,7,15,.12)';b.style.background='transparent';}
+ });
+
+ // staircase line and token climb
+ let len;
+ if(active>=0){const st=START+active*STEP;const from=active>0?lenTo(active-1)+96:0;const to=lenTo(active)+96;len=from+(to-from)*ease(clamp((t-st)/.7));}
+ else if(done>0){len=done===S.length?total:lenTo(done-1)+96;}
+ else len=0;
+ $('path').style.strokeDashoffset=total-len;
+ const [tx,ty]=at(Math.max(len,0.01));
+ $('token').style.left=tx+'px';$('token').style.top=ty+'px';
+ $('token').style.opacity=t>START-.3?1:clamp((t-(START-.6))/.3);
+ $('token').style.transform=`scale(${1+.12*Math.sin(t*6)})`;
+
+ // clock runs to the active step's time
+ let m=0;
+ if(active>=0){const a=S[active].m,b=active>0?S[active-1].m:0;m=b+(a-b)*ease(clamp((t-(START+active*STEP))/.8));}
+ else if(done>0)m=S[done-1].m;
+ $('clock').textContent='11:'+String(15+Math.round(m)).padStart(2,'0');
+};
+
+window.ready=document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))));
+if(!location.search.includes('capture')){const t0=performance.now();window.ready.then(()=>{const loop=()=>{render((performance.now()-t0)/1000);requestAnimationFrame(loop)};loop();});}
+else render(0);
+</script>
+</body></html>
