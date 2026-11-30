@@ -1,0 +1,89 @@
+{
+ "images": [
+  {
+   "type": "cover",
+   "name": "cover",
+   "eyebrow": "AI Employee roles · Collections",
+   "title": "The *AI collections* assistant",
+   "sub": "Overdue accounts worked every day, promises to pay followed up, payment plans run to the letter, and the calls that stay with a person.",
+   "avatar": "ai-bookkeeper",
+   "series": "The AI Employee · unhired.io"
+  },
+  {
+   "type": "breakdown",
+   "name": "duties",
+   "title": "Collections, *duty by duty*",
+   "rows": [
+    ["Working the overdue list", "Checks overnight payments, then contacts today's accounts on your written schedule.", "alone"],
+    ["Promises to pay", "Logs the date and amount, pauses reminders, checks the morning after.", "alone"],
+    ["Payment plans", "Offers plans inside your written policy. Reminds before each payment, matches each one.", "reports"],
+    ["Failed card payments", "Retries on a schedule and sends a link to update the card.", "alone"],
+    ["Disputes and hardship", "Stops every message on the account and hands it over the same day.", "asks"],
+    ["Agency or write-off", "Builds the file with every contact and promise. A person decides.", "asks"]
+   ]
+  },
+  {
+   "type": "flow",
+   "name": "promise",
+   "title": "How a *promise to pay* is tracked",
+   "steps": [
+    ["The customer replies", "\"We'll pay the $2,400 on the 15th.\""],
+    ["The promise is logged", "Date, amount and who made it. Reminders on the account pause."],
+    ["The morning of the 16th", "It checks the bank feed and the payment processor."],
+    ["Paid", "The payment is matched and the account closes."],
+    ["Not paid", "A short note goes out the same morning asking for a new date."],
+    ["A second missed promise", "The account goes to a person with both promises and their dates."]
+   ]
+  },
+  {
+   "type": "quote",
+   "name": "quote",
+   "text": "Collections is mostly *memory and timing*. The conversations that need judgment are where an AI Employee has to stop.",
+   "by": "Brandon Upright"
+  },
+  {
+   "type": "timeline",
+   "name": "monday",
+   "title": "A Monday at a *four-clinic physio group*",
+   "avatar": "ai-bookkeeper",
+   "role": "AI Employee, collections",
+   "roleSub": "Reports to the billing manager",
+   "rows": [
+    ["6:45 am", "Matches 14 weekend payments. Two plan instalments arrived on time."],
+    ["8:00 am", "Texts 31 patients with balances under $150 a payment link."],
+    ["9:10 am", "A promised payment of $640 didn't arrive on Friday. Second miss.", "you"],
+    ["10:25 am", "Retries six declined cards. Four go through."],
+    ["11:40 am", "A patient replies that they just lost their job. Messages stop.", "you"],
+    ["2:15 pm", "Sends plan reminders for payments due Thursday."],
+    ["3:30 pm", "One account reaches the end of its schedule. File built.", "you"]
+   ],
+   "source": "Example day"
+  },
+  {
+   "type": "cost",
+   "name": "cost",
+   "eyebrow": "The cost",
+   "title": "What a collections seat *costs*",
+   "suffix": " / yr",
+   "highlight": null,
+   "rows": [
+    ["Bill and account collectors, US median", 47030, "$22.61 an hour, May 2025."],
+    ["With benefits and payroll taxes", 67200, "Wages are about 70% of compensation."]
+   ],
+   "source": "Source: US Bureau of Labor Statistics, Occupational Outlook Handbook (May 2025) and ECEC"
+  },
+  {
+   "type": "flow",
+   "name": "setup",
+   "title": "How an AI collections assistant *is set up*",
+   "steps": [
+    ["Write the contact schedule", "Who gets contacted when, by email or text, and the day it stops."],
+    ["Write the plan policy", "Who can get a plan, on what balance, for how long, and what a missed payment means."],
+    ["Check the wording", "Have whoever advises you read every message against the rules that apply."],
+    ["Connect with limited access", "Billing system, payment processor, bank feed. No power to write off or settle."],
+    ["Name the people", "Who takes disputes, hardship, plans outside policy and agency decisions."],
+    ["Shadow for two or three weeks", "It drafts every message and logs every promise while a person approves each one."]
+   ]
+  }
+ ]
+}
