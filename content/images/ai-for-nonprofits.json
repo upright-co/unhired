@@ -1,0 +1,100 @@
+{
+ "images": [
+  {
+   "type": "cover",
+   "name": "cover",
+   "eyebrow": "AI Employees by industry · Nonprofits",
+   "title": "*AI* for nonprofits",
+   "sub": "Gift receipts, donor records, volunteer shifts and grant deadlines, and what stays with your staff.",
+   "avatar": "ai-executive-assistant",
+   "series": "The AI Employee · unhired.io"
+  },
+  {
+   "type": "breakdown",
+   "name": "duties",
+   "title": "A nonprofit office, *duty by duty*",
+   "rows": [
+    ["Gifts and receipts", "Records each gift and sends the receipt and thank-you the same day, with the required wording.", "alone"],
+    ["Donor records", "Merges clear duplicates, updates addresses and follows up on failed monthly gifts.", "reports"],
+    ["Volunteer scheduling", "Tracks forms and checks, fills shifts, sends reminders and logs hours.", "alone"],
+    ["Grant deadlines and reports", "Keeps the calendar, pulls the numbers and drafts standard sections for the grant writer.", "reports"],
+    ["Events and shared inbox", "Handles registrations and routine questions. Anything else goes to a named person.", "alone"],
+    ["Board and office admin", "Finds meeting dates, assembles the packet and drafts minutes for the secretary to correct.", "reports"],
+    ["Refunds and restricted gifts", "Prepares the file and waits for a person to decide.", "asks"]
+   ]
+  },
+  {
+   "type": "stats",
+   "name": "receipt-rules",
+   "eyebrow": "US receipt rules",
+   "title": "Donation receipts, *in three numbers*",
+   "items": [
+    ["$250", "A single gift at or above this needs a written acknowledgment before the donor can deduct it."],
+    ["$75", "A payment above this that buys something, like a gala ticket, needs a written disclosure."],
+    ["$10", "Penalty per contribution for a missing disclosure, up to $5,000 per event or mailing."]
+   ],
+   "source": "Source: IRS, charitable contribution rules"
+  },
+  {
+   "type": "table",
+   "name": "by-role",
+   "title": "Who decides what, *by role*",
+   "head": ["Role", "The AI Employee prepares", "The person decides"],
+   "rows": [
+    ["Executive director", "Board packets, meeting dates and the weekly log", "What the organization says, and every hard call"],
+    ["Development director", "Giving histories, lapsed-donor lists and receipts", "Major donor visits and every ask"],
+    ["Volunteer coordinator", "The shift calendar, reminders and check status", "Who is accepted and where they serve"],
+    ["Grant writer", "Deadlines, report numbers and standard sections", "The case for funding and the budget"],
+    ["Program staff", "Routed messages with the details attached", "Anything involving a person in need"]
+   ],
+   "source": "Examples. Every organization sets its own rules."
+  },
+  {
+   "type": "timeline",
+   "name": "tuesday",
+   "title": "A Tuesday in December at a *nonprofit*",
+   "avatar": "ai-executive-assistant",
+   "role": "AI Employee, development and office admin",
+   "roleSub": "Reports to the development director",
+   "rows": [
+    ["6:30 am", "Receipts 41 online gifts from overnight. Each one is matched to an existing donor or a new record."],
+    ["7:15 am", "A first-time donor gave $5,000. It sends the receipt and asks the development director to call.", "you"],
+    ["8:40 am", "Two monthly gifts failed on expired cards. Both donors get a link to update their details."],
+    ["10:05 am", "A message to the general inbox asks where to get a meal tonight. It goes to program staff at once.", "you"],
+    ["11:30 am", "A Saturday volunteer cancels. The shift goes to four people who offered to cover, and one takes it."],
+    ["2:00 pm", "Sends the grant writer the six-week warning for a foundation report, with last year's numbers."],
+    ["4:20 pm", "A memorial gift arrives with a note for the family. The draft letter waits for a person to read.", "you"]
+   ],
+   "source": "Example day"
+  },
+  {
+   "type": "cost",
+   "name": "cost",
+   "eyebrow": "The cost",
+   "title": "What a nonprofit office seat *costs*",
+   "suffix": " / yr",
+   "highlight": null,
+   "rows": [
+    ["Administrative assistant, US median wage", 48310, "$23.23 an hour, May 2025."],
+    ["Administrative assistant, with benefits and payroll taxes", 69000, "Wages are about 70% of compensation."],
+    ["Fundraiser, US median wage", 72550, "$34.88 an hour, May 2025."],
+    ["Fundraiser, with benefits and payroll taxes", 103600, "Same 70% ratio."]
+   ],
+   "source": "Source: US Bureau of Labor Statistics, May 2025 wages and June 2026 ECEC"
+  },
+  {
+   "type": "flow",
+   "name": "setup",
+   "title": "How it *is set up* at a nonprofit",
+   "steps": [
+    ["Map a month of office work", "List every gift, volunteer shift, deadline and inbox question from last month, and who handled it."],
+    ["Write the acknowledgment rules", "Receipt wording, who gets a call, and the exceptions nobody wrote down."],
+    ["Connect with limited access", "Its own login to the donor database, email and scheduler. No card numbers, no client files."],
+    ["Write the handoff list", "Major donors, people in crisis, refunds and upset donors go to a named person."],
+    ["Tell donors and volunteers", "A line in the email footer saying what it handles and how to reach a person."],
+    ["Shadow for a few weeks", "It drafts every receipt and reply while someone reads each one."],
+    ["Review the log every week", "Update the rules when a campaign, event or funder requirement changes."]
+   ]
+  }
+ ]
+}

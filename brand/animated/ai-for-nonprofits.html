@@ -1,0 +1,219 @@
+<!doctype html><html><head><meta charset="utf-8">
+<title>AI for Nonprofits: what each gift's receipt has to say</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=block" rel="stylesheet">
+<!-- Animated infographic, 1080x1350 (4:5), seamless loop of DURATION seconds.
+     Layout: stacked checklist that ticks off, beside a paper receipt that writes itself for four gifts.
+     Open in a browser to watch it live. scripts/render-animation.mjs renders it to MP4. -->
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#09070F}
+.b{position:relative;width:1080px;height:1350px;overflow:hidden;background:#09070F;color:#fff;font-family:'DM Sans',sans-serif}
+.grid{position:absolute;inset:0;background-image:linear-gradient(to right,rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.04) 1px,transparent 1px);background-size:54px 54px;-webkit-mask-image:radial-gradient(ellipse 90% 75% at 50% 50%,#000 30%,transparent 100%)}
+.g1{position:absolute;width:560px;height:560px;border-radius:50%;background:#F65663;filter:blur(180px);opacity:.16;left:-260px;top:760px}
+.g2{position:absolute;width:620px;height:620px;border-radius:50%;background:#9452F2;filter:blur(190px);opacity:.26;right:-260px;top:-160px}
+.head{position:absolute;left:44px;right:44px;top:44px;display:flex;align-items:center;justify-content:space-between}
+.head img{height:24px;opacity:.7;display:block}
+.tag{font:600 14px 'JetBrains Mono',monospace;letter-spacing:.16em;color:#FF8A94;border:1.5px solid rgba(246,86,99,.55);border-radius:999px;padding:9px 18px}
+h1{position:absolute;left:44px;right:44px;top:104px;font:700 62px/1.04 'Sora',sans-serif;letter-spacing:-2.6px}
+h1 span{background:linear-gradient(90deg,#F65663,#B07CFF);-webkit-background-clip:text;color:transparent}
+.sub{position:absolute;left:44px;right:44px;top:248px;font:400 22px/1.4 'DM Sans';color:rgba(255,255,255,.68)}
+.stage{position:absolute;inset:0}
+
+/* left: hero amount + checklist */
+.hero{position:absolute;left:44px;top:322px;width:440px}
+.hero .idx{font:600 14px 'JetBrains Mono',monospace;letter-spacing:.18em;color:#FF8A94}
+.hero .amt{margin-top:10px;font:600 108px/1 'JetBrains Mono',monospace;letter-spacing:-5px;white-space:nowrap}
+.hero .kind{margin-top:14px;font:500 21px 'DM Sans';color:rgba(255,255,255,.78);white-space:nowrap}
+.segs{margin-top:18px;display:flex;gap:8px}
+.segs i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden;position:relative}
+.segs i b{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#F65663,#B07CFF)}
+.cl{position:absolute;left:44px;top:566px;width:440px}
+.cl .lbl{font:500 13px 'JetBrains Mono',monospace;letter-spacing:.18em;color:rgba(255,255,255,.5);margin-bottom:12px}
+.row{position:relative;height:92px;margin-bottom:9px;border-radius:18px;padding:0 18px;background:rgba(255,255,255,.035);border:1.5px solid rgba(255,255,255,.1);display:flex;align-items:center;gap:16px}
+.box{flex:none;width:38px;height:38px;border-radius:11px;border:2px solid rgba(255,255,255,.25);display:grid;place-items:center}
+.box svg{width:22px;height:22px}
+.row .tt{font:600 18.5px 'Sora';letter-spacing:-.5px;white-space:nowrap;color:rgba(255,255,255,.6)}
+.row .st{margin-top:5px;font:400 16px 'DM Sans';white-space:nowrap;color:rgba(255,255,255,.4)}
+
+/* right: the receipt */
+.pw{position:absolute;left:524px;top:330px;width:512px;height:768px;filter:drop-shadow(0 30px 46px rgba(0,0,0,.6))}
+.paper{position:absolute;inset:0;background:#F4F2F8;color:#09070F;padding:30px 30px 0}
+.paper .org{font:600 13px 'JetBrains Mono',monospace;letter-spacing:.2em;color:rgba(9,7,15,.55)}
+.paper .ttl{margin-top:6px;font:700 31px 'Sora';letter-spacing:-1.1px}
+.rule{margin:18px 0 6px;border-top:2px dashed rgba(9,7,15,.22)}
+.kv{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-bottom:1px solid rgba(9,7,15,.08)}
+.kv span{font:500 13.5px 'JetBrains Mono',monospace;letter-spacing:.12em;color:rgba(9,7,15,.5)}
+.kv b{font:600 21px 'DM Sans'}
+.body{margin-top:24px}
+.body p{font:400 22px/1.42 'DM Sans';color:#09070F}
+.body .note{margin-top:16px;font:400 19.5px/1.45 'DM Sans';color:rgba(9,7,15,.55)}
+.blk{margin-top:16px;border-radius:13px;padding:15px 18px 16px;background:rgba(246,86,99,.1);border:1.5px solid rgba(246,86,99,.5)}
+.blk.v{background:rgba(148,82,242,.1);border-color:rgba(148,82,242,.55)}
+.blk .bt{font:600 13.5px 'JetBrains Mono',monospace;letter-spacing:.16em;color:#D93A49}
+.blk.v .bt{color:#7A3BDB}
+.blk p{margin-top:7px;font:500 20px/1.4 'DM Sans'}
+.caret{display:inline-block;width:2px;height:20px;background:#F65663;vertical-align:-3px;margin-left:2px}
+.no{position:absolute;left:30px;bottom:34px;font:500 13px 'JetBrains Mono',monospace;letter-spacing:.12em;color:rgba(9,7,15,.45)}
+.stamp{position:absolute;right:30px;bottom:30px;padding:8px 16px 7px;border:3px solid #F65663;border-radius:10px;color:#F65663;text-align:center;transform-origin:center}
+.stamp b{display:block;font:600 27px 'JetBrains Mono',monospace;letter-spacing:.14em}
+.stamp span{display:block;margin-top:2px;font:600 12px 'JetBrains Mono',monospace;letter-spacing:.12em}
+
+/* bottom strip */
+.strip{position:absolute;left:44px;right:44px;top:1138px;height:108px;border-radius:22px;border:1.5px solid rgba(255,255,255,.1);background:rgba(255,255,255,.035);display:flex;align-items:center;padding:0 32px;overflow:hidden}
+.strip .bg{position:absolute;inset:0;background:linear-gradient(90deg,#F65663,#9452F2);opacity:0}
+.strip .c{position:relative;display:flex;align-items:center;gap:14px}
+.strip .c b{font:600 54px/1 'JetBrains Mono',monospace;letter-spacing:-2px}
+.strip .c span{font:500 13px/1.35 'JetBrains Mono',monospace;letter-spacing:.14em;color:rgba(255,255,255,.7)}
+.strip .sep{position:relative;width:1.5px;height:60px;background:rgba(255,255,255,.2);margin:0 30px}
+.strip .line{position:relative;font:600 27px 'Sora';letter-spacing:-1px}
+.foot{position:absolute;left:44px;right:44px;bottom:34px;font:400 15px 'DM Sans';color:rgba(255,255,255,.45)}
+</style></head><body><div class="b">
+<div class="grid"></div><div class="g1"></div><div class="g2"></div>
+<div class="head"><img src="../facebook/logo-ondark.png" alt="Unhired"><div class="tag">US RECEIPT RULES</div></div>
+<h1>What each gift's receipt<br><span>has to say</span></h1>
+<p class="sub">Four gifts at a nonprofit, and the wording an AI Employee adds to each one.</p>
+
+<div class="stage" id="stage">
+ <div class="hero">
+  <div class="idx" id="idx">GIFT 1 OF 4</div>
+  <div class="amt" id="amt">$0</div>
+  <div class="kind" id="kind"></div>
+  <div class="segs" id="segs"></div>
+ </div>
+ <div class="cl" id="cl"><div class="lbl">CHECKED ON EVERY GIFT</div></div>
+ <div class="pw" id="pw"><div class="paper" id="paper">
+  <div class="org">COMMUNITY FOOD BANK</div>
+  <div class="ttl">Donation receipt</div>
+  <div class="rule"></div>
+  <div class="kv"><span>DONOR</span><b id="kDonor"></b></div>
+  <div class="kv"><span>RECEIVED</span><b id="kRecv"></b></div>
+  <div class="kv"><span>GIFT</span><b id="kGift"></b></div>
+  <div class="body" id="body"></div>
+  <div class="no" id="no"></div>
+  <div class="stamp" id="stamp"><b>SENT</b><span id="stampT"></span></div>
+ </div></div>
+ <div class="strip" id="strip"><div class="bg" id="sbg"></div>
+  <div class="c"><b id="cnt">0</b><span>RECEIPTS<br>SENT</span></div>
+  <div class="sep"></div>
+  <div class="line" id="line">The same rules on gift 4 and gift 400.</div>
+ </div>
+</div>
+<div class="foot">Example gifts. Rules: IRS guidance on written acknowledgments and quid pro quo contributions.</div>
+</div>
+
+<script>
+window.DURATION=20;
+const RULES=['Matched to the donor record','Receipt and thank-you, same day','$250 or more','Over $75 and buys something','Large or first-time gift'];
+// checks: [state, status]  state: y = applies, n = not needed, p = goes to a person
+const GIFTS=[
+ {amt:40,kind:'Online gift, Sunday night',donor:'M. Chen',recv:'Sun 9:41 pm',gift:'$40.00 · online',no:'RECEIPT NO. 1204',sent:'9:42 PM',
+  body:[['p','Thank you for your gift of $40.00.'],['note','Under $250 and nothing bought, so no extra wording is needed.']],
+  checks:[['y','Existing donor found'],['y','Sent at 9:42 pm'],['n','Under $250: not needed'],['n','Nothing bought: not needed'],['n','No call needed']]},
+ {amt:300,kind:'Year-end cheque, entered Monday',donor:'R. Patel',recv:'Mon 10:15 am',gift:'$300.00 · cheque',no:'RECEIPT NO. 1205',sent:'10:16 AM',
+  body:[['p','Thank you for your gift of $300.00.'],['bt','WRITTEN ACKNOWLEDGMENT'],['bp','Community Food Bank received a cash gift of $300.00.'],['bp','No goods or services were provided in return.']],
+  checks:[['y','Existing donor found'],['y','Sent at 10:16 am'],['y','Written acknowledgment added'],['n','Nothing bought: not needed'],['n','No call needed']]},
+ {amt:150,kind:'Gala ticket, bought online',donor:'S. Brooks',recv:'Tue 2:30 pm',gift:'$150.00 · gala ticket',no:'RECEIPT NO. 1206',sent:'2:31 PM',
+  body:[['p','Thank you for your $150.00 gala ticket.'],['bt','DISCLOSURE'],['bp','Estimated value of the dinner: $60.00.'],['bp','Deductible amount: $90.00.']],
+  checks:[['y','Existing donor found'],['y','Sent at 2:31 pm'],['n','Under $250: not needed'],['y','Disclosure added'],['n','No call needed']]},
+ {amt:5000,kind:'First gift from a new donor',donor:'L. Novak',recv:'Wed 7:14 am',gift:'$5,000.00 · online',no:'RECEIPT NO. 1207',sent:'7:15 AM',
+  body:[['p','Thank you for your gift of $5,000.00.'],['bt','WRITTEN ACKNOWLEDGMENT'],['bp','Community Food Bank received a cash gift of $5,000.00.'],['bp','No goods or services were provided in return.'],['vt','NOTE FOR STAFF'],['vp','Development director asked to call today.']],
+  checks:[['y','New donor record created'],['y','Sent at 7:15 am'],['y','Written acknowledgment added'],['n','Nothing bought: not needed'],['p','Development director asked to call']]},
+];
+const T=window.DURATION, START=.8, STEP=4.25, RUN=3.9, N=GIFTS.length;
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const out3=x=>1-Math.pow(1-x,3);
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+// build
+GIFTS.forEach(()=>{const i=document.createElement('i');i.innerHTML='<b></b>';$('segs').appendChild(i);});
+RULES.forEach((r,i)=>{const d=document.createElement('div');d.className='row';d.id='r'+i;
+ d.innerHTML=`<div class="box"><svg viewBox="0 0 22 22" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path class="ck" d="M4 11.5l4.6 4.6L18 6.5" stroke-dasharray="21" stroke-dashoffset="21"/><path class="ds" d="M6 11h10" stroke="rgba(255,255,255,.4)" opacity="0"/></svg></div><div><div class="tt">${r}</div><div class="st"></div></div>`;
+ $('cl').appendChild(d);});
+// zigzag bottom edge on the paper
+(()=>{const W=512,H=768,tw=16,d=11;let pts=[`0 0`,`${W}px 0`,`${W}px ${H-d}px`];
+ for(let x=W-tw/2,k=0;x>=0;x-=tw/2,k++)pts.push(`${x}px ${k%2?H-d:H}px`);
+ pts.push(`0 ${H-d}px`);$('paper').style.clipPath=`polygon(${pts.join(',')})`;})();
+
+function bodyHTML(g,n,caretOn){ // n = characters typed so far across the whole body
+ let html='',open='',left=n,last=false;
+ const closeBlk=()=>{if(open){html+='</div>';open='';}};
+ for(let i=0;i<g.body.length&&left>0;i++){const [k,txt]=g.body[i];
+  const take=Math.min(txt.length,left);left-=take;
+  const done=take===txt.length, cur=(!done||left<=0||i===g.body.length-1)&&caretOn&&!(done&&i===g.body.length-1)?'<span class="caret"></span>':'';
+  const s=esc(txt.slice(0,take))+(done&&left>0?'':cur);
+  if(k==='p'){closeBlk();html+=`<p>${s}</p>`;}
+  else if(k==='note'){closeBlk();html+=`<p class="note">${s}</p>`;}
+  else if(k==='bt'){closeBlk();html+=`<div class="blk"><div class="bt">${s}</div>`;open='b';}
+  else if(k==='vt'){closeBlk();html+=`<div class="blk v"><div class="bt">${s}</div>`;open='v';}
+  else {html+=`<p>${s}</p>`;}
+ }
+ closeBlk();return html;
+}
+
+window.render=function(tt){
+ let t=((tt%T)+T)%T, op=1;
+ const fo=T-1.3;
+ if(t>=fo&&t<fo+.5)op=1-ease((t-fo)/.5);
+ if(t>=fo+.5){op=ease(clamp((t-fo-.5)/.5));t=0;}
+ $('stage').style.opacity=op;
+
+ // which gift is on the desk
+ let gi=Math.floor((t-START)/STEP);gi=Math.max(0,Math.min(N-1,gi));
+ const lt=t-(START+gi*STEP);           // local time inside this gift (negative before the first)
+ const g=GIFTS[gi], started=lt>=0;
+
+ // hero
+ $('idx').textContent=`GIFT ${gi+1} OF ${N}`;
+ const ak=started?out3(clamp(lt/.6)):0;
+ $('amt').innerHTML='$'+Math.round(g.amt*ak).toLocaleString('en-US').replace(',','<span style="margin:0 -20px 0 -22px">,</span>');
+ $('kind').textContent=started?g.kind:'';
+ $('kind').style.opacity=clamp(lt/.4);
+ [...$('segs').children].forEach((s,i)=>{const w=i<gi?1:(i===gi&&started?clamp(lt/RUN):0);s.firstChild.style.width=(w*100)+'%';});
+
+ // checklist
+ RULES.forEach((r,i)=>{
+  const el=$('r'+i),box=el.querySelector('.box'),ck=el.querySelector('.ck'),ds=el.querySelector('.ds'),tt_=el.querySelector('.tt'),st=el.querySelector('.st');
+  const [state,status]=g.checks[i], at=.7+i*.52, k=started?clamp((lt-at)/.32):0, on=k>0;
+  const c=state==='p'?'148,82,242':'246,86,99';
+  if(!on){el.style.borderColor='rgba(255,255,255,.1)';el.style.background='rgba(255,255,255,.035)';el.style.transform='scale(1)';el.style.boxShadow='none';
+   box.style.borderColor='rgba(255,255,255,.25)';box.style.background='transparent';ck.style.strokeDashoffset=21;ds.setAttribute('opacity',0);
+   tt_.style.color='rgba(255,255,255,.6)';st.textContent='';return;}
+  const pop=Math.sin(Math.PI*clamp((lt-at)/.4));
+  if(state==='n'){el.style.borderColor='rgba(255,255,255,.1)';el.style.background='rgba(255,255,255,.02)';el.style.transform='scale(1)';el.style.boxShadow='none';
+   box.style.borderColor='rgba(255,255,255,.18)';box.style.background='transparent';ck.style.strokeDashoffset=21;ds.setAttribute('opacity',k);
+   tt_.style.color='rgba(255,255,255,.45)';st.textContent=status;st.style.color=`rgba(255,255,255,${.42*k})`;}
+  else{el.style.borderColor=`rgba(${c},${.35+.4*k})`;el.style.background=`rgba(${c},${.06+.07*k})`;el.style.transform=`scale(${1+.03*pop})`;el.style.boxShadow=`0 0 ${40*pop}px rgba(${c},${.4*pop})`;
+   box.style.borderColor=`rgb(${c})`;box.style.background=`rgba(${c},${.9*k})`;ck.setAttribute('stroke','#fff');ck.style.strokeDashoffset=21*(1-ease(k));ds.setAttribute('opacity',0);
+   tt_.style.color='#fff';st.textContent=status;st.style.color=state==='p'?`rgba(214,187,255,${k})`:`rgba(255,170,178,${k})`;}
+ });
+
+ // receipt paper: slides in at the start of each gift, lifts away before the next
+ const inK=started?out3(clamp(lt/.45)):0;
+ const outK=(gi<N-1)?ease(clamp((lt-RUN)/(STEP-RUN))):0;
+ $('pw').style.opacity=inK*(1-outK);
+ $('pw').style.transform=`translateY(${46*(1-inK)-40*outK}px) rotate(${-1.2*(1-inK)}deg)`;
+ $('kDonor').textContent=g.donor;$('kRecv').textContent=g.recv;$('kGift').textContent=g.gift;$('no').textContent=g.no;
+ const total=g.body.reduce((a,b)=>a+b[1].length,0);
+ const typed=Math.round(total*clamp((lt-.5)/2.55));
+ $('body').innerHTML=started?bodyHTML(g,typed,Math.floor(t*4)%2===0):'';
+ const sk=clamp((lt-3.2)/.28);
+ $('stampT').textContent=g.sent;
+ $('stamp').style.opacity=sk;
+ $('stamp').style.transform=`rotate(-7deg) scale(${1.7-.7*out3(sk)})`;
+
+ // counter + closing line
+ const sent=gi+(started&&lt>=3.3?1:0);
+ $('cnt').textContent=started?sent:0;
+ const endT=START+(N-1)*STEP+3.4, bk=ease(clamp((t-endT)/.6));
+ $('sbg').style.opacity=bk;
+ $('line').style.color=`rgba(255,255,255,${.38+.62*bk})`;
+ $('strip').style.boxShadow=`0 18px ${56*bk}px rgba(246,86,99,${.32*bk})`;
+};
+
+window.ready=document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))));
+if(!location.search.includes('capture')){const t0=performance.now();window.ready.then(()=>{const loop=()=>{render((performance.now()-t0)/1000);requestAnimationFrame(loop)};loop();});}
+else render(0);
+</script>
+</body></html>
