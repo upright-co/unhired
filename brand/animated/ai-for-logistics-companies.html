@@ -1,0 +1,155 @@
+<!doctype html><html><head><meta charset="utf-8">
+<title>One load, start to finish</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=block" rel="stylesheet">
+<!-- Animated LinkedIn post, 1080x1350 (4:5), seamless loop of DURATION seconds.
+     Flow chart with a moving token: one load travels a winding route through 8 stops. Ink cards are
+     the AI Employee's work, mist cards go to a person.
+     scripts/render-animation.mjs calls window.render(t) frame by frame (?capture). render(t) is pure. -->
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#9452F2}
+.b{position:relative;width:1080px;height:1350px;overflow:hidden;background:#9452F2;color:#fff;font-family:'DM Sans',sans-serif}
+.head{position:absolute;left:48px;right:48px;top:40px;display:flex;align-items:center;justify-content:space-between}
+.head img{height:24px;opacity:.7;display:block}
+.tag{font:600 15px 'JetBrains Mono',monospace;letter-spacing:.16em;color:#fff;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:9px 18px}
+.stage{position:absolute;inset:0}
+svg.road{position:absolute;left:0;top:0;width:1080px;height:1350px}
+
+/* stops */
+.ph{position:absolute;width:455px;height:150px;border-radius:22px;border:2px dashed rgba(9,7,15,.28);display:flex;align-items:center;justify-content:center;font:600 14px 'JetBrains Mono',monospace;letter-spacing:.16em;color:rgba(9,7,15,.38)}
+.card{position:absolute;width:455px;height:150px;border-radius:22px;background:#09070F;color:#fff;padding:17px 22px 0;opacity:0;transform-origin:50% 0}
+.card .r1{display:flex;align-items:center;justify-content:space-between}
+.card .lbl{font:600 13px 'JetBrains Mono',monospace;letter-spacing:.14em;color:rgba(255,255,255,.55)}
+.card .who{font:600 11.5px 'JetBrains Mono',monospace;letter-spacing:.12em;color:#FF8A94;border:1.2px solid rgba(246,86,99,.6);border-radius:7px;padding:4px 8px}
+.card .ttl{margin-top:9px;font:600 25px/1.15 'Sora',sans-serif;letter-spacing:-.7px;white-space:nowrap}
+.card .d{margin-top:6px;height:50px;font:400 18.5px/1.35 'DM Sans';color:rgba(255,255,255,.74)}
+.card .cur{display:inline-block;width:2px;height:18px;background:#F65663;vertical-align:-3px;margin-left:2px}
+.card.p{background:#F4F2F8;color:#09070F}
+.card.p .lbl{color:rgba(9,7,15,.5)}
+.card.p .who{color:#fff;background:#F65663;border-color:#F65663}
+.card.p .d{color:rgba(9,7,15,.72)}
+.node{position:absolute;width:22px;height:22px;border-radius:50%;background:#9452F2;border:3px solid rgba(9,7,15,.4)}
+.tok{position:absolute;left:0;top:0;width:42px;height:42px;border-radius:50%;background:#F65663;border:3px solid #fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(9,7,15,.35)}
+.tok svg{display:block}
+
+/* bottom */
+h1{position:absolute;left:48px;top:998px;font:700 70px/1.02 'Sora',sans-serif;letter-spacing:-3px}
+h1 span{color:#09070F}
+.tally{position:absolute;right:48px;top:1002px;width:330px;height:136px;border-radius:22px;overflow:hidden;display:flex;background:#09070F}
+.tally .c{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.tally .c b{font:600 56px/1 'JetBrains Mono',monospace}
+.tally .c span{margin-top:9px;font:600 12px 'JetBrains Mono',monospace;letter-spacing:.12em}
+.tally .ai span{color:#FF8A94}
+.tally .pe{background:#F4F2F8;color:#09070F}
+.tally .pe span{color:#F65663}
+.tally .glow{position:absolute;inset:0;border-radius:22px;border:3px solid #fff;opacity:0;pointer-events:none}
+.sub{position:absolute;left:48px;right:48px;top:1172px;font:400 25px/1.4 'DM Sans';color:rgba(255,255,255,.9)}
+.sub b{font-weight:600;color:#fff}
+.foot{position:absolute;left:48px;right:48px;bottom:34px;display:flex;justify-content:space-between;align-items:center;font:500 17px 'DM Sans';color:rgba(255,255,255,.7)}
+.foot .mono{font:500 16px 'JetBrains Mono',monospace;letter-spacing:.08em;color:rgba(255,255,255,.8)}
+</style></head><body><div class="b">
+
+<div class="head"><img src="../personal-banner/logo-white.png" alt="Unhired"><div class="tag">1 LOAD · 8 STOPS</div></div>
+
+<div class="stage" id="stage">
+ <svg class="road" viewBox="0 0 1080 1350" fill="none">
+  <path id="track" stroke="rgba(9,7,15,.2)" stroke-width="10" stroke-linecap="round"/>
+  <path id="dash" stroke="rgba(255,255,255,.45)" stroke-width="2" stroke-dasharray="10 14" stroke-linecap="round"/>
+  <path id="prog" stroke="#09070F" stroke-width="10" stroke-linecap="round"/>
+ </svg>
+ <div id="stops"></div>
+ <div class="tok" id="tok"><svg id="truck" width="24" height="24" viewBox="0 0 24 24"><rect x="1.5" y="6" width="12" height="9" rx="1.5" fill="#fff"/><path d="M14.5 9h4l3 3.2V15h-7z" fill="#fff"/><circle cx="6" cy="16.6" r="2.3" fill="#fff" stroke="#F65663" stroke-width="1.3"/><circle cx="17.5" cy="16.6" r="2.3" fill="#fff" stroke="#F65663" stroke-width="1.3"/></svg></div>
+ <div class="tally" id="tally">
+  <div class="c ai"><b id="nAi">0</b><span>AI EMPLOYEE</span></div>
+  <div class="c pe"><b id="nPe">0</b><span>A PERSON</span></div>
+  <div class="glow" id="glow"></div>
+ </div>
+</div>
+
+<h1>One load,<br><span>start to finish</span></h1>
+<p class="sub">An AI Employee keeps the messages and paperwork moving on every load. <b>A late truck and a damage claim go to a person.</b></p>
+<div class="foot"><span>Example load at a freight brokerage</span><span class="mono">unhired.io</span></div>
+</div>
+
+<script>
+window.DURATION=22;
+const STOPS=[
+ {lbl:'ORDER IN',ttl:'Enters the order',d:'Reads the emailed order and builds the load, no retyping.'},
+ {lbl:'APPOINTMENT',ttl:'Books the dock time',d:"Checks the driver's hours left before offering a slot."},
+ {lbl:'PICKED UP',ttl:'Tells the customer',d:'Pickup confirmed, with a tracking link and the delivery time.'},
+ {lbl:'IN TRANSIT',ttl:'Chases a quiet truck',d:'No tracking update for 90 minutes, so it texts the driver.'},
+ {lbl:'RUNNING LATE',ttl:'Dispatcher makes the call',d:'Three hours behind on a timed delivery. A person phones the customer.',person:true},
+ {lbl:'DELIVERED',ttl:'Collects the signed copy',d:'Reads the proof of delivery and matches it to the load.'},
+ {lbl:'DAMAGE NOTED',ttl:'Claim goes to a person',d:'Receiver wrote "2 cartons crushed". It builds the file, a person decides.',person:true},
+ {lbl:'INVOICE',ttl:'Invoices the same day',d:'Built from the load, the signed copy and the detention receipt.'},
+];
+// winding route: 4 rows, 2 stops a row, direction flips each row
+const RY=[132,344,556,768], NX=[110,595], CX=[70,555];
+const POS=[[0,0],[0,1],[1,1],[1,0],[2,0],[2,1],[3,1],[3,0]];
+const D='M 36 132 H 1014 A 30 30 0 0 1 1044 162 V 314 A 30 30 0 0 1 1014 344 H 66 A 30 30 0 0 0 36 374 V 526 A 30 30 0 0 0 66 556 H 1014 A 30 30 0 0 1 1044 586 V 738 A 30 30 0 0 1 1014 768 H 110';
+const T=window.DURATION, START=.7, STEP=2.4, TRAVEL=.95, TYPE=1.05;
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+['track','dash','prog'].forEach(id=>$(id).setAttribute('d',D));
+const path=$('prog'), TOTAL=path.getTotalLength();
+path.style.strokeDasharray=TOTAL+' '+TOTAL;
+
+STOPS.forEach((s,i)=>{
+ const [r,c]=POS[i], x=CX[c], y=RY[r]+26;
+ const ph=document.createElement('div');ph.className='ph';ph.id='ph'+i;ph.style.left=x+'px';ph.style.top=y+'px';ph.textContent='STOP 0'+(i+1);
+ const cd=document.createElement('div');cd.className='card'+(s.person?' p':'');cd.id='c'+i;cd.style.left=x+'px';cd.style.top=y+'px';
+ cd.innerHTML=`<div class="r1"><span class="lbl">0${i+1} · ${s.lbl}</span><span class="who">${s.person?'A PERSON':'AI EMPLOYEE'}</span></div><div class="ttl">${esc(s.ttl)}</div><div class="d"></div>`;
+ const n=document.createElement('div');n.className='node';n.id='n'+i;n.style.left=(NX[c]-11)+'px';n.style.top=(RY[r]-11)+'px';
+ $('stops').append(ph,cd,n);
+});
+// path length at each node (closest sample)
+const NL=STOPS.map((s,i)=>{const [r,c]=POS[i];let best=0,bd=1e9;for(let k=0;k<=4000;k++){const l=TOTAL*k/4000,p=path.getPointAtLength(l),d=Math.hypot(p.x-NX[c],p.y-RY[r]);if(d<bd){bd=d;best=l}}return best;});
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+
+window.render=function(tt){
+ let t=((tt%T)+T)%T, op=1;
+ const fo=T-1.3;
+ if(t>=fo&&t<fo+.5)op=1-ease((t-fo)/.5);
+ if(t>=fo+.5){op=ease(clamp((t-fo-.5)/.6));t=0;}
+ $('stage').style.opacity=op;
+
+ let len=0, ai=0, pe=0, active=-1;
+ STOPS.forEach((s,i)=>{
+  const st=START+i*STEP, from=i?NL[i-1]:0, arr=st+TRAVEL-.12;
+  if(t>=st)len=from+(NL[i]-from)*ease(clamp((t-st)/TRAVEL));
+  const k=ease(clamp((t-arr)/.32)), here=t>=arr;
+  if(here){s.person?pe++:ai++;active=i;}
+  const cd=$('c'+i), d=cd.querySelector('.d'), ph=$('ph'+i), n=$('n'+i);
+  cd.style.opacity=k;cd.style.transform=`translateY(${10*(1-k)}px) scale(${.94+.06*k})`;
+  ph.style.opacity=1-k;
+  const tk=clamp((t-arr-.25)/TYPE), cnt=Math.round(s.d.length*tk);
+  d.innerHTML=esc(s.d.slice(0,cnt))+(here&&tk<1?'<span class="cur"></span>':'');
+  const cur=here&&t<st+STEP+TRAVEL-.12&&i<STOPS.length-1||(here&&i===STOPS.length-1&&t<st+STEP);
+  cd.style.boxShadow=cur?'0 18px 44px rgba(9,7,15,.38)':'0 6px 16px rgba(9,7,15,.14)';
+  n.style.background=here?(s.person?'#F65663':'#09070F'):'#9452F2';
+  n.style.borderColor=here?'#fff':'rgba(9,7,15,.4)';
+  const pulse=here?Math.max(0,1-(t-arr)/1.2):0;
+  n.style.boxShadow=pulse>0?`0 0 0 ${14*(1-pulse)}px rgba(255,255,255,${.5*pulse})`:'none';
+ });
+
+ // token and drawn route
+ const p=path.getPointAtLength(len), q=path.getPointAtLength(Math.min(TOTAL,len+2)), q0=path.getPointAtLength(Math.max(0,len-2));
+ const dx=q.x-q0.x;
+ $('tok').style.transform=`translate(${p.x-21}px,${p.y-21}px)`;
+ $('truck').style.transform=dx<-.5?'scaleX(-1)':'none';
+ path.style.strokeDashoffset=TOTAL-len;
+
+ // tally
+ $('nAi').textContent=ai;$('nPe').textContent=pe;
+ const endT=START+(STOPS.length-1)*STEP+TRAVEL+TYPE+.3, bk=ease(clamp((t-endT)/.5));
+ $('glow').style.opacity=bk;
+ $('tally').style.boxShadow=`0 0 0 ${8*bk}px rgba(255,255,255,.18), 0 20px 50px rgba(9,7,15,${.2+.25*bk})`;
+ $('tally').style.transform=`scale(${1+.03*bk})`;
+};
+
+window.ready=document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))));
+if(!location.search.includes('capture')){const t0=performance.now();window.ready.then(()=>{const loop=()=>{render((performance.now()-t0)/1000);requestAnimationFrame(loop)};loop();});}
+else render(0);
+</script>
+</body></html>

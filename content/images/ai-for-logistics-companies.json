@@ -1,0 +1,99 @@
+{
+ "images": [
+  {
+   "type": "cover",
+   "name": "cover",
+   "eyebrow": "AI Employees by industry · Logistics",
+   "title": "*AI* for logistics companies",
+   "sub": "Status updates, dock appointments, proof of delivery and invoices, and what stays with your dispatchers.",
+   "avatar": "ai-customer-support",
+   "series": "The AI Employee · unhired.io"
+  },
+  {
+   "type": "breakdown",
+   "name": "duties",
+   "title": "A logistics office, *duty by duty*",
+   "rows": [
+    ["Status updates and check calls", "Tells customers at pickup, a few hours out and at delivery. Asks the driver when tracking goes quiet.", "alone"],
+    ["Dock appointments", "Books and moves pickup and delivery times after checking the driver's hours left.", "reports"],
+    ["Proof of delivery", "Collects the signed copy the same day, reads it and matches it to the load.", "alone"],
+    ["Invoices", "Builds the invoice from the load, the signed copy and receipts for extras, and sends it that day.", "reports"],
+    ["Carrier files", "Keeps tax forms, authority and insurance current, with a reminder 30 days before expiry.", "alone"],
+    ["Orders and routine quotes", "Enters emailed orders once and answers quote requests that are on the rate sheet.", "reports"],
+    ["Claims and bank detail changes", "Prepares the file and waits for a person to decide.", "asks"]
+   ]
+  },
+  {
+   "type": "stats",
+   "name": "hours-of-service",
+   "eyebrow": "US driver hours",
+   "title": "Check these before *offering a dock time*",
+   "items": [
+    ["11 hrs", "The most a driver hauling freight can drive after 10 consecutive hours off duty."],
+    ["14th hr", "No driving past this hour after coming on duty, even with time left on the 11."],
+    ["30 min", "The break a driver needs after 8 hours of driving."]
+   ],
+   "source": "Source: FMCSA hours-of-service rules"
+  },
+  {
+   "type": "table",
+   "name": "by-role",
+   "title": "Who decides what, *by role*",
+   "head": ["Role", "The AI Employee prepares", "The person decides"],
+   "rows": [
+    ["Dispatcher", "Load status, driver hours and appointment options", "Which truck covers which load, and every late-load call"],
+    ["Operations manager", "The weekly log and a list of loads at risk", "New carriers, and what the rules are"],
+    ["Billing clerk", "Invoices with the signed copy and receipts attached", "Disputed charges and any change to bank details"],
+    ["Safety manager", "Driver messages routed with the load and location", "Anything involving an accident, fatigue or hazardous freight"],
+    ["Account manager", "Each customer's on-time record and open issues", "Rates, discounts and what to say after a bad week"]
+   ],
+   "source": "Examples. Every company sets its own rules."
+  },
+  {
+   "type": "timeline",
+   "name": "thursday",
+   "title": "A Thursday at a *freight brokerage*",
+   "avatar": "ai-customer-support",
+   "role": "AI Employee, dispatch support",
+   "roleSub": "Reports to the operations manager",
+   "rows": [
+    ["5:10 am", "Answers nine overnight status emails with each load's last location and expected arrival."],
+    ["6:45 am", "A truck has been stopped for 90 minutes. The driver doesn't reply, so the dispatcher gets the load.", "you"],
+    ["8:20 am", "Enters six orders from email and books dock times after checking each driver's hours."],
+    ["10:40 am", "A receiver moves an appointment to 1 pm. It confirms with the carrier and tells the customer."],
+    ["1:15 pm", "A signed delivery copy comes back marked \"2 cartons crushed\". The claim file goes to a person.", "you"],
+    ["2:50 pm", "An email asks to change a carrier's bank account. It changes nothing and alerts billing.", "you"],
+    ["4:30 pm", "Invoices the 31 loads with clean paperwork and asks carriers for four missing signed copies."]
+   ],
+   "source": "Example day"
+  },
+  {
+   "type": "cost",
+   "name": "cost",
+   "eyebrow": "The cost",
+   "title": "What a logistics office seat *costs*",
+   "suffix": " / yr",
+   "highlight": null,
+   "rows": [
+    ["Dispatcher, US median wage", 50340, "$24.20 an hour, May 2025."],
+    ["Dispatcher, with benefits and payroll taxes", 72000, "Wages are about 70% of compensation."],
+    ["Cargo and freight agent, US median wage", 52260, "2025 BLS data."],
+    ["Cargo and freight agent, with benefits and payroll taxes", 74700, "Same 70% ratio."]
+   ],
+   "source": "Source: US Bureau of Labor Statistics, May 2025 wages and June 2026 ECEC"
+  },
+  {
+   "type": "flow",
+   "name": "setup",
+   "title": "How it *is set up* at a logistics company",
+   "steps": [
+    ["Map a week of loads", "List every message, appointment and document from last week's loads, and who handled each."],
+    ["Write the customer rules", "Who gets updates and how, receiver cut-off times, and what each shipper wants on the paperwork."],
+    ["Connect with limited access", "Its own login to dispatch, tracking, the inbox and accounting. No changes to rates or bank details."],
+    ["Write the handoff list", "Rates, new carriers, claims, safety and late loads with a penalty go to a named person."],
+    ["Shadow for a few weeks", "It drafts every update and appointment request while a dispatcher reads each one."],
+    ["Review the log every week", "Update the rules when a customer, receiver or carrier changes how they work."]
+   ]
+  }
+ ]
+}
