@@ -1,0 +1,85 @@
+{
+ "images": [
+  {
+   "type": "cover",
+   "name": "cover",
+   "eyebrow": "AI Employees by industry · Consulting",
+   "title": "*AI* for consulting firms",
+   "sub": "Proposals, data requests, interviews and invoicing, and what stays with your consultants.",
+   "avatar": "ai-executive-assistant",
+   "series": "The AI Employee · unhired.io"
+  },
+  {
+   "type": "breakdown",
+   "name": "duties",
+   "title": "A consulting firm, *duty by duty*",
+   "rows": [
+    ["Proposals and statements of work", "Drafts standard sections, bios, past case summaries and a work plan. The partner writes the approach and the fee.", "reports"],
+    ["Client data requests", "Sends the list, checks each file as it lands and follows up on what's missing.", "alone"],
+    ["Interviews and notes", "Books interviews across calendars and turns notes into a clean summary.", "alone"],
+    ["Timesheets and budget", "Chases missing hours and warns when a phase is running over.", "reports"],
+    ["Milestone invoices", "Drafts each invoice in the accounting software for a partner to approve.", "asks"],
+    ["Past work and the CRM", "Finds old decks on request and keeps client records current.", "alone"]
+   ]
+  },
+  {
+   "type": "table",
+   "name": "by-role",
+   "title": "Who decides what, *by role*",
+   "head": ["Role", "The AI Employee prepares", "The person decides"],
+   "rows": [
+    ["Managing partner", "Proposal drafts and a list of past clients in the same market", "The approach, the fee and whether to take the work"],
+    ["Engagement manager", "Data request tracker and hours against budget", "Scope changes and what to tell the sponsor"],
+    ["Consultant", "Interview summaries and organized client data", "What the findings mean and what to recommend"],
+    ["Operations lead", "Invoice drafts and the weekly log", "What gets billed, and the firm's rules"]
+   ],
+   "source": "Examples. Every firm sets its own rules."
+  },
+  {
+   "type": "timeline",
+   "name": "tuesday",
+   "title": "A Tuesday at a *consulting firm*",
+   "avatar": "ai-executive-assistant",
+   "role": "AI Employee, engagement coordination",
+   "roleSub": "Reports to the managing partner",
+   "rows": [
+    ["7:30 am", "Checks overnight client uploads. The payroll export came as a scanned PDF, so it asks for the spreadsheet."],
+    ["8:15 am", "Books five stakeholder interviews across three calendars and sends the interview guide."],
+    ["9:40 am", "The operations phase is 30 hours over budget at the halfway point. The engagement manager gets the numbers.", "you"],
+    ["11:00 am", "Turns yesterday's interview notes into two clean summaries and files them with the engagement."],
+    ["1:20 pm", "Finishes a first draft of a proposal. The partner writes the approach and sets the fee.", "you"],
+    ["3:00 pm", "A client asks to add a workstream. It changes nothing and sends the request to the partner.", "you"],
+    ["4:45 pm", "Reminds two consultants to log their hours before the milestone invoice."]
+   ],
+   "source": "Example day"
+  },
+  {
+   "type": "cost",
+   "name": "cost",
+   "eyebrow": "The cost",
+   "title": "What a consulting operations seat *costs*",
+   "suffix": " / yr",
+   "highlight": null,
+   "rows": [
+    ["Executive assistant, US median wage", 76590, "May 2025."],
+    ["Executive assistant, with benefits and payroll taxes", 109400, "Wages are about 70% of compensation."],
+    ["Management analyst, US median wage", 101860, "$48.97 an hour, May 2025."],
+    ["Management analyst, with benefits and payroll taxes", 145500, "Same 70% ratio."]
+   ],
+   "source": "Source: US Bureau of Labor Statistics, May 2025 wages and June 2026 ECEC"
+  },
+  {
+   "type": "flow",
+   "name": "setup",
+   "title": "How it *is set up* at a consulting firm",
+   "steps": [
+    ["Read the engagement terms", "Check each engagement letter and NDA for how client data may be stored and any AI clause."],
+    ["Write down how you run an engagement", "The standard data request list, the interview note format, when partners want to hear about overruns."],
+    ["Connect with limited access", "Its own login to the drive, CRM, calendar, time tracker and accounting. One workspace per client."],
+    ["Write the handoff list", "Findings, fees, scope, bad news and conflict checks go to a named person."],
+    ["Shadow for a few weeks", "It drafts every client email and document while a consultant reads each one."],
+    ["Review the log every week", "Update the rules when the firm changes how it works."]
+   ]
+  }
+ ]
+}
