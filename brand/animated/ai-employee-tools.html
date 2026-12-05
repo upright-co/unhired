@@ -1,0 +1,129 @@
+<!doctype html><html><head><meta charset="utf-8">
+<title>AI Employee day-one access</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=block" rel="stylesheet">
+<!-- Animated social post, 1080x1350 (4:5), seamless loop of DURATION seconds.
+     Map of hand-offs on flat mist: an AI Receptionist hub in the middle, six systems around it,
+     each line draws on, the card pops in and its access level lands; a tally counts the levels.
+     scripts/render-animation.mjs calls window.render(t) frame by frame (?capture). render(t) is pure. -->
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#F4F2F8}
+.b{position:relative;width:1080px;height:1350px;overflow:hidden;background:#F4F2F8;color:#09070F;font-family:'DM Sans',sans-serif}
+.head{position:absolute;left:44px;right:44px;top:44px;display:flex;align-items:center;justify-content:space-between}
+.head img{height:24px;opacity:.7;display:block}
+.tag{font:600 15px 'JetBrains Mono',monospace;letter-spacing:.16em;color:#9452F2;border:1.5px solid rgba(148,82,242,.45);border-radius:999px;padding:10px 20px}
+h1{position:absolute;left:44px;right:44px;top:112px;font:700 84px/1.0 'Sora',sans-serif;letter-spacing:-3.6px}
+h1 span{background:linear-gradient(90deg,#F65663,#9452F2);-webkit-background-clip:text;color:transparent}
+.sub{position:absolute;left:44px;right:120px;top:298px;font:400 25px/1.42 'DM Sans';color:rgba(9,7,15,.66)}
+.sub b{font-weight:600;color:#09070F}
+.stage{position:absolute;inset:0}
+svg.lines{position:absolute;left:0;top:0;width:1080px;height:1350px}
+.card{position:absolute;width:330px;height:184px;border-radius:22px;padding:20px 22px;background:#fff;border:1.5px solid rgba(9,7,15,.08);box-shadow:0 18px 40px -24px rgba(9,7,15,.35);display:flex;flex-direction:column;transform-origin:center}
+.card.ghost{background:transparent;border:2px dashed rgba(9,7,15,.14);box-shadow:none}
+.num{font:600 13px 'JetBrains Mono',monospace;letter-spacing:.14em;color:rgba(9,7,15,.42)}
+.name{margin-top:6px;font:600 27px/1.1 'Sora';letter-spacing:-.8px}
+.det{margin-top:7px;font:400 19px/1.35 'DM Sans';color:rgba(9,7,15,.62)}
+.pill{margin-top:auto;align-self:flex-start;padding:7px 14px;border-radius:999px;font:600 16px 'DM Sans';white-space:nowrap;transform-origin:left center}
+.lv-alone{background:#09070F;color:#fff}
+.lv-draft{background:rgba(148,82,242,.14);color:#6B2FD0;border:1.5px solid rgba(148,82,242,.45)}
+.lv-read{background:rgba(246,86,99,.10);color:#C8323F;border:1.5px solid rgba(246,86,99,.4)}
+.lv-none{background:transparent;color:#C8323F;border:1.5px dashed #F65663;text-decoration:line-through}
+.hub{position:absolute;left:430px;top:615px;width:220px;height:220px;border-radius:50%;background:#09070F;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center}
+.hub .av{width:84px;height:84px;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,#F65663,#9452F2)}
+.hub .av img{width:100%;height:100%;object-fit:cover;object-position:50% 10%;display:block}
+.hub b{margin-top:10px;font:600 19px/1.1 'Sora';letter-spacing:-.4px}
+.hub small{margin-top:4px;font:500 12px 'JetBrains Mono',monospace;letter-spacing:.12em;color:#FF8A94}
+.ring{position:absolute;left:412px;top:597px;width:256px;height:256px;border-radius:50%;border:2px dashed rgba(148,82,242,.5)}
+.pulse{position:absolute;left:430px;top:615px;width:220px;height:220px;border-radius:50%;border:3px solid #F65663;opacity:0}
+.tally{position:absolute;left:44px;right:44px;top:1080px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tl{height:104px;border-radius:18px;background:#fff;border:1.5px solid rgba(9,7,15,.08);padding:14px 18px;display:flex;flex-direction:column;justify-content:space-between}
+.tl b{font:600 40px/1 'JetBrains Mono',monospace;letter-spacing:-1px}
+.tl span{font:500 17px 'DM Sans';color:rgba(9,7,15,.62)}
+.tl i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:0}
+.close{position:absolute;left:44px;right:44px;top:1214px;font:600 30px/1.2 'Sora';letter-spacing:-.8px;white-space:nowrap}
+.close .cur{display:inline-block;width:3px;height:30px;background:#F65663;vertical-align:-4px;margin-left:3px}
+.foot{position:absolute;left:44px;right:44px;bottom:34px;font:500 16px 'JetBrains Mono',monospace;letter-spacing:.08em;color:rgba(9,7,15,.45)}
+</style></head><body><div class="b">
+<div class="head"><div class="tag">DAY ONE · THE ACCESS LIST</div><img src="../../public/unhired-logo.png" alt="Unhired"></div>
+<h1>Day-one access,<br><span>system by system</span></h1>
+<p class="sub">A clinic's AI Receptionist gets <b>its own login on every system</b>, each set to one access level.</p>
+<div class="stage" id="stage">
+ <svg class="lines" id="svg"></svg>
+ <div class="ring" id="ring"></div><div class="pulse" id="pulse"></div>
+ <div class="hub"><div class="av"><img src="../avatars/ai-receptionist.png"></div><b>AI Receptionist</b><small>OWN LOGIN</small></div>
+ <div id="cards"></div>
+ <div class="tally" id="tally"></div>
+ <div class="close" id="close"></div>
+</div>
+<div class="foot">EXAMPLE: A CLINIC FRONT DESK · START LOWER THAN WHERE IT ENDS UP</div>
+</div>
+<script>
+window.DURATION=20;
+const T=window.DURATION, START=.9, STEP=2.15;
+const LV={alone:['lv-alone','Acts alone','#09070F'],draft:['lv-draft','Draft for approval','#9452F2'],read:['lv-read','Read only','#F65663'],none:['lv-none','No access','#FF8A94']};
+const SYS=[
+ {n:'Email inbox',d:'Its own front desk address',lv:'alone',x:44,y:410},
+ {n:'Booking calendar',d:'Offers times; a person confirms',lv:'draft',x:706,y:410},
+ {n:'Patient records',d:'Contact details, visit history',lv:'read',x:44,y:624},
+ {n:'Text messages',d:'Reminders from its own number',lv:'alone',x:706,y:624},
+ {n:'Billing',d:'Answers balances; refunds go to staff',lv:'read',x:44,y:838},
+ {n:'Admin settings',d:'Could change its own permissions',lv:'none',x:706,y:838},
+];
+const ORDER=['alone','draft','read','none'];
+const CLOSE='Write the list before the first shift.';
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+// build
+const svg=$('svg');let svgHTML='';
+SYS.forEach((s,i)=>{
+ const left=s.x<540, cy=s.y+92, x1=left?s.x+330:s.x, hx=540+(left?-110:110)*Math.cos(Math.asin(clamp((cy-725)/110,-.95,.95))), hy=725+clamp(cy-725,-104,104);
+ const mx=(x1+hx)/2;
+ svgHTML+=`<path id="p${i}" d="M${hx} ${hy} C ${mx} ${hy}, ${mx} ${cy}, ${x1} ${cy}" fill="none" stroke="rgba(9,7,15,.12)" stroke-width="3" stroke-dasharray="6 8"/>`+
+  `<path id="q${i}" d="M${hx} ${hy} C ${mx} ${hy}, ${mx} ${cy}, ${x1} ${cy}" fill="none" stroke="url(#gr)" stroke-width="4" stroke-linecap="round"/>`+
+  `<circle id="k${i}" r="9" fill="#F65663"/><circle id="e${i}" cx="${x1}" cy="${cy}" r="7" fill="#fff" stroke="#9452F2" stroke-width="3"/>`;
+ const c=document.createElement('div');c.className='card';c.id='c'+i;c.style.left=s.x+'px';c.style.top=s.y+'px';
+ c.innerHTML=`<div class="num">0${i+1} · SYSTEM</div><div class="name">${s.n}</div><div class="det">${s.d}</div><div class="pill ${LV[s.lv][0]}">${LV[s.lv][1]}</div>`;
+ $('cards').appendChild(c);
+});
+svg.innerHTML=`<defs><linearGradient id="gr" x1="0" x2="1"><stop offset="0" stop-color="#F65663"/><stop offset="1" stop-color="#9452F2"/></linearGradient></defs>`+svgHTML;
+ORDER.forEach(k=>{const d=document.createElement('div');d.className='tl';d.innerHTML=`<b id="n-${k}">0</b><span><i style="background:${LV[k][2]}${k==='none'?';border:2px dashed #F65663;background:transparent':''}"></i>${LV[k][1]}</span>`;$('tally').appendChild(d)});
+const LEN=SYS.map((_,i)=>$('q'+i).getTotalLength());
+
+window.render=function(tt){
+ let t=((tt%T)+T)%T, op=1;
+ if(t>=18.8&&t<19.4){op=1-ease((t-18.8)/.6);}
+ if(t>=19.4){op=ease(clamp((t-19.4)/.6));t=0;}
+ $('stage').style.opacity=op;
+ const counts={alone:0,draft:0,read:0,none:0};
+ SYS.forEach((s,i)=>{
+  const st=START+i*STEP, dk=ease(clamp((t-st)/.7)), ck=clamp((t-st-.55)/.45), pk=clamp((t-st-1.15)/.4);
+  const q=$('q'+i), L=LEN[i];
+  q.style.strokeDasharray=L;q.style.strokeDashoffset=L*(1-dk);
+  const k=$('k'+i);
+  if(dk>0&&dk<1){const p=q.getPointAtLength(L*dk);k.setAttribute('cx',p.x);k.setAttribute('cy',p.y);k.style.opacity=1;}else k.style.opacity=0;
+  $('e'+i).style.opacity=dk>=1?1:0;
+  const c=$('c'+i), pill=c.querySelector('.pill');
+  if(ck<=0){c.className='card ghost';[...c.children].forEach(ch=>ch.style.opacity=0);c.style.transform='scale(1)';}
+  else{c.className='card';const sc=.86+.14*back(ck);c.style.transform=`scale(${sc})`;c.style.opacity=clamp(ck*2);
+   [...c.children].forEach(ch=>{if(ch!==pill)ch.style.opacity=clamp(ck*1.6)});}
+  pill.style.opacity=pk>0?1:0;pill.style.transform=`scale(${pk>0?.6+.4*back(pk):.6})`;
+  if(pk>=1)counts[s.lv]++;
+ });
+ ORDER.forEach(k=>{$('n-'+k).textContent=counts[k];});
+ // active pulse on hub
+ const act=SYS.findIndex((s,i)=>{const st=START+i*STEP;return t>=st&&t<st+1.6});
+ const pp=act>=0?((t-(START+act*STEP))/1.6):-1;
+ $('pulse').style.opacity=pp>=0?(1-pp)*.7:0;$('pulse').style.transform=`scale(${pp>=0?1+.3*pp:1})`;
+ $('ring').style.transform=`rotate(${t*18}deg)`;
+ // closing line types after the last level lands
+ const tc=START+5*STEP+1.8, n=Math.round(CLOSE.length*clamp((t-tc)/1.6));
+ $('close').innerHTML=(n>0?CLOSE.slice(0,n):'')+(t>=tc&&(n<CLOSE.length||Math.floor(t*2)%2===0)?'<span class="cur"></span>':'');
+};
+window.ready=document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))));
+if(!location.search.includes('capture')){
+ const t0=performance.now();window.ready.then(()=>{const loop=()=>{render((performance.now()-t0)/1000);requestAnimationFrame(loop)};loop();});
+} else render(0);
+</script>
+</body></html>

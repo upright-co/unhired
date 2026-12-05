@@ -1,0 +1,73 @@
+{
+  "images": [
+    {
+      "type": "cover",
+      "name": "cover",
+      "eyebrow": "AI Employee 101",
+      "title": "What an AI Employee needs on *day one*",
+      "sub": "The accounts, channels, documents and access levels to set up before its first shift.",
+      "avatar": "ai-executive-assistant",
+      "series": "The AI Employee · unhired.io"
+    },
+    {
+      "type": "table",
+      "name": "by-role",
+      "eyebrow": "The day-one list",
+      "title": "Day-one systems *by job*",
+      "head": ["Role", "Systems it logs into", "Customer channel", "Starts at"],
+      "rows": [
+        ["Clinic receptionist", "Practice management software, calendar, email", "Text messages and phone", "Draft for approval on bookings"],
+        ["Firm bookkeeper", "Accounting software, bank feeds (read only), email", "Email to clients", "Read only on bank data"],
+        ["Store support agent", "Store admin, help desk, shipping tracker", "Email and site chat", "Act alone on order status"],
+        ["Property manager's assistant", "Property software, tenant portal, calendar", "Portal and text", "Draft for approval on notices"],
+        ["Agency coordinator", "Project tool, shared drive, calendar", "Email to clients", "Act alone on scheduling"]
+      ],
+      "source": "Example roles; adjust to your own job description"
+    },
+    {
+      "type": "breakdown",
+      "name": "access-levels",
+      "eyebrow": "System by system",
+      "title": "Access levels for a clinic's *AI Receptionist*",
+      "rows": [
+        ["Booking calendar", "Offers open times and books visits; drafts first, books alone after the first weeks", "reports"],
+        ["Patient records", "Reads contact details and visit history; never edits clinical notes", "alone"],
+        ["Text messages", "Sends confirmations and reminders from its own number", "alone"],
+        ["Billing", "Answers balance questions; refunds and payment changes go to staff", "asks"]
+      ],
+      "source": "Admin settings, payroll and HR files: no access"
+    },
+    {
+      "type": "flow",
+      "name": "setup-week",
+      "eyebrow": "The week before",
+      "title": "Setting up access *before day one*",
+      "steps": [
+        ["List every system the job touches", "Go down the job description duty by duty and write the system each duty runs on."],
+        ["Create its own accounts", "A named email address and a login on each system, with two-step sign-in where the software allows it."],
+        ["Set one access level per system", "Read only, draft for approval, act alone, or no access. Start lower than where it will end up."],
+        ["Pick the connection", "An official integration where one exists; a browser seat only where it doesn't, after checking the vendor's terms."],
+        ["Gather the documents", "Handbook, prices, policies and templates in one folder it can read but not edit, each with an owner and a date."],
+        ["Name the person it reaches", "A manager, a channel for hand-offs and an after-hours number for anything urgent."]
+      ]
+    },
+    {
+      "type": "stats",
+      "name": "numbers",
+      "eyebrow": "The numbers",
+      "title": "Why the access list *matters*",
+      "items": [
+        ["22%", "of breaches started with stolen credentials, the most common way in"],
+        ["97%", "of organizations with an AI-related breach lacked proper AI access controls"],
+        ["$7", "a user a month for a basic business email seat on an annual plan"]
+      ],
+      "source": "Verizon DBIR 2025 · IBM Cost of a Data Breach 2025 · Google Workspace and Microsoft 365 US list prices"
+    },
+    {
+      "type": "quote",
+      "name": "quote",
+      "text": "Every blank cell on the access list is the thing that would have *stalled day one*.",
+      "by": "Brandon Upright"
+    }
+  ]
+}
