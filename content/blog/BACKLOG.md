@@ -61,6 +61,6 @@ Every article must work for small and medium businesses across industries, never
 - [x] AI Employees for logistics and distribution companies (keyword: AI for logistics companies) → ai-for-logistics-companies
 - [x] AI Employees for consulting firms (keyword: AI for consulting firms) → ai-for-consulting-firms
 - [x] What tools and access an AI Employee needs on day one (keyword: AI employee tools) → ai-employee-tools
-- [ ] How to tell your team you're bringing in an AI Employee (keyword: introducing AI to employees)
+- [x] How to tell your team you're bringing in an AI Employee (keyword: introducing AI to employees) → introducing-ai-to-employees
 - [ ] AI Employee contracts: what to check before you sign with a provider (keyword: AI employee contract)
 - [ ] AI Employees and privacy law for small businesses (keyword: AI privacy small business)

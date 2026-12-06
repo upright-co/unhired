@@ -1,0 +1,85 @@
+{
+ "images": [
+  {
+   "type": "cover",
+   "name": "cover",
+   "eyebrow": "AI Employee 101 · Your team",
+   "title": "Telling your team about an *AI Employee*",
+   "sub": "Who hears first, what the announcement has to cover, and how to answer the job question honestly.",
+   "avatar": "ai-executive-assistant",
+   "series": "The AI Employee · unhired.io"
+  },
+  {
+   "type": "stats",
+   "name": "the-numbers",
+   "title": "How workers feel about *AI at work*",
+   "items": [
+    ["52%", "of US workers feel worried about how AI may be used at work in the future"],
+    ["32%", "expect AI to mean fewer job opportunities for them"],
+    ["22%", "of employees say their employer has shared a clear plan for AI"]
+   ],
+   "source": "Pew Research Center, Feb 2025; Gallup, AI Use at Work Has Nearly Doubled in Two Years"
+  },
+  {
+   "type": "timeline",
+   "name": "order",
+   "eyebrow": "Two to three weeks out",
+   "title": "Who to tell, *and in what order*",
+   "avatar": "ai-executive-assistant",
+   "role": "The announcement",
+   "roleSub": "Before the AI Employee starts",
+   "rows": [
+    ["Week -3", "The person whose work it touches most, in private, from you", "you"],
+    ["Week -3", "Their manager: the details, and a chance to raise problems", "you"],
+    ["Week -2", "The whole team, in a short meeting with time for questions", "you"],
+    ["Week -1", "The people who did the work write down the steps"],
+    ["Day 1", "Customers it talks to directly learn they're talking to AI"],
+    ["Week 1", "Short daily check with the person whose work it touches", "you"]
+   ]
+  },
+  {
+   "type": "flow",
+   "name": "what-to-say",
+   "title": "Five things the *announcement* has to cover",
+   "steps": [
+    ["The duties it takes on", "Named specifically: answer booking requests, confirm by text, send intake forms."],
+    ["What it won't do", "Complaints, clinical questions, tax advice, anything a person hasn't approved."],
+    ["Who manages it", "One named person approves its asks-first items and reads its log."],
+    ["What changes for each person", "Who stops doing which task, and who it hands things to."],
+    ["What it means for jobs", "The honest answer for your business. Promise only what you control."]
+   ]
+  },
+  {
+   "type": "table",
+   "name": "say-this",
+   "title": "Words that *help*, words that backfire",
+   "head": ["Instead of", "Say"],
+   "rows": [
+    ["We're becoming an AI-first company", "Starting the 14th, it answers booking requests and sends you anything it isn't sure about"],
+    ["It'll free you up for higher-value work", "You'll have time to call back every patient who cancelled"],
+    ["Nobody will ever lose their job to AI", "Nobody's role is being cut, and if that changes you'll hear it from me first"],
+    ["It's just a tool", "It has a name, a login and a list of duties, and the office manager runs it"]
+   ],
+   "source": "Specific and checkable beats reassuring and vague"
+  },
+  {
+   "type": "table",
+   "name": "first-month",
+   "title": "The *first month* after it starts",
+   "head": ["When", "Who", "What to ask"],
+   "rows": [
+    ["Week 1, daily", "The person whose work it touches", "What did it get wrong? Did anything it sent make your day harder?"],
+    ["End of week 2", "The whole team", "What's working, and what's annoying?"],
+    ["End of month 1", "The whole team", "What it now does alone, what still needs approval, what changed from your feedback"],
+    ["All month", "Anyone", "One named person or thread to flag a reply that looked wrong"]
+   ],
+   "source": "Mistakes reported in week one cost far less than mistakes kept quiet"
+  },
+  {
+   "type": "quote",
+   "name": "quote",
+   "text": "When one of the five things is missing, people fill the gap themselves, and *their version is usually worse than the truth.*",
+   "by": "Brandon Upright"
+  }
+ ]
+}

@@ -1,0 +1,110 @@
+<!doctype html><html><head><meta charset="utf-8">
+<title>Introducing AI to employees</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=block" rel="stylesheet">
+<!-- Animated post, 1080x1350 (4:5), seamless loop of DURATION seconds.
+     Layout: before/after split screen (vague line struck out, specific line typed in). Background: solid coral. -->
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#F65663}
+.b{position:relative;width:1080px;height:1350px;overflow:hidden;background:#F65663;color:#09070F;font-family:'DM Sans',sans-serif}
+.shade{position:absolute;width:900px;height:900px;border-radius:50%;background:#9452F2;filter:blur(200px);opacity:.35;right:-420px;bottom:-380px}
+.head{position:absolute;left:56px;right:56px;top:48px;display:flex;align-items:center;justify-content:space-between}
+.head img{height:24px;opacity:.7;display:block;filter:brightness(0) invert(1)}
+.tag{font:600 15px 'JetBrains Mono',monospace;letter-spacing:.16em;color:#09070F;border:1.5px solid rgba(9,7,15,.45);border-radius:999px;padding:10px 20px}
+h1{position:absolute;left:56px;right:56px;top:116px;font:700 82px/1.0 'Sora',sans-serif;letter-spacing:-3.4px;color:#09070F}
+h1 span{color:#fff}
+.sub{position:absolute;left:56px;right:120px;top:310px;font:400 26px/1.4 'DM Sans';color:rgba(9,7,15,.78)}
+.sub b{font-weight:600;color:#09070F}
+.stage{position:absolute;inset:0}
+.cols{position:absolute;left:56px;right:56px;top:418px;display:flex;font:600 14px 'JetBrains Mono',monospace;letter-spacing:.18em}
+.cols .a{width:372px;color:rgba(9,7,15,.6)}
+.cols .c{margin-left:52px;color:#09070F}
+.rows{position:absolute;left:56px;right:56px;top:452px}
+.row{position:relative;height:150px;margin-bottom:16px;display:flex;align-items:stretch}
+.old{position:relative;width:372px;border-radius:20px;background:#09070F;color:#fff;padding:20px 22px;display:flex;align-items:center}
+.old p{position:relative;font:600 25px/1.22 'Sora';letter-spacing:-.6px}
+.strike{background-image:linear-gradient(#F65663,#F65663);background-repeat:no-repeat;background-position:0 58%;background-size:0% 4px}
+.arrow{width:52px;display:flex;align-items:center;justify-content:center}
+.arrow svg{width:30px;height:30px}
+.new{position:relative;flex:1;border-radius:20px;background:#F4F2F8;padding:18px 24px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 18px 40px rgba(9,7,15,.18)}
+.new .lbl{font:600 12px 'JetBrains Mono',monospace;letter-spacing:.16em;color:#9452F2}
+.new p{margin-top:8px;font:500 22.5px/1.36 'DM Sans';color:#09070F;min-height:61px}
+.caret{display:inline-block;width:2px;height:22px;background:#F65663;vertical-align:-4px;margin-left:2px}
+.banner{position:absolute;left:56px;right:56px;top:1120px;height:132px;border-radius:24px;background:#09070F;color:#fff;display:flex;align-items:center;padding:0 34px;overflow:hidden}
+.banner .k{font:600 14px 'JetBrains Mono',monospace;letter-spacing:.16em;color:#FF8A94}
+.banner .t{margin-top:10px;font:600 26px/1.3 'Sora';letter-spacing:-.6px}
+.banner .t span{color:#B07CFF}
+.foot{position:absolute;left:56px;right:56px;bottom:34px;display:flex;justify-content:space-between;align-items:center;font:500 17px 'DM Sans';color:rgba(9,7,15,.72)}
+.foot .mono{font:600 16px 'JetBrains Mono',monospace;letter-spacing:.08em;color:#09070F}
+</style></head><body><div class="b">
+<div class="shade"></div>
+<div class="head"><img src="../facebook/logo-ondark.png" alt="Unhired"><div class="tag">TELLING YOUR TEAM</div></div>
+<h1>Say it so your team<br><span>can check it</span></h1>
+<p class="sub">When you announce an AI Employee, <b>vague lines make people nervous.</b> Specific ones answer the question they're really asking.</p>
+<div class="stage" id="stage">
+ <div class="cols"><div class="a">INSTEAD OF</div><div class="c">SAY</div></div>
+ <div class="rows" id="rows"></div>
+ <div class="banner" id="banner"><div><div class="k">EVERY ANNOUNCEMENT COVERS</div><div class="t" id="btxt"></div></div></div>
+</div>
+<div class="foot"><span>How to tell your team you're bringing in an AI Employee</span><span class="mono">unhired.io</span></div>
+</div>
+<script>
+window.DURATION=21;
+const R=[
+ {o:"We're becoming an AI-first company",n:"Starting the 14th, it answers booking requests and sends you anything it isn't sure about.",l:"THE DUTIES"},
+ {o:"It'll free you up for higher-value work",n:"You'll have time to call back every patient who cancelled.",l:"WHAT CHANGES FOR YOU"},
+ {o:"Nobody will ever lose their job to AI",n:"Nobody's role is being cut, and if that changes you'll hear it from me first.",l:"THE JOB QUESTION"},
+ {o:"It's just a tool",n:"It has a login and a list of duties, and the office manager runs it.",l:"WHO MANAGES IT"}
+];
+const BAN="The duties, what it won't do, who manages it, what changes for each person, <span>and what it means for jobs.</span>";
+const BAN_PLAIN="The duties, what it won't do, who manages it, what changes for each person, and what it means for jobs.";
+const T=window.DURATION, START=.8, STEP=3.5;
+const $=id=>document.getElementById(id);
+R.forEach((r,i)=>{const el=document.createElement('div');el.className='row';el.id='r'+i;
+ el.innerHTML=`<div class="old"><p><span class="strike">${r.o}</span></p></div><div class="arrow"><svg viewBox="0 0 30 30"><path d="M4 15h20M17 8l7 7-7 7" fill="none" stroke="#09070F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="new"><div class="lbl">${r.l}</div><p></p></div>`;
+ $('rows').appendChild(el);});
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=1.6;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
+
+window.render=function(tt){
+ let t=((tt%T)+T)%T, op=1;
+ const fo=T-1.2;
+ if(t>=fo&&t<fo+.5)op=1-ease((t-fo)/.5);
+ if(t>=fo+.5){op=ease(clamp((t-fo-.5)/.5));t=0;}
+ $('stage').style.opacity=op;
+ R.forEach((r,i)=>{
+  const s=START+i*STEP, el=$('r'+i);
+  const old=el.querySelector('.old'), st=el.querySelector('.strike'), op_=el.querySelector('.old p');
+  const nw=el.querySelector('.new'), np=el.querySelector('.new p'), ar=el.querySelector('.arrow');
+  // old card pops in
+  const a=clamp((t-s)/.45);
+  old.style.opacity=a; old.style.transform=`scale(${.9+.1*back(a)})`;
+  // strike draws on
+  const k=ease(clamp((t-s-.7)/.5));
+  st.style.backgroundSize=(k*100)+'% 4px';
+  st.style.color=`rgba(255,255,255,${1-.5*k})`;
+  // arrow + new card slide in
+  const b=ease(clamp((t-s-1.1)/.45));
+  ar.style.opacity=b; ar.style.transform=`translateX(${-14*(1-b)}px)`;
+  nw.style.opacity=b; nw.style.transform=`translateX(${40*(1-b)}px)`;
+  // typewriter
+  const p=clamp((t-s-1.4)/1.7), n=Math.round(r.n.length*p);
+  const typing=p>0&&p<1;
+  np.innerHTML=r.n.slice(0,n)+(typing?`<span class="caret" style="opacity:${Math.floor(t*4)%2?0:1}"></span>`:'');
+  // active glow
+  const act=t>=s&&t<s+STEP;
+  nw.style.boxShadow=act&&b>0?`0 0 0 ${3+2*Math.sin(t*6)}px rgba(148,82,242,.55),0 18px 40px rgba(9,7,15,.2)`:'0 18px 40px rgba(9,7,15,.18)';
+ });
+ // banner: typed after the last row
+ const bs=START+R.length*STEP+.1;
+ const bb=ease(clamp((t-bs)/.5));
+ $('banner').style.opacity=bb; $('banner').style.transform=`translateY(${24*(1-bb)}px)`;
+ const q=clamp((t-bs-.3)/1.6), m=Math.round(BAN_PLAIN.length*q);
+ if(q>=1)$('btxt').innerHTML=BAN; else $('btxt').textContent=BAN_PLAIN.slice(0,m);
+};
+window.ready=document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))));
+if(!location.search.includes('capture')){const t0=performance.now();window.ready.then(()=>{const loop=()=>{render((performance.now()-t0)/1000);requestAnimationFrame(loop)};loop();});}
+else render(0);
+</script>
+</body></html>
