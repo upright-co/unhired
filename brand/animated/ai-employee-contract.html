@@ -1,0 +1,145 @@
+<!doctype html><html><head><meta charset="utf-8">
+<title>AI Employee contract: five questions before you sign</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=block" rel="stylesheet">
+<!-- Animated LinkedIn post, 1080x1350 (4:5), seamless loop of DURATION seconds.
+     Layout: chat transcript (owner asks a provider five questions, each good answer is clipped into a contract tracker).
+     Background: light paper with ink lines. Open in a browser to watch it live.
+     scripts/render-animation.mjs renders it to MP4. -->
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#F6F3EE}
+.b{position:relative;width:1080px;height:1350px;overflow:hidden;background:#F6F3EE;color:#09070F;font-family:'DM Sans',sans-serif}
+.lines{position:absolute;inset:0;background-image:linear-gradient(to bottom,rgba(9,7,15,.065) 1px,transparent 1px);background-size:100% 54px;background-position:0 26px}
+.margin{position:absolute;top:0;bottom:0;left:30px;width:2px;background:rgba(246,86,99,.35)}
+.head{position:absolute;left:44px;right:44px;top:42px;display:flex;align-items:center;justify-content:space-between}
+.head img{height:24px;opacity:.7;display:block}
+.tag{font:600 15px 'JetBrains Mono',monospace;letter-spacing:.16em;color:#F65663;border:1.5px solid rgba(246,86,99,.5);border-radius:999px;padding:10px 20px;background:#F6F3EE}
+h1{position:absolute;left:44px;right:44px;top:112px;font:700 76px/1.02 'Sora',sans-serif;letter-spacing:-3.2px;text-align:center}
+h1 span{background:linear-gradient(90deg,#F65663,#9452F2);-webkit-background-clip:text;color:transparent}
+.sub{position:absolute;left:90px;right:90px;top:282px;text-align:center;font:400 25px/1.4 'DM Sans';color:rgba(9,7,15,.68)}
+.sub b{font-weight:600;color:#09070F}
+.stage{position:absolute;inset:0}
+
+/* chat panel */
+.panel{position:absolute;left:44px;right:44px;top:364px;height:742px;border-radius:30px;background:#09070F;overflow:hidden;box-shadow:0 30px 70px -40px rgba(9,7,15,.6)}
+.ph{position:absolute;left:0;right:0;top:0;height:78px;display:flex;align-items:center;padding:0 30px;gap:14px;border-bottom:1px solid rgba(255,255,255,.1);background:#09070F;z-index:2}
+.ph .dot{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#F65663,#9452F2)}
+.ph .nm{font:600 21px 'Sora';color:#fff;letter-spacing:-.4px}
+.ph .st{font:500 13px 'JetBrains Mono',monospace;letter-spacing:.14em;color:rgba(255,255,255,.5);margin-top:3px}
+.ph .typing{margin-left:auto;font:500 14px 'JetBrains Mono',monospace;letter-spacing:.12em;color:#FF8A94}
+.view{position:absolute;left:0;right:0;top:78px;bottom:0;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 34px,#000 100%)}
+.thread{position:absolute;left:30px;right:30px;top:30px}
+.msg{display:flex;margin-bottom:16px;transform-origin:center}
+.msg.q{justify-content:flex-end}
+.bub{max-width:690px;border-radius:24px;padding:16px 22px}
+.q .bub{background:linear-gradient(90deg,#F65663,#E0558F);color:#fff;border-bottom-right-radius:8px;font:600 25px/1.3 'Sora';letter-spacing:-.5px}
+.a .bub{background:#F4F2F8;color:#09070F;border-bottom-left-radius:8px;position:relative;padding-right:150px}
+.a .lbl{font:600 12px 'JetBrains Mono',monospace;letter-spacing:.16em;color:#9452F2}
+.a .tx{margin-top:6px;font:500 23px/1.35 'DM Sans';color:#09070F}
+.clip{position:absolute;right:16px;top:50%;margin-top:-19px;height:38px;padding:0 14px;border-radius:10px;border:2px solid #9452F2;color:#9452F2;font:600 13px 'JetBrains Mono',monospace;letter-spacing:.1em;display:flex;align-items:center;transform-origin:center}
+.caret{display:inline-block;width:2px;height:22px;background:#F65663;vertical-align:-3px;margin-left:2px}
+
+/* tracker */
+.tr{position:absolute;left:44px;right:44px;top:1134px;height:122px;border-radius:24px;background:#fff;border:2px solid rgba(9,7,15,.1);display:flex;align-items:center;padding:0 30px;gap:26px}
+.tr .lt .l{font:600 13px 'JetBrains Mono',monospace;letter-spacing:.16em;color:rgba(9,7,15,.5)}
+.tr .lt b{display:block;margin-top:6px;font:700 46px/1 'JetBrains Mono',monospace;letter-spacing:-1px}
+.tr .lt b em{font-style:normal;color:rgba(9,7,15,.3)}
+.pills{flex:1;display:flex;gap:10px}
+.pill{flex:1;height:58px;border-radius:14px;border:2px dashed rgba(9,7,15,.18);display:flex;align-items:center;justify-content:center;font:600 15px 'DM Sans';color:rgba(9,7,15,.35);text-align:center;line-height:1.1}
+.foot{position:absolute;left:44px;right:44px;bottom:30px;display:flex;justify-content:space-between;align-items:center;font:500 16px 'DM Sans';color:rgba(9,7,15,.5)}
+.foot .mono{font:500 16px 'JetBrains Mono',monospace;letter-spacing:.08em;color:rgba(9,7,15,.6)}
+</style></head><body><div class="b">
+<div class="lines"></div><div class="margin"></div>
+<div class="head"><img src="../../public/unhired-logo.png" alt="Unhired"><div class="tag">BEFORE YOU SIGN</div></div>
+<h1>Five questions for any<br><span>AI Employee provider</span></h1>
+<p class="sub">Then get <b>every answer written into the contract.</b></p>
+
+<div class="stage" id="stage">
+ <div class="panel">
+  <div class="ph"><div class="dot"></div><div><div class="nm">You and the provider</div><div class="st">BEFORE THE CONTRACT</div></div><div class="typing" id="typing"></div></div>
+  <div class="view"><div class="thread" id="thread"></div></div>
+ </div>
+ <div class="tr">
+  <div class="lt"><div class="l">IN THE CONTRACT</div><b><span id="cnt">0</span><em>/5</em></b></div>
+  <div class="pills" id="pills"></div>
+ </div>
+</div>
+<div class="foot"><span>General information, not legal advice</span><span class="mono">unhired.io</span></div>
+</div>
+
+<script>
+window.DURATION=21;
+const QA=[
+ {q:'What exactly will it do?',a:'A list of duties, the systems it logs in to, and what it asks you first.',p:'Scope'},
+ {q:'Do you train models on our data?',a:'No. Not us, and not anyone we work with.',p:'No training'},
+ {q:'Who owns its instructions and log?',a:'You do, along with all of your data.',p:'Ownership'},
+ {q:'What happens when it makes a mistake?',a:'A set response time, we fix the cause, and a separate cap for data breaches.',p:'Mistakes'},
+ {q:'How do we leave?',a:'Short notice, a full export, and deletion confirmed in writing.',p:'The way out'},
+];
+const T=window.DURATION, START=.7, STEP=3.15, QT=.8, AT=1.5;
+const $=id=>document.getElementById(id);
+QA.forEach((m,i)=>{
+ const q=document.createElement('div');q.className='msg q';q.id='q'+i;q.innerHTML=`<div class="bub">${m.q}</div>`;
+ const a=document.createElement('div');a.className='msg a';a.id='a'+i;a.innerHTML=`<div class="bub"><div class="lbl">A GOOD ANSWER</div><div class="tx"></div><div class="clip">IN WRITING</div></div>`;
+ $('thread').appendChild(q);$('thread').appendChild(a);
+ const p=document.createElement('div');p.className='pill';p.id='p'+i;p.textContent=m.p;$('pills').appendChild(p);
+});
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
+// fill answers once so layout (heights) is fixed, then measure
+QA.forEach((m,i)=>{$('a'+i).querySelector('.tx').textContent=m.a;});
+let bottoms=null;
+function measure(){bottoms=[];QA.forEach((m,i)=>{['q','a'].forEach(k=>{const el=$(k+i);bottoms.push(el.offsetTop+el.offsetHeight);});});}
+const VIEW=742-78-30-26;
+
+window.render=function(tt){
+ if(!bottoms)measure();
+ let t=((tt%T)+T)%T, op=1;
+ const fo=T-1.3;
+ if(t>=fo&&t<fo+.5)op=1-ease((t-fo)/.5);
+ if(t>=fo+.5){op=ease(clamp((t-fo-.5)/.5));t=0;}
+ $('stage').style.opacity=op;
+ let shown=0, count=0, typing='';
+ QA.forEach((m,i)=>{
+  const s=START+i*STEP, qs=s, as=s+QT+.25, cs=as+AT+.1;
+  const q=$('q'+i), a=$('a'+i), tx=a.querySelector('.tx'), clip=a.querySelector('.clip'), pill=$('p'+i);
+  const qk=clamp((t-qs)/.35), ak=clamp((t-as)/.35);
+  q.style.opacity=qk;q.style.transform=`scale(${t>=qs?.85+.15*back(qk):.85}) translateY(${(1-qk)*20}px)`;
+  a.style.opacity=ak;a.style.transform=`scale(${t>=as?.85+.15*back(ak):.85}) translateY(${(1-ak)*20}px)`;
+  if(t>=qs)shown=i*2+1; if(t>=as)shown=i*2+2;
+  if(t>=qs&&t<as)typing='YOU ARE TYPING';
+  if(t>=as&&t<as+AT)typing='PROVIDER IS TYPING';
+  // answer types in
+  const tp=clamp((t-as)/(AT*.9));
+  // the full text stays in the layout (hidden part invisible) so bubble sizes never change
+  const n=t<as?0:(tp<1?Math.round(m.a.length*tp):m.a.length);
+  tx.innerHTML=m.a.slice(0,n)+(t>=as&&tp<1?'<span class="caret" style="opacity:'+(Math.floor(t*4)%2?0:1)+'"></span>':'')+'<span style="visibility:hidden">'+m.a.slice(n)+'</span>';
+  // clip stamp
+  const ck=clamp((t-cs)/.3);
+  clip.style.opacity=ck;clip.style.transform=`scale(${t>=cs?1.6-.6*ease(ck):1.6}) rotate(${-6*(1-ck)}deg)`;
+  clip.style.background=ck>=1?'rgba(148,82,242,.1)':'transparent';
+  if(t>=cs+.15)count=i+1;
+  // pill fill
+  const pk=clamp((t-cs-.15)/.35);
+  if(pk>0){pill.style.border='2px solid '+(pk>=1?'#09070F':'rgba(9,7,15,.4)');pill.style.background=`rgba(9,7,15,${pk})`;pill.style.color=pk>.5?'#fff':'rgba(9,7,15,.6)';pill.style.transform=`scale(${1+.08*Math.sin(Math.PI*pk)})`;}
+  else{pill.style.border='2px dashed rgba(9,7,15,.18)';pill.style.background='transparent';pill.style.color='rgba(9,7,15,.35)';pill.style.transform='none';}
+ });
+ $('cnt').textContent=count;
+ $('typing').textContent=typing?typing+(['.','..','...'][Math.floor(t*3)%3]):(count===5?'ALL ANSWERED ✓':'');
+ // scroll so the newest message is in view, eased between targets
+ const target=n=>n>0?Math.max(0,bottoms[n-1]-VIEW):0;
+ let scroll=0;
+ if(shown>0){
+  const idx=shown-1, i=Math.floor(idx/2), isA=idx%2;
+  const st=START+i*STEP+(isA?QT+.25:0);
+  scroll=target(shown-1)+(target(shown)-target(shown-1))*ease(clamp((t-st)/.45));
+ }
+ $('thread').style.transform=`translateY(${-scroll}px)`;
+};
+
+window.ready=document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r})))).then(()=>{measure();});
+if(!location.search.includes('capture')){const t0=performance.now();window.ready.then(()=>{const loop=()=>{render((performance.now()-t0)/1000);requestAnimationFrame(loop)};loop();});}
+else render(0);
+</script>
+</body></html>

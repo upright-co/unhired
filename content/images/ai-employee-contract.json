@@ -1,0 +1,75 @@
+{
+ "images": [
+  {
+   "type": "cover",
+   "name": "cover",
+   "eyebrow": "AI Employee 101 · Contracts",
+   "title": "Before you sign an *AI Employee contract*",
+   "sub": "Scope, data, mistakes, price changes and the way out: the sections that decide how it goes.",
+   "avatar": "ai-executive-assistant",
+   "series": "The AI Employee · unhired.io"
+  },
+  {
+   "type": "flow",
+   "name": "checklist",
+   "eyebrow": "Contract checklist",
+   "title": "Seven sections to read *before you sign*",
+   "steps": [
+    ["The scope", "Duties, the systems it logs in to, and what it must ask a person about first."],
+    ["Ownership", "Your data, its instructions and its log belong to you."],
+    ["Where the data goes", "Every other company that touches it, where it's stored, breach notice."],
+    ["Mistakes", "How fast they respond, who fixes the cause, and the liability cap."],
+    ["Maintenance", "Who updates it when your business changes, and what that costs."],
+    ["Price changes", "Every charge, usage overages, and the notice before an increase."],
+    ["The way out", "Notice period, a full export, and written proof of deletion."]
+   ]
+  },
+  {
+   "type": "quote",
+   "name": "quote",
+   "text": "Assume that whatever your AI Employee tells a customer, *you said it.*",
+   "by": "Brandon Upright"
+  },
+  {
+   "type": "table",
+   "name": "data-questions",
+   "title": "Questions to ask about *your data*",
+   "head": ["Ask", "A good answer"],
+   "rows": [
+    ["Who else processes our data?", "A named list of subprocessors, and notice before a new one is added"],
+    ["Is any of it used to train models?", "No, by the provider or anyone it works with, in writing"],
+    ["Where is it stored, and for how long?", "A stated location and a set retention period"],
+    ["How fast will we hear about a breach?", "A set number of hours, written into the contract"],
+    ["What happens to it when we leave?", "A full export, then deletion with written confirmation"]
+   ],
+   "source": "Put the answers in the contract or a data processing agreement"
+  },
+  {
+   "type": "table",
+   "name": "red-flags",
+   "title": "Red flags, and *what to ask for instead*",
+   "head": ["If the contract says", "Ask for"],
+   "rows": [
+    ["\"AI-powered customer support\"", "A list of duties, systems and asks-first items"],
+    ["We may use customer content to improve our services", "No training on your data, instructions or logs"],
+    ["Instructions and workflows belong to the provider", "You own the instructions and the activity log"],
+    ["Fees may change at any time", "Notice before an increase, and the right to leave"],
+    ["Three-year term, renews automatically", "A short first term, then a monthly notice period"],
+    ["One liability cap for everything", "A separate, higher cap for data breaches"]
+   ],
+   "source": "General information, not legal advice"
+  },
+  {
+   "type": "flow",
+   "name": "exit",
+   "eyebrow": "Ending the contract",
+   "title": "What should happen *when you leave*",
+   "steps": [
+    ["Give notice", "The period set in the contract, with no penalty after the first term."],
+    ["Export everything", "Your data, its written instructions and its activity log, in a readable format."],
+    ["Revoke every login", "Email, calendar, CRM and every other system it held access to. Check it yourself."],
+    ["Confirm deletion", "The provider deletes your data and confirms it in writing."]
+   ]
+  }
+ ]
+}
