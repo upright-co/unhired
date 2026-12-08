@@ -1,0 +1,170 @@
+<!doctype html><html><head><meta charset="utf-8">
+<title>What do you hold on me?</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=block" rel="stylesheet">
+<!-- Animated LinkedIn post, 1080x1350 (4:5), seamless loop of DURATION seconds.
+     Layout: inbox/queue that empties (6 sources empty into one access-request export).
+     scripts/render-animation.mjs renders it to MP4. -->
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#9452F2}
+.b{position:relative;width:1080px;height:1350px;overflow:hidden;background:#9452F2;color:#fff;font-family:'DM Sans',sans-serif}
+.shade{position:absolute;width:900px;height:900px;border-radius:50%;background:#09070F;opacity:.16;left:-420px;bottom:-460px}
+.shade2{position:absolute;width:560px;height:560px;border-radius:50%;background:#F65663;filter:blur(160px);opacity:.28;right:-200px;top:-160px}
+.head{position:absolute;left:44px;right:44px;top:44px;display:flex;align-items:center;justify-content:flex-start}
+.head img{height:24px;opacity:.7;display:block}
+.tag{font:600 15px 'JetBrains Mono',monospace;letter-spacing:.16em;color:#fff;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:10px 20px}
+h1{position:absolute;left:44px;top:112px;width:600px;font:700 82px/1.0 'Sora',sans-serif;letter-spacing:-3.4px}
+h1 span{color:#09070F}
+.sub{position:absolute;left:44px;top:300px;width:600px;font:400 24px/1.4 'DM Sans';color:rgba(255,255,255,.86)}
+.sub b{font-weight:700;color:#fff}
+
+.day{position:absolute;right:44px;top:112px;width:330px;height:262px;border-radius:26px;background:#09070F;padding:24px 28px}
+.day .logo{position:absolute;right:28px;top:26px;height:24px;opacity:.7}
+.day .lbl{font:600 14px 'JetBrains Mono',monospace;letter-spacing:.18em;color:rgba(255,255,255,.55)}
+.day .num{margin-top:4px;font:700 124px/1 'JetBrains Mono',monospace;letter-spacing:-6px;background:linear-gradient(90deg,#F65663,#B07CFF);-webkit-background-clip:text;color:transparent}
+.day .of{margin-top:6px;font:500 19px 'DM Sans';color:rgba(255,255,255,.78)}
+.bar{position:absolute;left:28px;right:28px;bottom:24px;height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#F65663,#B07CFF);border-radius:99px}
+
+.stage{position:absolute;inset:0}
+.colh{position:absolute;top:410px;font:600 14px 'JetBrains Mono',monospace;letter-spacing:.18em;color:rgba(255,255,255,.75)}
+.src{position:absolute;left:44px;width:470px;height:98px;border-radius:20px;background:#09070F;padding:0 22px;display:flex;align-items:center;gap:16px;border:2px solid transparent}
+.src .ic{width:46px;height:46px;border-radius:13px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font:700 15px 'JetBrains Mono',monospace;color:rgba(255,255,255,.7);flex:none}
+.src .tx{flex:1;min-width:0}
+.src .nm{font:600 21px 'Sora';letter-spacing:-.5px;white-space:nowrap}
+.src .who{margin-top:6px;display:inline-block;font:600 11.5px 'JetBrains Mono',monospace;letter-spacing:.12em;padding:4px 8px;border-radius:6px}
+.src .who.ai{color:#FF8A94;border:1.2px solid rgba(246,86,99,.6);background:rgba(246,86,99,.1)}
+.src .who.you{color:rgba(255,255,255,.6);border:1.2px solid rgba(255,255,255,.25)}
+.src .ct{font:700 34px 'JetBrains Mono',monospace;letter-spacing:-1px;min-width:66px;text-align:right}
+
+.exp{position:absolute;left:566px;right:44px;top:446px;height:668px;border-radius:24px;background:#F4F2F8;color:#09070F;padding:26px 28px;overflow:hidden}
+.exp .eh{display:flex;align-items:center;justify-content:space-between}
+.exp .et{font:700 26px 'Sora';letter-spacing:-.8px}
+.exp .es{font:600 12.5px 'JetBrains Mono',monospace;letter-spacing:.14em;color:#9452F2}
+.exp .rule{margin:16px 0 6px;height:2px;background:rgba(9,7,15,.1)}
+.ln{display:flex;align-items:center;justify-content:space-between;height:62px;border-bottom:1.5px dashed rgba(9,7,15,.14);font:500 19px 'DM Sans';color:#09070F}
+.ln b{font:700 22px 'JetBrains Mono',monospace}
+.ln .dot{width:10px;height:10px;border-radius:50%;margin-right:12px;flex:none}
+.ln .l{display:flex;align-items:center}
+.tot{margin-top:18px;display:flex;align-items:baseline;justify-content:space-between}
+.tot span{font:600 13px 'JetBrains Mono',monospace;letter-spacing:.16em;color:rgba(9,7,15,.55)}
+.tot b{font:700 46px 'Sora';letter-spacing:-2px}
+.stamp{position:absolute;right:30px;bottom:30px;border:4px solid #F65663;color:#F65663;border-radius:14px;padding:10px 18px;font:700 26px 'JetBrains Mono',monospace;letter-spacing:.1em;transform:rotate(-8deg);opacity:0;background:rgba(244,242,248,.9)}
+
+.tok{position:absolute;width:16px;height:16px;border-radius:50%;background:#F65663;box-shadow:0 0 0 4px rgba(246,86,99,.25);opacity:0}
+
+.banner{position:absolute;left:44px;right:44px;top:1144px;height:112px;border-radius:22px;background:#09070F;display:flex;align-items:center;padding:0 32px;font:600 27px/1.3 'Sora';letter-spacing:-.6px}
+.banner .gr{background:linear-gradient(90deg,#F65663,#B07CFF);-webkit-background-clip:text;color:transparent}
+.caret{display:inline-block;width:3px;height:28px;background:#F65663;vertical-align:-4px;margin-left:3px}
+.foot{position:absolute;left:44px;right:44px;bottom:32px;display:flex;justify-content:space-between;align-items:center;font:500 16px 'DM Sans';color:rgba(255,255,255,.8)}
+.foot .mono{font:500 16px 'JetBrains Mono',monospace;letter-spacing:.08em;color:rgba(255,255,255,.85)}
+</style></head><body><div class="b">
+<div class="shade"></div><div class="shade2"></div>
+<div class="head"><div class="tag">ACCESS REQUEST</div></div>
+<h1>"What do you<br><span>hold on me?"</span></h1>
+<p class="sub">Once an AI Employee works your inbox, the answer includes <b>everything it wrote down.</b></p>
+<div class="day"><img class="logo" src="../facebook/logo-ondark.png" alt="Unhired"><div class="lbl">DAY</div><div class="num" id="day">01</div><div class="of">of 30 to respond under PIPEDA</div><div class="bar"><i id="bar"></i></div></div>
+
+<div class="stage" id="stage">
+ <div class="colh" style="left:44px">WHERE YOU SEARCH</div>
+ <div class="colh" style="left:566px;top:410px">WHAT THEY GET</div>
+ <div id="srcs"></div>
+ <div class="exp"><div class="eh"><div class="et">Export, one customer</div><div class="es" id="es">GATHERING</div></div><div class="rule"></div>
+  <div id="lines"></div>
+  <div class="tot"><span>RECORDS FOUND</span><b id="tot">0</b></div>
+  <div class="stamp" id="stamp">SENT · DAY 6</div>
+ </div>
+ <div id="toks"></div>
+ <div class="banner"><div id="btxt"></div></div>
+</div>
+<div class="foot"><span>Example request. PIPEDA s. 8(3)</span><span class="mono">unhired.io</span></div>
+</div>
+
+<script>
+window.DURATION=20;
+const SRC=[
+ {ic:'01',nm:'Client file',n:1,ai:false},
+ {ic:'02',nm:'Email inbox',n:14,ai:false},
+ {ic:'03',nm:'Chat transcripts',n:6,ai:true},
+ {ic:'04',nm:'Call recordings',n:3,ai:true},
+ {ic:'05',nm:'Notes it left on the file',n:9,ai:true},
+ {ic:'06',nm:'Its activity log',n:41,ai:true},
+];
+const LINE=['Client file','Emails','Chat transcripts','Call recordings','Notes from the AI Employee','Activity log entries'];
+const BANNER=['4 of the 6 places to search ','came from the AI Employee.'];
+const T=window.DURATION, START=.9, STEP=2.1, RUN=1.7, TOP=446, RH=98, GAP=13;
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+SRC.forEach((s,i)=>{
+ const el=document.createElement('div');el.className='src';el.id='s'+i;el.style.top=(TOP+i*(RH+GAP))+'px';
+ el.innerHTML=`<div class="ic">${s.ic}</div><div class="tx"><div class="nm">${s.nm}</div><span class="who ${s.ai?'ai':'you'}">${s.ai?'AI EMPLOYEE':'YOUR TEAM'}</span></div><div class="ct">${s.n}</div>`;
+ $('srcs').appendChild(el);
+ const ln=document.createElement('div');ln.className='ln';ln.id='l'+i;
+ ln.innerHTML=`<span class="l"><span class="dot" style="background:${s.ai?'#F65663':'#9452F2'}"></span>${LINE[i]}</span><b>0</b>`;
+ $('lines').appendChild(ln);
+ for(let k=0;k<5;k++){const t=document.createElement('div');t.className='tok';t.id=`t${i}_${k}`;$('toks').appendChild(t);}
+});
+const total=SRC.reduce((a,s)=>a+s.n,0);
+const ENDRUN=START+(SRC.length-1)*STEP+RUN;
+
+window.render=function(tt){
+ let t=((tt%T)+T)%T, op=1;
+ const fo=T-1.2;
+ if(t>=fo&&t<fo+.5)op=1-ease((t-fo)/.5);
+ if(t>=fo+.5){op=ease(clamp((t-fo-.5)/.5));t=0;}
+ $('stage').style.opacity=op;
+ let found=0,doneN=0,active=-1;
+ SRC.forEach((s,i)=>{
+  const st=START+i*STEP,p=clamp((t-st)/RUN),run=t>=st&&t<st+RUN,done=t>=st+RUN;
+  if(run)active=i; if(done)doneN++;
+  const el=$('s'+i),ct=el.querySelector('.ct');
+  const left=Math.round(s.n*(1-ease(p)));
+  ct.textContent=left;
+  ct.style.color=done?'rgba(255,255,255,.3)':(run?(s.ai?'#FF8A94':'#C6A2FF'):'#fff');
+  const lift=run?ease(clamp((t-st)/.25)):0;
+  el.style.transform=`translateX(${12*lift}px) scale(${1+.02*lift})`;
+  el.style.borderColor=run?(s.ai?'rgba(246,86,99,.9)':'rgba(255,255,255,.75)'):'transparent';
+  el.style.boxShadow=run?`0 0 ${40*lift}px rgba(9,7,15,.45)`:'none';
+  el.style.opacity=done?.62:1;
+  // export line
+  const ln=$('l'+i),lp=back(clamp((t-st-.15)/.45));
+  ln.style.opacity=clamp((t-st-.15)/.3);
+  ln.style.transform=`translateX(${(1-clamp(lp,0,1.2))*30}px)`;
+  const got=s.n-left; ln.querySelector('b').textContent=got; found+=got;
+  ln.querySelector('b').style.color=run?(s.ai?'#F65663':'#9452F2'):'#09070F';
+  // tokens fly from source row to the export card
+  for(let k=0;k<5;k++){
+   const tk=$(`t${i}_${k}`),ts=st+.1+k*.26,tp=clamp((t-ts)/.55);
+   if(tp<=0||tp>=1){tk.style.opacity=0;continue;}
+   const x0=500,y0=TOP+i*(RH+GAP)+RH/2-8,x1=600,y1=TOP+92+i*62+23;
+   const e=ease(tp),x=x0+(x1-x0)*e,y=y0+(y1-y0)*e-Math.sin(Math.PI*e)*60;
+   tk.style.left=x+'px';tk.style.top=y+'px';tk.style.opacity=Math.sin(Math.PI*tp);
+   tk.style.background=s.ai?'#F65663':'#fff';
+  }
+ });
+ $('tot').textContent=found;
+ // day counter: one day per source
+ const dayF=active>=0?active+1+ease(clamp((t-(START+active*STEP))/RUN)):Math.max(1,doneN);
+ const day=Math.min(6,Math.max(1,Math.floor(active>=0?active+1:doneN||1)));
+ $('day').textContent=String(day).padStart(2,'0');
+ $('bar').style.width=(Math.min(6,dayF)/30*100)+'%';
+ // stamp + status
+ const sk=clamp((t-(ENDRUN+.2))/.35);
+ $('stamp').style.opacity=sk;
+ $('stamp').style.transform=`rotate(-8deg) scale(${1.6-.6*ease(sk)})`;
+ $('es').textContent=t>=ENDRUN+.2?'READY TO SEND':'GATHERING';
+ $('es').style.color=t>=ENDRUN+.2?'#F65663':'#9452F2';
+ // banner typewriter
+ const full=BANNER[0]+BANNER[1],bp=clamp((t-(ENDRUN+.6))/1.9),n=Math.round(full.length*bp);
+ const a=full.slice(0,Math.min(n,BANNER[0].length)),b=n>BANNER[0].length?full.slice(BANNER[0].length,n):'';
+ const blink=(bp<1||Math.floor(t*2.5)%2)?1:0;
+ $('btxt').innerHTML=(n===0?'<span style="color:rgba(255,255,255,.45)">Searching every place a record could sit</span>':'')+a+(b?`<span class="gr">${b}</span>`:'')+`<span class="caret" style="opacity:${blink}"></span>`;
+};
+
+window.ready=document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))));
+if(!location.search.includes('capture')){const t0=performance.now();window.ready.then(()=>{const loop=()=>{render((performance.now()-t0)/1000);requestAnimationFrame(loop)};loop();});}
+else render(0);
+</script>
+</body></html>

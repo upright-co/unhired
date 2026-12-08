@@ -1,0 +1,69 @@
+{
+ "images": [
+  {
+   "type": "cover",
+   "name": "cover",
+   "eyebrow": "AI Employee 101 · Privacy",
+   "title": "Your AI Employee is *covered by privacy law*",
+   "sub": "Notice, vendors, access requests, retention and breaches: what a small business owes its customers.",
+   "avatar": "ai-customer-support",
+   "series": "The AI Employee · unhired.io"
+  },
+  {
+   "type": "table",
+   "name": "which-rules",
+   "title": "Which privacy rules *apply to it*",
+   "head": ["Customers in", "The main rules", "What they ask of you"],
+   "rows": [
+    ["Canada", "PIPEDA and its ten fair information principles", "Consent, limited collection, safeguards, access, accountability for processors"],
+    ["The EU", "GDPR", "A written contract with every processor, access within one month, breach reports within 72 hours"],
+    ["The US", "FTC Act, HIPAA for health, state consumer privacy laws", "No deceptive privacy changes, business associate agreements for patient data"]
+   ],
+   "source": "OPC, GDPR, FTC. General information, not legal advice"
+  },
+  {
+   "type": "quote",
+   "name": "quote",
+   "text": "None of these laws care whether a person or an AI read the email. They care *what was collected and where it went.*",
+   "by": "Brandon Upright"
+  },
+  {
+   "type": "flow",
+   "name": "access-request",
+   "eyebrow": "Access requests",
+   "title": "Answering *\"what do you hold on me?\"*",
+   "steps": [
+    ["Log the request", "Note the date. PIPEDA gives you 30 days, GDPR one month."],
+    ["Search your own systems", "The client file, email, calendar and booking history."],
+    ["Pull the AI Employee's records", "Its messages, chat transcripts, call recordings, notes and log entries about this person."],
+    ["Check the provider's copies", "Anything the provider or model companies still store about them."],
+    ["Send it and fix errors", "Correct wrong details everywhere, including what the AI Employee remembers."]
+   ]
+  },
+  {
+   "type": "stats",
+   "name": "deadlines",
+   "title": "Privacy deadlines *worth knowing*",
+   "items": [
+    ["30 days", "to answer an access request under PIPEDA"],
+    ["72 hours", "to report a breach to the authority under GDPR"],
+    ["2 years", "to keep a record of every breach (24 months) under PIPEDA rules"]
+   ],
+   "source": "PIPEDA s. 8(3), GDPR Art. 33, SOR/2018-64 s. 6"
+  },
+  {
+   "type": "flow",
+   "name": "checklist",
+   "eyebrow": "This week",
+   "title": "A privacy checklist *before it goes live*",
+   "steps": [
+    ["Sign with every processor", "A data processing agreement, or a business associate agreement for patient data."],
+    ["Update your privacy notice", "Say an AI system handles enquiries and where data may be processed."],
+    ["Limit what it collects", "Write the limits into its instructions and set a retention period for logs."],
+    ["Test an access request", "Pull everything about one customer and time it."],
+    ["Keep a person on big decisions", "Housing, credit, jobs and access to a service."],
+    ["Write down breach deadlines", "Check the provider's notice period fits inside them."]
+   ]
+  }
+ ]
+}
