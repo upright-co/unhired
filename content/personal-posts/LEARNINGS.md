@@ -4,7 +4,7 @@ Rewritten every morning by the `personal-posts-review` routine from the numbers 
 and X (`scripts/posts-report.mjs` in the portal repo). The daily writer reads this before it picks
 stories, hooks and images. Score = 5 × comments + 3 × shares + reactions, because comments are the goal.
 
-Last updated: 2026-12-08 (0 measured posts, last 7 days; 23 over 30 days; none logged after 11-26)
+Last updated: 2026-12-09 (0 measured posts, last 7 days; 23 over 30 days; none logged after 11-26)
 
 ## Do more of
 - Use the story's own picture: the disputed site, a rendering of it, the real landscape or the real
@@ -54,7 +54,7 @@ Last updated: 2026-12-08 (0 measured posts, last 7 days; 23 over 30 days; none l
   the site and the lake, credited, no people.
 - The report tags the fights as "statement" hooks though they open "Would you want"; ignore that
   split. Each post carries Brandon's own link comment, so 1 comment on a platform means nobody replied.
-- The 7-day list is empty again on 12-08 (fifth day running). Day files exist for 11-27, 11-28, 11-30,
-  12-02, 12-04, 12-05 and 12-06 (none for 12-07 or 12-08), but none reached the portal, so nothing could
+- The 7-day list is empty again on 12-09 (sixth day running). Day files exist for 11-27, 11-28, 11-30,
+  12-02, 12-04, 12-05, 12-06 and 12-08 (none for 12-07), but none reached the portal, so nothing could
   be ticked or measured.
   Every finding above still rests on the 23 posts measured over 30 days. Nothing new to confirm or drop.
