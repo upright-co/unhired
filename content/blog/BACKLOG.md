@@ -64,3 +64,19 @@ Every article must work for small and medium businesses across industries, never
 - [x] How to tell your team you're bringing in an AI Employee (keyword: introducing AI to employees) → introducing-ai-to-employees
 - [x] AI Employee contracts: what to check before you sign with a provider (keyword: AI employee contract) → ai-employee-contract
 - [x] AI Employees and privacy law for small businesses (keyword: AI privacy small business) → ai-privacy-small-business
+
+## Added 2026-12-09 (backlog had run out again)
+- [x] AI Payroll Administrator: timesheets in, pay run checked, a person approves (keyword: AI payroll administrator) → ai-payroll-administrator
+- [ ] AI Employee vs. chatbot: what each one does and when you need which (keyword: AI employee vs chatbot)
+- [ ] When an AI Employee should hand a conversation to a person (keyword: AI human handoff)
+- [ ] AI Inventory clerk: stock counts, reorder points and purchase orders (keyword: AI inventory management)
+- [ ] AI Employees for financial advisors and mortgage brokers (keyword: AI for financial advisors)
+- [ ] How to test an AI Employee before it talks to a customer (keyword: AI employee testing)
+- [ ] AI Purchasing assistant: quotes, purchase orders and supplier follow-up (keyword: AI purchasing assistant)
+- [ ] AI Employees for hotels and short-term rentals (keyword: AI for hotels)
+- [ ] AI Lead Qualification: who gets a call back first, and why (keyword: AI lead qualification)
+- [ ] How to switch AI Employee providers without losing what it knows (keyword: switching AI providers)
+- [ ] AI Client Onboarding specialist: documents, logins and the first two weeks (keyword: AI client onboarding)
+- [ ] AI Employees for IT service providers (keyword: AI for managed service providers)
+- [ ] AI Employees for schools, tutoring centres and childcare (keyword: AI for childcare centers)
+- [ ] AI Employees for architecture and engineering firms (keyword: AI for engineering firms)

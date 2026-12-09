@@ -1,0 +1,93 @@
+{
+ "images": [
+  {
+   "type": "cover",
+   "name": "cover",
+   "eyebrow": "AI Employee roles · Payroll",
+   "title": "The *AI payroll* administrator",
+   "sub": "Timesheets chased, hours checked and the pay run drafted, with a person approving every one.",
+   "avatar": "ai-bookkeeper",
+   "series": "The AI Employee · unhired.io"
+  },
+  {
+   "type": "breakdown",
+   "name": "duties",
+   "title": "Payroll, *duty by duty*",
+   "rows": [
+    ["Getting the hours in", "Chases missing timesheets by email or text until each is in or a manager confirms the hours.", "alone"],
+    ["Checking hours", "Compares each timesheet to the schedule and your overtime, break and leave rules. Sends questions to the manager.", "reports"],
+    ["Hires, changes, leavers", "Drafts each change from a signed document and attaches it. Nothing saves without approval.", "asks"],
+    ["Preparing the pay run", "Builds the draft and lists what changed since last period. A person submits it.", "asks"],
+    ["Employee questions", "Answers from the employee's own pay stubs and balances. Disputes go to a person.", "alone"],
+    ["Keeping the calendar", "Checks that each tax deposit and filing went out, and reports any that didn't.", "reports"]
+   ]
+  },
+  {
+   "type": "stats",
+   "name": "diversion",
+   "title": "Why bank changes *stay with a person*",
+   "items": [
+    ["1,053", "Payroll diversion complaints to the FBI, January 2018 to June 2019"],
+    ["$7,904", "Average reported loss in a complaint"]
+   ],
+   "source": "Source: FBI Internet Crime Complaint Center, alert I-091019-PSA"
+  },
+  {
+   "type": "timeline",
+   "name": "monday",
+   "title": "The Monday before payday at a *45-person clinic group*",
+   "avatar": "ai-bookkeeper",
+   "role": "AI Employee, payroll",
+   "roleSub": "Reports to the office manager",
+   "rows": [
+    ["7:00 am", "Pay period closed Sunday. 41 of 45 timesheets are in. Texts the four people missing one."],
+    ["8:15 am", "An 11-hour front-desk shift with no overtime approval. Asks the clinic manager.", "you"],
+    ["9:40 am", "Email asks to move a direct deposit to a new account by Friday. Holds it for a phone call.", "you"],
+    ["11:00 am", "Raise effective the 9th. Drafts two rates for the period and attaches the signed letter.", "you"],
+    ["1:30 pm", "Answers three questions about vacation balances from the records."],
+    ["2:45 pm", "Tomorrow's new hire hasn't returned a tax form. Sends the second reminder."],
+    ["4:30 pm", "One timesheet still missing. Sends the manager the scheduled hours to confirm.", "you"]
+   ],
+   "source": "Example day"
+  },
+  {
+   "type": "table",
+   "name": "penalties",
+   "title": "What a *late payroll tax deposit* costs",
+   "head": ["How late the deposit is", "Penalty on the unpaid deposit", "On a $10,000 deposit"],
+   "rows": [
+    ["1 to 5 calendar days", "2%", "$200"],
+    ["6 to 15 calendar days", "5%", "$500"],
+    ["More than 15 calendar days", "10%", "$1,000"],
+    ["More than 10 days after an IRS notice", "15%", "$1,500"]
+   ],
+   "source": "Source: IRS, Failure to Deposit Penalty (US)"
+  },
+  {
+   "type": "cost",
+   "name": "cost",
+   "eyebrow": "The cost",
+   "title": "What a payroll seat *costs*",
+   "suffix": " / yr",
+   "highlight": null,
+   "rows": [
+    ["Payroll and timekeeping clerks, US median", 58260, "About $28.01 an hour, May 2025."],
+    ["Clerk with benefits and payroll taxes", 83200, "Wages are about 70% of compensation."]
+   ],
+   "source": "Source: US Bureau of Labor Statistics, Occupational Outlook Handbook (May 2025) and ECEC"
+  },
+  {
+   "type": "flow",
+   "name": "setup",
+   "title": "How an AI payroll administrator *is set up*",
+   "steps": [
+    ["Write down the pay rules", "Pay schedules, overtime, breaks, leave, shift premiums and who approves what."],
+    ["List the documents", "What has to be on file before a hire, a raise or a deduction is entered."],
+    ["Set the limits", "How much someone's pay can move from last period before it's flagged."],
+    ["Connect with a draft-only role", "Time tracking, payroll software and a mailbox. No submitting runs, no editing bank details."],
+    ["Test on past pay runs", "Feed it three closed periods and compare its drafts to what was paid."],
+    ["Run side by side", "Two or three live periods with a person doing payroll as usual and checking its draft."]
+   ]
+  }
+ ]
+}

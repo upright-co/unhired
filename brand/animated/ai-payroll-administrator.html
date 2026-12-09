@@ -1,0 +1,179 @@
+<!doctype html><html><head><meta charset="utf-8">
+<title>AI Payroll Administrator</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=block" rel="stylesheet">
+<!-- Animated LinkedIn post, 1080x1350 (4:5), seamless loop of DURATION seconds.
+     Open in a browser to watch it live. scripts/render-animation.mjs calls window.render(t) frame by frame (?capture).
+     render(t) is pure. Look: bar race of a 45-person draft pay run on flat mist light, headline at the bottom. -->
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#F4F2F8}
+.b{position:relative;width:1080px;height:1350px;overflow:hidden;background:#F4F2F8;color:#09070F;font-family:'DM Sans',sans-serif}
+.head{position:absolute;left:48px;right:48px;top:44px;display:flex;align-items:center;justify-content:space-between}
+.head img{height:24px;opacity:.7;display:block}
+.tag{font:600 14px 'JetBrains Mono',monospace;letter-spacing:.16em;color:#09070F;border:1.5px solid rgba(9,7,15,.3);border-radius:999px;padding:9px 18px}
+.stage{position:absolute;inset:0}
+
+.chart{position:absolute;left:48px;top:104px;width:984px;height:446px;border-radius:28px;background:#fff;border:1.5px solid rgba(9,7,15,.08)}
+.clbl{position:absolute;left:28px;top:26px;font:600 13px 'JetBrains Mono',monospace;letter-spacing:.16em;color:rgba(9,7,15,.55)}
+.key{position:absolute;right:28px;top:24px;display:flex;gap:20px;font:500 15px 'DM Sans';color:rgba(9,7,15,.6)}
+.key span{display:flex;align-items:center;gap:8px}
+.key i{display:block;width:12px;height:12px;border-radius:3px}
+.bars{position:absolute;left:28px;top:70px;width:928px;height:276px}
+.base{position:absolute;left:0;right:0;bottom:0;height:1.5px;background:rgba(9,7,15,.16)}
+.ghost{position:absolute;bottom:0;width:12px;border-radius:4px 4px 0 0;background:rgba(9,7,15,.08)}
+.ghost.new{background:none;border:1.5px dashed rgba(9,7,15,.22);border-bottom:0}
+.fill{position:absolute;bottom:0;width:12px;border-radius:4px 4px 0 0;background:#09070F}
+.mark{position:absolute;width:12px;height:2.5px;background:#fff}
+.pin{position:absolute;width:30px;height:30px;margin-left:-9px;border-radius:50%;font:600 15px/30px 'JetBrains Mono',monospace;text-align:center;color:#fff}
+.scan{position:absolute;top:-8px;bottom:0;width:3px;margin-left:-1.5px;border-radius:2px;background:linear-gradient(180deg,#F65663,#9452F2)}
+.scan::after{content:"";position:absolute;inset:0 -14px;background:linear-gradient(90deg,transparent,rgba(246,86,99,.16),transparent)}
+.tally{position:absolute;left:28px;right:28px;top:366px;display:flex;gap:14px}
+.tb{flex:1;height:58px;border-radius:16px;background:#F4F2F8;display:flex;align-items:center;padding:0 20px;gap:12px}
+.tb b{font:600 30px 'JetBrains Mono',monospace;letter-spacing:-1px;min-width:44px}
+.tb span{font:500 17px 'DM Sans';color:rgba(9,7,15,.65)}
+.tb.ch b{color:#F65663}
+
+.llbl{position:absolute;left:52px;top:572px;font:600 13px 'JetBrains Mono',monospace;letter-spacing:.16em;color:rgba(9,7,15,.55)}
+.rows{position:absolute;left:48px;top:604px;width:984px}
+.slot{position:relative;height:100px;margin-bottom:10px}
+.ph{position:absolute;inset:0;border-radius:20px;border:1.5px dashed rgba(9,7,15,.16)}
+.row{position:absolute;inset:0;border-radius:20px;background:#fff;border:1.5px solid rgba(9,7,15,.08);display:flex;align-items:center;padding:0 22px;gap:18px}
+.num{flex:none;width:46px;height:46px;border-radius:50%;font:600 19px/46px 'JetBrains Mono',monospace;text-align:center;color:#fff}
+.tx{flex:1;min-width:0}
+.ttl{font:600 24px 'Sora',sans-serif;letter-spacing:-.7px}
+.d{margin-top:5px;height:25px;font:400 19px/25px 'DM Sans';color:rgba(9,7,15,.68);white-space:nowrap}
+.caret{display:inline-block;width:2px;height:17px;background:#F65663;vertical-align:-2px;margin-left:2px}
+.pill{flex:none;height:38px;padding:0 16px;border-radius:999px;font:600 14px/35px 'JetBrains Mono',monospace;letter-spacing:.04em;white-space:nowrap;border:1.5px solid transparent}
+
+.ok{position:absolute;left:48px;top:1050px;width:984px;height:62px;border-radius:999px;border:1.5px dashed rgba(9,7,15,.22);overflow:hidden}
+.okfill{position:absolute;left:0;top:0;bottom:0;background:#09070F;border-radius:999px}
+.okin{position:absolute;inset:0;display:flex;align-items:center;padding:0 26px;gap:12px}
+.okdot{width:10px;height:10px;border-radius:50%;background:#F65663}
+.oktxt{font:600 19px 'DM Sans'}
+.okr{margin-left:auto;font:600 14px 'JetBrains Mono',monospace;letter-spacing:.12em}
+.oktick{width:22px;height:22px}
+
+h1{position:absolute;left:48px;right:48px;top:1142px;font:700 64px/1.04 'Sora',sans-serif;letter-spacing:-2.8px}
+h1 span{background:linear-gradient(90deg,#F65663,#9452F2);-webkit-background-clip:text;color:transparent}
+.foot{position:absolute;left:52px;bottom:26px;font:500 15px 'DM Sans';color:rgba(9,7,15,.5)}
+</style></head><body><div class="b">
+<div class="head"><div class="tag">DRAFT PAY RUN · 45 PEOPLE</div><img src="../../public/unhired-logo.png" alt="Unhired"></div>
+
+<div class="stage" id="stage">
+ <div class="chart">
+  <div class="clbl">GROSS PAY, THIS PERIOD VS LAST</div>
+  <div class="key"><span><i style="background:rgba(9,7,15,.12)"></i>last period</span><span><i style="background:#09070F"></i>matches</span><span><i style="background:linear-gradient(90deg,#F65663,#9452F2)"></i>changed</span></div>
+  <div class="bars" id="bars"><div class="base"></div><div class="scan" id="scan"></div></div>
+  <div class="tally">
+   <div class="tb"><b id="c0">0</b><span>checked</span></div>
+   <div class="tb"><b id="c1">0</b><span>match last period</span></div>
+   <div class="tb ch"><b id="c2">0</b><span>changed</span></div>
+  </div>
+ </div>
+ <div class="llbl">WHAT CHANGED, ON ONE PAGE</div>
+ <div class="rows" id="rows"></div>
+ <div class="ok" id="ok"><div class="okfill" id="okfill"></div>
+  <div class="okin"><div class="okdot" id="okdot"></div>
+   <svg class="oktick" id="oktick" viewBox="0 0 22 22"><path d="M4 11.5l4.5 4.5L18 6.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   <div class="oktxt" id="oktxt"></div><div class="okr" id="okr"></div></div>
+ </div>
+</div>
+
+<h1>45 pay stubs,<br><span>one page to review.</span></h1>
+<div class="foot">Example pay run at a 45-person business</div>
+</div>
+
+<script>
+window.DURATION=18;
+const T=window.DURATION, N=45, S0=.8, PER=.16, SLOT=928/N, AREA=276;
+const CORAL='#F65663', VIOLET='#9452F2', INK='#09070F';
+// the four people whose pay moved since last period
+const FL={
+ 6:{n:1,col:VIOLET,last:null,h:132,ttl:'New hire, first pay',d:'Offer letter and tax form are on file.',ask:'needs approval',done:'approved'},
+ 17:{n:2,col:VIOLET,last:150,h:178,ttl:'Raise effective the 9th',d:'Two rates in one period. Signed letter attached.',ask:'needs approval',done:'approved'},
+ 28:{n:3,col:CORAL,last:142,h:174,ttl:'11-hour shift on Thursday',d:'No overtime approval yet. Manager asked.',ask:'manager asked',done:'manager approved'},
+ 37:{n:4,col:CORAL,last:160,h:160,ttl:'New bank account requested',d:'Held. Call the number already on file.',ask:'held for a call',done:'confirmed by phone'},
+};
+const FI=Object.keys(FL).map(Number);
+const H=i=>FL[i]?FL[i].h:110+((i*37)%11)*10+((i*13)%5)*6;
+const LAST=i=>FL[i]?FL[i].last:H(i);
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
+
+const bars=$('bars');
+for(let i=0;i<N;i++){
+ const x=i*SLOT+(SLOT-12)/2, f=FL[i];
+ const g=document.createElement('div');g.className='ghost'+(f&&f.last===null?' new':'');g.style.left=x+'px';g.style.height=(f&&f.last===null?f.h:LAST(i))+'px';bars.appendChild(g);
+ const fl=document.createElement('div');fl.className='fill';fl.id='f'+i;fl.style.left=x+'px';if(f)fl.style.background=f.col;bars.appendChild(fl);
+ if(f&&f.last!==null&&f.h>f.last){const m=document.createElement('div');m.className='mark';m.id='m'+i;m.style.left=x+'px';m.style.bottom=(f.last-1)+'px';bars.appendChild(m);}
+ if(f){const p=document.createElement('div');p.className='pin';p.id='p'+i;p.textContent=f.n;p.style.left=x+'px';p.style.bottom=(f.h+10)+'px';p.style.background=f.col;bars.appendChild(p);}
+}
+FI.forEach((i,j)=>{const f=FL[i];const s=document.createElement('div');s.className='slot';
+ s.innerHTML=`<div class="ph" id="ph${j}"></div><div class="row" id="r${j}"><div class="num" style="background:${f.col}">${f.n}</div><div class="tx"><div class="ttl">${f.ttl}</div><div class="d" id="d${j}"></div></div><div class="pill" id="pl${j}"></div></div>`;
+ $('rows').appendChild(s);});
+
+const SCAN_END=S0+N*PER;            // 8.0
+const DEC0=9.3, DECSTEP=.75;        // a person decides each item
+const WAIT=8.5, APPROVE=12.7;
+
+window.render=function(tt){
+ let t=((tt%T)+T)%T, op=1;
+ const fo=T-1.3;
+ if(t>=fo&&t<fo+.5)op=1-ease((t-fo)/.5);
+ if(t>=fo+.5){op=ease(clamp((t-fo-.5)/.5));t=0;}
+ $('stage').style.opacity=op;
+
+ // bars grow as the scan passes
+ let checked=0,changed=0;
+ for(let i=0;i<N;i++){
+  const s=S0+i*PER,k=ease(clamp((t-s)/.38)),f=FL[i];
+  const el=$('f'+i);el.style.height=(H(i)*k)+'px';el.style.opacity=k>0?1:0;
+  if(t>=s+.1){checked++;if(f)changed++;}
+  if(f){const pk=clamp((t-s-.25)/.35);const p=$('p'+i);p.style.opacity=pk>0?1:0;p.style.transform=`scale(${pk>0?back(pk):0})`;
+   const m=$('m'+i);if(m)m.style.opacity=k>.95?1:0;}
+ }
+ $('c0').textContent=checked;$('c1').textContent=checked-changed;$('c2').textContent=changed;
+ const sc=$('scan'),sk=clamp((t-S0)/(N*PER));
+ sc.style.left=(sk*928)+'px';
+ sc.style.opacity=clamp((t-S0+.3)/.3)*(1-clamp((t-SCAN_END)/.4));
+
+ // the one-page list
+ FI.forEach((i,j)=>{const f=FL[i],rt=S0+i*PER+.3;
+  const a=ease(clamp((t-rt)/.4));
+  $('ph'+j).style.opacity=1-a;
+  const r=$('r'+j);r.style.opacity=a;r.style.transform=`translateY(${(1-a)*14}px) scale(${.97+.03*a})`;
+  const tp=clamp((t-rt-.35)/1.15),n=Math.round(f.d.length*tp),typing=tp>0&&tp<1;
+  $('d'+j).innerHTML=f.d.slice(0,n)+(typing?'<span class="caret" style="opacity:'+(Math.floor(t*5)%2?0:1)+'"></span>':'');
+  const pl=$('pl'+j),pa=clamp((t-rt-1.55)/.35),dt=DEC0+j*DECSTEP,dk=clamp((t-dt)/.35);
+  const decided=t>=dt;
+  pl.textContent=decided?f.done:f.ask;
+  pl.style.opacity=pa>0?1:0;
+  pl.style.transform=`scale(${decided?(.9+.1*back(dk)):(pa>0?back(pa):0)})`;
+  if(decided){pl.style.background=INK;pl.style.color='#fff';pl.style.borderColor=INK;}
+  else {pl.style.background='transparent';pl.style.color=f.col;pl.style.borderColor=f.col;}
+  r.style.borderColor=(t>=rt&&!decided)?f.col:'rgba(9,7,15,.08)';
+ });
+
+ // approval bar: draft, then waiting on a person, then approved
+ const ak=ease(clamp((t-APPROVE)/.6)),waiting=t>=WAIT&&t<APPROVE+.25,approved=t>=APPROVE+.25;
+ $('okfill').style.width=(ak*100)+'%';
+ $('ok').style.borderColor=approved?INK:(waiting?'rgba(246,86,99,.7)':'rgba(9,7,15,.22)');
+ $('ok').style.borderStyle=approved?'solid':'dashed';
+ $('okdot').style.display=approved?'none':'block';
+ $('okdot').style.background=waiting?CORAL:'rgba(9,7,15,.25)';
+ $('okdot').style.transform=`scale(${waiting?1+.35*Math.sin(t*7):1})`;
+ $('oktick').style.display=approved?'block':'none';
+ $('oktxt').textContent=approved?'Approved by the office manager':(waiting?'Waiting for the office manager':'Draft in progress');
+ $('oktxt').style.color=approved?'#fff':(waiting?INK:'rgba(9,7,15,.45)');
+ $('okr').textContent=approved?'TUE 10:12 AM':(waiting?'4 TO DECIDE':'');
+ if(waiting){const left=FI.filter((_,j)=>t<DEC0+j*DECSTEP).length;$('okr').textContent=left>0?left+' TO DECIDE':'READY TO APPROVE';}
+ $('okr').style.color=approved?'rgba(255,255,255,.7)':CORAL;
+};
+
+window.ready=document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))));
+if(!location.search.includes('capture')){const t0=performance.now();window.ready.then(()=>{const loop=()=>{render((performance.now()-t0)/1000);requestAnimationFrame(loop)};loop();});}
+else render(0);
+</script>
+</body></html>
