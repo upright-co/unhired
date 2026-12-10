@@ -1,0 +1,192 @@
+<!doctype html><html><head><meta charset="utf-8">
+<title>AI Employee vs. Chatbot</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=block" rel="stylesheet">
+<!-- Animated post, 1080x1350 (4:5), seamless loop of DURATION seconds.
+     Step ladder: one request climbs five steps. The chatbot stops at step 1, the AI Employee reaches step 5.
+     Open in a browser to watch it live. scripts/render-animation.mjs renders it to MP4. -->
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#09070F}
+.b{position:relative;width:1080px;height:1350px;overflow:hidden;background:#09070F;color:#fff;font-family:'DM Sans',sans-serif}
+.grid{position:absolute;inset:0;background-image:linear-gradient(to right,rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.04) 1px,transparent 1px);background-size:54px 54px}
+.head{position:absolute;left:44px;right:44px;top:44px;display:flex;align-items:center;justify-content:space-between}
+.head img{height:24px;opacity:.7;display:block}
+.tag{font:600 14px 'JetBrains Mono',monospace;letter-spacing:.16em;color:rgba(255,255,255,.6);border:1.5px solid rgba(255,255,255,.22);border-radius:999px;padding:9px 18px}
+h1{position:absolute;left:44px;top:104px;width:580px;font:700 60px/1.05 'Sora',sans-serif;letter-spacing:-2.4px}
+h1 span{background:linear-gradient(90deg,#F65663,#B07CFF);-webkit-background-clip:text;color:transparent}
+.stage{position:absolute;inset:0}
+
+/* the request */
+.req{position:absolute;left:44px;top:326px;width:556px;height:142px;border-radius:22px;padding:20px 22px;background:#15111F;border:1.5px solid rgba(255,255,255,.14)}
+.req .lbl{font:600 13px 'JetBrains Mono',monospace;letter-spacing:.16em;color:rgba(255,255,255,.55)}
+.bub{margin-top:14px;height:66px;border-radius:18px 18px 18px 4px;background:#F4F2F8;color:#09070F;padding:14px 20px;font:600 25px/1.3 'Sora';letter-spacing:-.7px}
+.caret{display:inline-block;width:2px;height:.9em;background:#F65663;vertical-align:-2px;margin-left:2px}
+
+/* tally */
+.tally{position:absolute;left:644px;top:112px;width:392px;height:282px;border-radius:22px;padding:20px 22px;background:#15111F;border:1.5px solid rgba(255,255,255,.14)}
+.tally .lbl{font:600 13px 'JetBrains Mono',monospace;letter-spacing:.16em;color:rgba(255,255,255,.55)}
+.tr{margin-top:16px}
+.tr+.tr{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.1)}
+.tr .top{display:flex;align-items:baseline;justify-content:space-between}
+.tr .nm{font:600 20px 'Sora';letter-spacing:-.5px}
+.tr .ct{font:600 30px 'JetBrains Mono',monospace;letter-spacing:-1px}
+.tr .ct small{font:500 15px 'JetBrains Mono',monospace;letter-spacing:.04em;color:rgba(255,255,255,.5);margin-left:6px}
+.segs{margin-top:10px;display:flex;gap:7px}
+.segs i{flex:1;height:12px;border-radius:4px;background:rgba(255,255,255,.1)}
+.note{margin-top:8px;height:16px;font:500 12px 'JetBrains Mono',monospace;letter-spacing:.12em;color:#C6A2FF}
+
+/* steps */
+svg.lines{position:absolute;left:0;top:0;width:1080px;height:1350px}
+.step{position:absolute;width:392px;height:130px;border-radius:20px;padding:14px 18px;background:#0F0C17;border:1.5px dashed rgba(255,255,255,.2);transform-origin:center}
+.step .r1{display:flex;align-items:center;gap:8px;height:24px}
+.step .no{font:600 13px 'JetBrains Mono',monospace;letter-spacing:.16em;color:rgba(255,255,255,.4);margin-right:auto}
+.pill{font:600 11px 'JetBrains Mono',monospace;letter-spacing:.1em;padding:5px 9px;border-radius:999px;transform-origin:center}
+.pill.c{background:#9452F2;color:#fff}
+.pill.a{background:#F65663;color:#09070F}
+.step .ttl{margin-top:8px;font:600 22px 'Sora';letter-spacing:-.7px;color:rgba(255,255,255,.4)}
+.step .d{margin-top:6px;font:400 16.5px/1.3 'DM Sans';color:rgba(255,255,255,.8);white-space:nowrap}
+.tok{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#FF8A94;box-shadow:0 0 0 5px rgba(246,86,99,.28),0 0 22px rgba(246,86,99,.9)}
+
+/* chatbot stops */
+.flag{position:absolute;left:468px;top:1016px;width:568px;height:130px;border-radius:20px;padding:16px 22px;background:rgba(148,82,242,.12);border:1.5px dashed rgba(176,124,255,.75);transform-origin:left center}
+.flag .lbl{font:600 13px 'JetBrains Mono',monospace;letter-spacing:.16em;color:#C6A2FF}
+.flag .q{margin-top:10px;font:600 23px/1.3 'Sora';letter-spacing:-.6px}
+.flag .s{margin-top:6px;font:400 16px 'DM Sans';color:rgba(255,255,255,.65)}
+
+.banner{position:absolute;left:44px;right:44px;top:1178px;height:96px;border-radius:22px;border:1.5px solid rgba(255,255,255,.14);background:#15111F;display:flex;align-items:center;padding:0 30px;overflow:hidden}
+.banner .bg{position:absolute;inset:0;background:linear-gradient(90deg,#F65663,#9452F2);transform-origin:left center}
+.banner .tx{position:relative;font:600 29px/1.2 'Sora';letter-spacing:-.9px;white-space:nowrap}
+.foot{position:absolute;left:44px;right:44px;bottom:28px;display:flex;justify-content:space-between;align-items:center;font:500 15px 'DM Sans';color:rgba(255,255,255,.5)}
+.foot .mono{font:500 15px 'JetBrains Mono',monospace;letter-spacing:.08em;color:rgba(255,255,255,.6)}
+</style></head><body><div class="b">
+<div class="grid"></div>
+<div class="head"><img src="../facebook/logo-ondark.png" alt="Unhired"><div class="tag">ONE REQUEST · FIVE STEPS</div></div>
+<h1>How far a<br>chatbot gets<br><span>with one request</span></h1>
+
+<div class="stage" id="stage">
+ <div class="tally">
+  <div class="lbl">STEPS FINISHED</div>
+  <div class="tr"><div class="top"><span class="nm">Chatbot</span><span class="ct"><span id="cc">0</span><small>of 5</small></span></div><div class="segs" id="cs"></div><div class="note" id="cn"></div></div>
+  <div class="tr"><div class="top"><span class="nm">AI Employee</span><span class="ct"><span id="ac">0</span><small>of 5</small></span></div><div class="segs" id="as"></div></div>
+ </div>
+ <div class="req"><div class="lbl">8:15 PM · TEXT TO A DENTAL CLINIC</div><div class="bub" id="bub"></div></div>
+ <svg class="lines" id="svg" viewBox="0 0 1080 1350" fill="none"></svg>
+ <div id="steps"></div>
+ <div class="flag" id="flag"><div class="lbl">THE CHATBOT STOPS HERE</div><div class="q" id="fq"></div><div class="s" id="fs">It can't see the booking system or change anything in it.</div></div>
+ <div class="tok" id="tok"></div>
+ <div class="banner"><div class="bg" id="bbg"></div><div class="tx" id="btx"></div></div>
+</div>
+<div class="foot"><span>Example request. Each action sits inside a written rule.</span><span class="mono">unhired.io</span></div>
+</div>
+
+<script>
+window.DURATION=20;
+const T=window.DURATION;
+const REQ='I need to move my Thursday cleaning.';
+const QUOTE='"Please call the office after 8 am."';
+const CLOSE='One answers the question. The other finishes the request.';
+const STEPS=[
+ {ttl:'Answers the question',d:'The 24-hour notice rule, from the FAQ'},
+ {ttl:'Finds the appointment',d:'Thursday 2:00 pm, found by phone number'},
+ {ttl:'Offers two openings',d:'Monday 10:30 am or Wednesday 4:15 pm'},
+ {ttl:'Moves it and confirms',d:'Booking system updated, text sent'},
+ {ttl:'Fills the old slot, logs it',d:'Thursday 2:00 offered to the waitlist'},
+];
+const W=392,H=130,X=i=>44+150*i,Y=i=>1016-148*i;
+const S=[2.9,5.9,7.9,9.9,11.9], RUN=1.5, TRAVEL=.6;
+const REQ_S=.5,REQ_D=1.6,DROP_S=2.2,FLAG_S=4.3,BAN_S=13.7;
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
+const NS='http://www.w3.org/2000/svg';
+
+// paths: P[0] drops from the request card to step 1, P[i] climbs from step i to step i+1
+const P=[{pts:[[70,468],[70,Y(0)]]}];
+for(let i=0;i<4;i++)P.push({pts:[[X(i)+75,Y(i)],[X(i)+75,Y(i+1)+65],[X(i+1),Y(i+1)+65]]});
+P.forEach((p,i)=>{
+ p.len=0;p.seg=[];
+ for(let k=1;k<p.pts.length;k++){const l=Math.hypot(p.pts[k][0]-p.pts[k-1][0],p.pts[k][1]-p.pts[k-1][1]);p.seg.push(l);p.len+=l;}
+ const d='M'+p.pts.map(q=>q.join(' ')).join(' L');
+ const g=document.createElementNS(NS,'path');g.setAttribute('d',d);g.setAttribute('stroke','rgba(255,255,255,.14)');g.setAttribute('stroke-width','2');g.setAttribute('stroke-dasharray','4 7');$('svg').appendChild(g);
+ const l=document.createElementNS(NS,'path');l.setAttribute('d',d);l.setAttribute('stroke','#F65663');l.setAttribute('stroke-width','3');l.setAttribute('stroke-linecap','round');l.setAttribute('stroke-dasharray',p.len);l.id='p'+i;$('svg').appendChild(l);
+});
+const at=(p,k)=>{let d=k*p.len;for(let s=0;s<p.seg.length;s++){if(d<=p.seg[s]||s===p.seg.length-1){const f=clamp(d/p.seg[s]);const a=p.pts[s],b=p.pts[s+1];return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f];}d-=p.seg[s];}};
+
+STEPS.forEach((s,i)=>{const el=document.createElement('div');el.className='step';el.id='s'+i;el.style.left=X(i)+'px';el.style.top=Y(i)+'px';
+ el.innerHTML=`<div class="r1"><span class="no">STEP 0${i+1}</span>${i===0?'<span class="pill c">CHATBOT</span>':''}<span class="pill a">AI EMPLOYEE</span></div><div class="ttl">${s.ttl}</div><div class="d"></div>`;
+ $('steps').appendChild(el);});
+for(let i=0;i<5;i++){$('cs').appendChild(document.createElement('i'));$('as').appendChild(document.createElement('i'));}
+const caret=t=>'<span class="caret" style="opacity:'+(Math.floor(t*4)%2?0:1)+'"></span>';
+
+window.render=function(tt){
+ let t=((tt%T)+T)%T, op=1;
+ const fo=T-1.3;
+ if(t>=fo&&t<fo+.5)op=1-ease((t-fo)/.5);
+ if(t>=fo+.5){op=ease(clamp((t-fo-.5)/.5));t=0;}
+ $('stage').style.opacity=op;
+
+ // request types in
+ const rk=clamp((t-REQ_S)/REQ_D),rn=Math.round(REQ.length*rk);
+ $('bub').innerHTML=REQ.slice(0,rn)+(rk>0&&rk<1?caret(t):'');
+
+ // paths draw on, token rides the one in progress
+ let tok=null;
+ P.forEach((p,i)=>{
+  const s=i===0?DROP_S:S[i]-TRAVEL, d=i===0?S[0]-DROP_S:TRAVEL, k=ease(clamp((t-s)/d));
+  $('p'+i).setAttribute('stroke-dashoffset',p.len*(1-k));
+  $('p'+i).style.opacity=k>0?1:0;
+  if(t>=s&&t<s+d)tok=at(p,k);
+ });
+ if(tok){$('tok').style.opacity=1;$('tok').style.left=tok[0]+'px';$('tok').style.top=tok[1]+'px';}
+ else $('tok').style.opacity=0;
+
+ // steps
+ let done=0;
+ STEPS.forEach((st,i)=>{
+  const el=$('s'+i),p=clamp((t-S[i])/RUN),on=t>=S[i],run=on&&p<1;
+  if(on)done++;
+  const lift=run?Math.sin(Math.PI*clamp((t-S[i])/RUN)):0;
+  el.style.transform=`scale(${1+.03*lift})`;
+  el.style.borderStyle=on?'solid':'dashed';
+  el.style.borderColor=on?`rgba(246,86,99,${.6+.4*lift})`:'rgba(255,255,255,.2)';
+  el.style.background=on?'#241320':'#0F0C17';
+  el.style.boxShadow=on?`0 0 ${40*lift}px rgba(246,86,99,${.45*lift})`:'none';
+  el.querySelector('.no').style.color=on?'#FF8A94':'rgba(255,255,255,.4)';
+  el.querySelector('.ttl').style.color=on?'#fff':'rgba(255,255,255,.4)';
+  const d=el.querySelector('.d');
+  if(!on)d.innerHTML='';
+  else{const k=clamp((t-S[i]-.15)/1.0),n=Math.round(st.d.length*k);d.innerHTML=st.d.slice(0,n)+(k<1?caret(t):'');}
+  el.querySelectorAll('.pill').forEach((pl,j)=>{const k=clamp((t-S[i]-.1-j*.18)/.35);pl.style.opacity=k>0?1:0;pl.style.transform=`scale(${k>0?back(k):0})`;});
+ });
+
+ // the chatbot stops
+ const fk=clamp((t-FLAG_S)/.45);
+ $('flag').style.opacity=clamp(fk*2);
+ $('flag').style.transform=`scale(${fk>0?.9+.1*back(fk):.9})`;
+ const qk=clamp((t-FLAG_S-.3)/1.1),qn=Math.round(QUOTE.length*qk);
+ $('fq').innerHTML=QUOTE.slice(0,qn)+(qk>0&&qk<1?caret(t):'');
+ $('fs').style.opacity=ease(clamp((t-FLAG_S-1.5)/.4));
+
+ // tally
+ const cOn=t>=S[0]+.3;
+ $('cc').textContent=cOn?1:0;
+ [...$('cs').children].forEach((s,i)=>{s.style.background=i===0&&cOn?'#9452F2':'rgba(255,255,255,.1)';});
+ $('cn').textContent=t>=FLAG_S+.3?'STOPPED AT STEP 01':'';
+ $('ac').textContent=done;
+ [...$('as').children].forEach((s,i)=>{s.style.background=i<done?'#F65663':'rgba(255,255,255,.1)';});
+ $('ac').style.color=done===5?'#FF8A94':'#fff';
+
+ // closing banner
+ const bk=ease(clamp((t-BAN_S)/.6));
+ $('bbg').style.transform=`scaleX(${bk})`;
+ document.querySelector('.banner').style.opacity=clamp((t-BAN_S+.3)/.3);
+ const ck=clamp((t-BAN_S-.4)/2.0),cn=Math.round(CLOSE.length*ck);
+ $('btx').innerHTML=CLOSE.slice(0,cn)+(ck>0&&ck<1?caret(t):'');
+};
+
+window.ready=document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))));
+if(!location.search.includes('capture')){const t0=performance.now();window.ready.then(()=>{const loop=()=>{render((performance.now()-t0)/1000);requestAnimationFrame(loop)};loop();});}
+else render(0);
+</script>
+</body></html>

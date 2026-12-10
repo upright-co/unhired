@@ -67,7 +67,7 @@ Every article must work for small and medium businesses across industries, never
 
 ## Added 2026-12-09 (backlog had run out again)
 - [x] AI Payroll Administrator: timesheets in, pay run checked, a person approves (keyword: AI payroll administrator) → ai-payroll-administrator
-- [ ] AI Employee vs. chatbot: what each one does and when you need which (keyword: AI employee vs chatbot)
+- [x] AI Employee vs. chatbot: what each one does and when you need which (keyword: AI employee vs chatbot) → ai-employee-vs-chatbot
 - [ ] When an AI Employee should hand a conversation to a person (keyword: AI human handoff)
 - [ ] AI Inventory clerk: stock counts, reorder points and purchase orders (keyword: AI inventory management)
 - [ ] AI Employees for financial advisors and mortgage brokers (keyword: AI for financial advisors)

@@ -1,0 +1,85 @@
+{
+ "images": [
+  {
+   "type": "cover",
+   "name": "cover",
+   "eyebrow": "AI Employee 101 · Comparison",
+   "title": "AI Employee vs. chatbot: *what each one does*",
+   "sub": "One answers the question. The other looks up the record, makes the change and follows up. How to tell which one a business needs.",
+   "avatar": "ai-customer-support",
+   "series": "The AI Employee · unhired.io"
+  },
+  {
+   "type": "table",
+   "name": "side-by-side",
+   "title": "A chatbot and an AI Employee, *side by side*",
+   "head": ["", "Chatbot", "AI Employee"],
+   "rows": [
+    ["What starts the work", "A visitor types a question", "A message, or an event: a form, a booking, an invoice 30 days old"],
+    ["What it can see", "Documents: help centre, FAQ, pricing page", "Records: this customer's order, appointment, invoice or file"],
+    ["What it can change", "Nothing", "What its written rules allow, up to set limits"],
+    ["After the conversation", "Done when the window closes", "Owns the request until it's closed, and follows up"],
+    ["Who answers for it", "Often nobody once it's installed", "A manager who reads its log and reviews its work"]
+   ],
+   "source": "Both can run on the same kind of language model"
+  },
+  {
+   "type": "table",
+   "name": "same-request",
+   "title": "The same request, *handled both ways*",
+   "head": ["The request", "Chatbot", "AI Employee"],
+   "rows": [
+    ["\"I need to move my Thursday cleaning.\" Dental clinic, 8:15 pm", "Explains the rescheduling policy and gives the phone number for the morning", "Finds the appointment, offers two openings, moves it, confirms, and offers Thursday to the waitlist"],
+    ["\"Where's my order?\" Online store", "Gives the shipping times from the help page", "Looks up the order, reads the tracking, and sends a replacement if the carrier confirms it was misdelivered"],
+    ["\"My dishwasher is leaking.\" Property manager, 9:40 pm", "Links the maintenance request form and lists the office hours", "Opens a work order, pages the on-call plumber, tells the tenant who's coming, and checks in the morning"],
+    ["\"What do you still need from me?\" Accounting firm", "Lists the documents every client is asked for", "Checks the client's file, names the two that are missing, and asks again on day three"]
+   ],
+   "source": "Examples; each action sits inside a written rule with a limit"
+  },
+  {
+   "type": "quote",
+   "name": "quote",
+   "text": "A chatbot answers the question. An AI Employee *finishes the request.*",
+   "by": "Brandon Upright"
+  },
+  {
+   "type": "stats",
+   "name": "seat-cost",
+   "eyebrow": "The seat an AI Employee is measured against",
+   "title": "What a *customer service* seat costs a year",
+   "items": [
+    ["$44,770", "US median wage, customer service representatives, May 2025"],
+    ["$64,000", "Full yearly cost, with wages at about 70% of compensation"],
+    ["40 hrs", "Of a 168-hour week covered by one full-time person"]
+   ],
+   "source": "Sources: BLS Occupational Outlook Handbook; BLS Employer Costs for Employee Compensation"
+  },
+  {
+   "type": "table",
+   "name": "four-questions",
+   "eyebrow": "In the demo",
+   "title": "Four questions that *sort out any demo*",
+   "head": ["Ask the vendor", "A chatbot's answer", "An AI Employee's answer"],
+   "rows": [
+    ["Can it see one customer's record?", "No, only general information", "Yes, in the systems it has logins for"],
+    ["What can it change, and where are the limits written?", "Nothing", "A list of actions, each with a written limit"],
+    ["What does it do after the conversation ends?", "Nothing", "Follows up until the request is closed"],
+    ["Where is the log, and who reads it?", "The chat transcripts", "A log of every action, reviewed by its manager"]
+   ],
+   "source": "Product names are unreliable; the answers aren't"
+  },
+  {
+   "type": "flow",
+   "name": "decide",
+   "eyebrow": "For your own business",
+   "title": "Sort your last 50 requests *into three piles*",
+   "steps": [
+    ["Pull the last 50 requests", "Chat, email and phone together, exactly as they came in."],
+    ["Pile one: answered from a page", "Hours, parking, the return window, which plan includes what. The answer is the same for everyone."],
+    ["Pile two: needed a lookup", "Someone had to open the booking, order or accounting system to answer."],
+    ["Pile three: needed a change or a follow-up", "An appointment moved, a refund issued, a document chased, a reminder sent later."],
+    ["Read the piles", "Mostly pile one: a chatbot carries it. Piles two and three bigger: the work is a job, and that calls for an AI Employee."]
+   ]
+  }
+ ]
+}
