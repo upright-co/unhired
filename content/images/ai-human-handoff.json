@@ -1,0 +1,97 @@
+{
+ "images": [
+  {
+   "type": "cover",
+   "name": "cover",
+   "eyebrow": "AI Employee 101 · Handoffs",
+   "title": "When an AI Employee should *hand off to a person*",
+   "sub": "Six triggers, the note that travels with the customer, and what the customer should hear before the AI Employee steps back.",
+   "avatar": "ai-customer-support",
+   "series": "The AI Employee · unhired.io"
+  },
+  {
+   "type": "table",
+   "name": "six-moments",
+   "eyebrow": "The triggers",
+   "title": "Six moments to *hand the conversation over*",
+   "head": ["The moment", "What it looks like", "What the AI Employee does"],
+   "rows": [
+    ["The customer asks for a person", "\"I want to talk to someone.\"", "Starts the handoff the first time, with no argument"],
+    ["The request is past its written limits", "A $184.50 refund when its limit is $100", "Sends it to whoever owns that decision"],
+    ["The topic is on the always-a-person list", "A complaint about staff, a lawyer mentioned, a clinical or safety question", "Hands off no matter how simple the request looks"],
+    ["Two attempts haven't worked", "\"That's not what I asked.\"", "Stops before a third try"],
+    ["It would have to guess", "The record says delivered, the customer says it never arrived", "Says it isn't sure and hands off"],
+    ["The customer is upset or about to leave", "\"This is the third time.\" A nine-year client asking how to cancel", "Sends it to a person even if the fix is inside the rules"]
+   ],
+   "source": "Each business adds its own topics to the always-a-person list"
+  },
+  {
+   "type": "stats",
+   "name": "the-numbers",
+   "eyebrow": "What customers say",
+   "title": "The worry is *getting stuck*",
+   "items": [
+    ["64%", "of customers would prefer that companies didn't use AI in customer service"],
+    ["60%", "worried it would get harder to reach a person, the most common concern"],
+    ["37%", "of the US population dealt with a bank's chatbot in 2022"]
+   ],
+   "source": "Sources: Gartner survey of 5,728 customers, 2024; CFPB, Chatbots in consumer finance, 2023"
+  },
+  {
+   "type": "timeline",
+   "name": "one-handoff",
+   "eyebrow": "Example",
+   "title": "One handoff, *minute by minute*",
+   "avatar": "ai-customer-support",
+   "role": "AI Customer Support",
+   "roleSub": "Online furniture store, refund limit $100",
+   "rows": [
+    ["9:41 PM", "Customer writes: \"You charged me twice and I want to talk to someone.\""],
+    ["9:41 PM", "Finds order 20417 and two charges of $184.50, four seconds apart"],
+    ["9:42 PM", "The refund is above its limit, so it stops and starts the handoff"],
+    ["9:42 PM", "Tells the customer that Dana in billing will call before 10 am"],
+    ["9:43 PM", "Puts the six-line note in Dana's queue"],
+    ["8:12 AM", "Dana reads the note and approves the refund", "you"],
+    ["8:20 AM", "Dana calls the customer, who doesn't have to repeat anything", "you"],
+    ["8:21 AM", "Confirms the refund by text and closes the entry in its log"]
+   ],
+   "source": "Example, not a client"
+  },
+  {
+   "type": "flow",
+   "name": "handoff-note",
+   "eyebrow": "The note",
+   "title": "Six lines in *every handoff note*",
+   "steps": [
+    ["Who the customer is", "Name, how to reach them, and the order, booking or file number."],
+    ["What they asked, in their words", "\"Charged twice, wants to talk to someone.\""],
+    ["What the record shows", "Two charges of $184.50 four seconds apart, against one shipment."],
+    ["What was already done or tried", "Nothing refunded. Customer told both charges are visible."],
+    ["Why it stopped", "The refund is above the $100 limit."],
+    ["What the customer was promised", "A call from Dana in billing before 10 am."]
+   ],
+   "source": "If the person has to ask the customer anything they already said, the note failed"
+  },
+  {
+   "type": "quote",
+   "name": "quote",
+   "text": "If the person picking up the note has to ask the customer anything they already said, *the note failed.*",
+   "by": "Brandon Upright"
+  },
+  {
+   "type": "table",
+   "name": "who-catches-it",
+   "eyebrow": "Owners",
+   "title": "Every trigger points at *one person and a backup*",
+   "head": ["The handoff", "Who catches it", "How fast"],
+   "rows": [
+    ["Billing dispute above the limit", "Office manager, then the owner", "Next business morning, at the time the customer was given"],
+    ["Clinical question at a clinic", "Nurse on shift, then the clinic manager", "Same day"],
+    ["A lawyer or regulator mentioned", "The owner, then a partner", "Same day"],
+    ["Water through a ceiling, a tenant locked out", "On-call person by phone, then the backup", "Paged right away, at any hour"],
+    ["Live transfer during business hours", "Whoever is free and has read the summary", "Within a minute, or a callback is booked"]
+   ],
+   "source": "Examples; the names and times belong in the AI Employee's written rules"
+  }
+ ]
+}

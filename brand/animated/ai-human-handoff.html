@@ -1,0 +1,198 @@
+<!doctype html><html><head><meta charset="utf-8">
+<title>AI human handoff: one handoff by the clock</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=block" rel="stylesheet">
+<!-- Animated LinkedIn post, 1080x1350 (4:5), seamless loop of DURATION seconds.
+     Layout: day timeline / clock (an analog clock follows one handoff from 9:41 pm to 8:21 am).
+     Background: light paper with ink lines. Open in a browser to watch it live.
+     scripts/render-animation.mjs renders it to MP4. render(t) is a pure function of t. -->
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#F6F3EE}
+.b{position:relative;width:1080px;height:1350px;overflow:hidden;background:#F6F3EE;color:#09070F;font-family:'DM Sans',sans-serif}
+.lines{position:absolute;inset:0;background-image:linear-gradient(to bottom,rgba(9,7,15,.065) 1px,transparent 1px);background-size:100% 54px;background-position:0 26px}
+.margin{position:absolute;top:0;bottom:0;left:30px;width:2px;background:rgba(246,86,99,.35)}
+.head{position:absolute;left:44px;right:44px;top:42px;display:flex;align-items:center;justify-content:space-between}
+.head img{height:24px;opacity:.7;display:block}
+.tag{font:600 15px 'JetBrains Mono',monospace;letter-spacing:.16em;color:#9452F2;border:1.5px solid rgba(148,82,242,.5);border-radius:999px;padding:10px 20px;background:#F6F3EE}
+h1{position:absolute;left:44px;top:108px;font:700 72px/1.0 'Sora',sans-serif;letter-spacing:-3px}
+h1 span{background:linear-gradient(90deg,#F65663,#9452F2);-webkit-background-clip:text;color:transparent}
+.sub{position:absolute;left:46px;width:560px;top:342px;font:400 23px/1.4 'DM Sans';color:rgba(9,7,15,.7)}
+.sub b{font-weight:600;color:#09070F}
+.stage{position:absolute;inset:0}
+
+/* clock */
+svg.clock{position:absolute;left:716px;top:100px;width:300px;height:300px;overflow:visible}
+.flag{position:absolute;right:356px;top:163px;height:32px;padding:0 12px;border-radius:9px;display:flex;align-items:center;font:600 13px 'JetBrains Mono',monospace;letter-spacing:.08em;white-space:nowrap;transform-origin:right center}
+.read{position:absolute;left:716px;width:300px;top:408px;text-align:center}
+.read b{display:block;font:600 32px/1 'JetBrains Mono',monospace;letter-spacing:-.5px}
+.read span{display:block;margin-top:9px;font:600 12.5px 'JetBrains Mono',monospace;letter-spacing:.14em;color:rgba(9,7,15,.55);white-space:nowrap}
+
+/* timeline */
+.rail{position:absolute;left:149px;top:540px;width:2px;height:600px;background:rgba(9,7,15,.14)}
+.railfill{position:absolute;left:148px;top:540px;width:4px;border-radius:2px;background:linear-gradient(180deg,#F65663,#9452F2)}
+.row{position:absolute;left:0;right:0;height:108px}
+.tm{position:absolute;left:44px;width:82px;top:33px;text-align:right;font:600 15px/1.35 'JetBrains Mono',monospace}
+.node{position:absolute;left:141px;top:45px;width:18px;height:18px;border-radius:50%;background:#F6F3EE;border:2px solid rgba(9,7,15,.28)}
+.card{position:absolute;left:178px;right:44px;top:0;bottom:0;border-radius:20px;padding:19px 24px 0;background:#fff;border:2px solid rgba(9,7,15,.12)}
+.card .t{display:flex;align-items:center;gap:12px;height:30px}
+.ttl{font:600 23px 'Sora';letter-spacing:-.6px;white-space:nowrap}
+.pill{margin-left:auto;flex:none;font:600 12px 'JetBrains Mono',monospace;letter-spacing:.12em;padding:6px 10px;border-radius:8px;white-space:nowrap}
+.card .d{margin-top:10px;font:400 20px/1.3 'DM Sans';color:rgba(9,7,15,.7);white-space:nowrap}
+.caret{display:inline-block;width:2px;height:19px;background:#F65663;vertical-align:-3px;margin-left:2px}
+.row.a .pill{color:#F65663;border:1.5px solid rgba(246,86,99,.55);background:rgba(246,86,99,.08)}
+.row.c .card{background:#09070F;color:#fff}
+.row.c .card .d{color:rgba(255,255,255,.65)}
+.row.c .pill{color:rgba(255,255,255,.85);border:1.5px solid rgba(255,255,255,.35)}
+.row.p .card{background:#F1E9FE}
+.row.p .pill{color:#fff;background:#9452F2;border:1.5px solid #9452F2}
+
+/* closing bar */
+.bar{position:absolute;left:44px;right:44px;top:1212px;height:64px;border-radius:18px;background:#09070F;color:#fff;display:flex;align-items:center;padding:0 24px;gap:18px}
+.bar .bt{font:600 15px 'JetBrains Mono',monospace;color:#FF8A94;white-space:nowrap}
+.bar .bx{font:600 21px 'Sora';letter-spacing:-.5px;white-space:nowrap}
+.bar .bn{margin-left:auto;font:600 12px 'JetBrains Mono',monospace;letter-spacing:.12em;color:rgba(255,255,255,.6);white-space:nowrap}
+.bar .bn i{font-style:normal;color:#FF8A94}.bar .bn u{text-decoration:none;color:#C6A2FF}
+.foot{position:absolute;left:44px;right:44px;bottom:28px;display:flex;justify-content:space-between;font:500 15px 'JetBrains Mono',monospace;letter-spacing:.08em;color:rgba(9,7,15,.45)}
+</style></head><body><div class="b">
+<div class="lines"></div><div class="margin"></div>
+<div class="head"><img src="../../public/unhired-logo.png" alt="Unhired"><div class="tag">ONE HANDOFF · START TO FINISH</div></div>
+<h1>What a good<br><span>handoff</span><br>looks like</h1>
+<p class="sub">One double charge at an online store, from the customer's <b>9:41 pm message</b> to the refund the next morning.</p>
+
+<div class="stage" id="stage">
+ <svg class="clock" viewBox="0 0 300 300">
+  <circle id="face" cx="150" cy="150" r="142" stroke="#09070F" stroke-width="4"/>
+  <g id="ticks"></g>
+  <line id="hh" x1="150" y1="150" x2="150" y2="82" stroke-width="9" stroke-linecap="round"/>
+  <line id="mh" x1="150" y1="150" x2="150" y2="46" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="150" cy="150" r="9" fill="#F65663"/>
+  <circle id="pdot" cx="27" cy="79" r="11" stroke="#F6F3EE" stroke-width="4"/>
+ </svg>
+ <div class="flag" id="flag"></div>
+ <div class="read"><b id="dig">9:41 PM</b><span id="stat">OFFICE CLOSED</span></div>
+ <div class="rail"></div><div class="railfill" id="railfill"></div>
+ <div id="rows"></div>
+ <div class="bar" id="bar"><span class="bt">8:21 AM</span><span class="bx" id="bx"></span><span class="bn" id="bn"><i>AI EMPLOYEE 5</i> · <u>A PERSON 1</u></span></div>
+</div>
+<div class="foot"><span>Example handoff, not a client</span><span>unhired.io</span></div>
+</div>
+
+<script>
+window.DURATION=21;
+const T=window.DURATION, START=.7, STEP=2.5, RUN=2.1, NIGHT=1.3;
+const EV=[
+ {time:'9:41 PM',m:1301,who:'c',pill:'CUSTOMER',ttl:'"You charged me twice. I want to talk to someone."',d:'A customer, by chat, after the office has closed',typeTitle:true},
+ {time:'9:41 PM',m:1301,who:'a',pill:'AI EMPLOYEE',ttl:'Checks the order',d:'Two charges of $184.50, four seconds apart, one shipment'},
+ {time:'9:42 PM',m:1302,who:'a',pill:'AI EMPLOYEE',ttl:'Stops at its written limit',d:'A refund over $100 needs a person to approve it'},
+ {time:'9:42 PM',m:1302,who:'a',pill:'AI EMPLOYEE',ttl:'Tells the customer what happens next',d:'"Dana in billing will call you before 10 am."'},
+ {time:'9:43 PM',m:1303,who:'a',pill:'AI EMPLOYEE',ttl:'Writes the handoff note',d:'Who, what they asked, what it found, why it stopped, what it promised'},
+ {time:'8:12 AM',m:1932,who:'p',pill:'A PERSON',ttl:'Dana approves the refund and calls',d:'She read the note first, so the customer repeats nothing'},
+];
+const END_M=1941, BAR_TXT='Refund confirmed by text. Log entry closed.';
+const S=EV.map((e,i)=>START+i*STEP+(i===5?NIGHT:0));
+const SB=S[5]+RUN+.2;
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const COL={c:'9,7,15',a:'246,86,99',p:'148,82,242'};
+
+EV.forEach((e,i)=>{const el=document.createElement('div');el.className='row '+e.who;el.id='r'+i;el.style.top=(486+i*120)+'px';
+ const [h,ap]=e.time.split(' ');
+ el.innerHTML=`<div class="tm">${h}<br>${ap}</div><div class="node"></div><div class="card"><div class="t"><span class="ttl"></span><span class="pill">${e.pill}</span></div><div class="d"></div></div>`;
+ $('rows').appendChild(el);});
+// clock ticks and numerals
+let tk='';
+for(let i=0;i<12;i++){const a=i*30*Math.PI/180,big=i%3===0,r1=big?112:120,r2=132;
+ tk+=`<line x1="${150+r1*Math.sin(a)}" y1="${150-r1*Math.cos(a)}" x2="${150+r2*Math.sin(a)}" y2="${150-r2*Math.cos(a)}" stroke-width="${big?5:3}" stroke-linecap="round"/>`;}
+[[12,0],[3,90],[6,180],[9,270]].forEach(([n,deg])=>{const a=deg*Math.PI/180;tk+=`<text x="${150+90*Math.sin(a)}" y="${150-90*Math.cos(a)+7}" text-anchor="middle" font-family="JetBrains Mono" font-weight="600" font-size="19" stroke="none">${n}</text>`;});
+$('ticks').innerHTML=tk;
+
+function minutesAt(t){
+ let m=EV[0].m;
+ for(let i=1;i<5;i++)m+=(EV[i].m-EV[i-1].m)*ease(clamp((t-S[i])/.5));
+ const n0=S[5]-1.55,n1=S[5]-.1;
+ m+=(EV[5].m-EV[4].m)*ease(clamp((t-n0)/(n1-n0)));
+ m+=(END_M-EV[5].m)*ease(clamp((t-SB)/.6));
+ return m;
+}
+const fmt=m=>{const mm=Math.floor(m)%1440,h=Math.floor(mm/60),mi=mm%60;return `${h%12||12}:${String(mi).padStart(2,'0')} ${h>=12?'PM':'AM'}`;};
+
+window.render=function(tt){
+ let t=((tt%T)+T)%T, op=1;
+ const fo=T-1.3;
+ if(t>=fo&&t<fo+.5)op=1-ease((t-fo)/.5);
+ if(t>=fo+.5){op=ease(clamp((t-fo-.5)/.5));t=0;}
+ $('stage').style.opacity=op;
+
+ let active=-1,doneN=0;
+ EV.forEach((e,i)=>{if(t>=S[i]&&t<S[i]+RUN)active=i;if(t>=S[i]+RUN)doneN++;});
+
+ EV.forEach((e,i)=>{
+  const s=S[i],p=clamp((t-s)/RUN),run=i===active,done=t>=s+RUN,shown=t>=s;
+  const el=$('r'+i),card=el.querySelector('.card'),ttl=el.querySelector('.ttl'),d=el.querySelector('.d'),node=el.querySelector('.node'),tm=el.querySelector('.tm');
+  const c=COL[e.who],k=ease(clamp((t-s)/.4));
+  card.style.opacity=k;card.style.transform=`translateX(${(1-k)*70}px)`;
+  const lift=run?ease(clamp((t-s)/.3)):(done?1-ease(clamp((t-s-RUN)/.3)):0);
+  card.style.borderColor=e.who==='c'?'#09070F':`rgba(${c},${e.who==='p'?.45+.55*lift:.14+.86*lift})`;
+  if(e.who==='a'&&lift===0)card.style.borderColor='rgba(9,7,15,.12)';
+  card.style.boxShadow=`0 14px ${34*lift}px rgba(${c},${.24*lift})`;
+  const caret='<span class="caret" style="opacity:'+(Math.floor(t*4)%2?0:1)+'"></span>';
+  if(e.typeTitle){
+   const n=Math.round(e.ttl.length*clamp(p*1.5));
+   ttl.innerHTML=esc(e.ttl.slice(0,n))+(run&&n<e.ttl.length?caret:'');
+   d.textContent=e.d;d.style.opacity=ease(clamp((t-s-RUN*.7)/.35));
+  }else{
+   ttl.textContent=e.ttl;
+   const n=Math.round(e.d.length*clamp(p*1.3));
+   d.innerHTML=esc(e.d.slice(0,n))+(run&&n<e.d.length?caret:'');d.style.opacity=1;
+  }
+  tm.style.color=shown?'#09070F':'rgba(9,7,15,.3)';
+  node.style.background=run?`rgb(${c})`:(done?(e.who==='p'?'#9452F2':'#09070F'):'#F6F3EE');
+  node.style.borderColor=(run||done)?'transparent':'rgba(9,7,15,.28)';
+  node.style.boxShadow=run?`0 0 0 ${6+3*Math.sin(t*8)}px rgba(${e.who==='c'?'246,86,99':c},.22)`:'none';
+ });
+
+ // rail fill travels node to node (120px apart)
+ let h=0;
+ if(active>0)h=(active-1)*120+120*ease(clamp((t-S[active])/.4));
+ else if(active<0&&doneN>0)h=(doneN-1)*120;
+ $('railfill').style.height=h+'px';
+
+ // clock
+ const m=minutesAt(t),day=ease(clamp((m-1790)/110));
+ const mixc=(a,b)=>Math.round(a+(b-a)*day);
+ const face=`rgb(${mixc(9,255)},${mixc(7,255)},${mixc(15,255)})`,ink=`rgb(${mixc(255,9)},${mixc(255,7)},${mixc(255,15)})`;
+ $('face').setAttribute('fill',face);
+ $('ticks').setAttribute('stroke',ink);$('ticks').setAttribute('fill',ink);$('ticks').style.opacity=.55;
+ $('hh').setAttribute('stroke',ink);$('mh').setAttribute('stroke',ink);
+ $('hh').setAttribute('transform',`rotate(${(m/60%12)*30} 150 150)`);
+ $('mh').setAttribute('transform',`rotate(${(m%60)*6} 150 150)`);
+ const sweeping=t>S[5]-1.55&&t<S[5]-.1;
+ $('mh').style.opacity=sweeping?.35:1;
+ $('dig').textContent=fmt(m);
+ $('stat').textContent=sweeping?"NOTE WAITS IN DANA'S QUEUE":(day>.5?'OFFICE OPEN':'OFFICE CLOSED');
+ $('stat').style.color=sweeping?'#9452F2':'rgba(9,7,15,.55)';
+
+ // the promise: a marker at 10 on the dial
+ const fk=ease(clamp((t-(S[3]+.9))/.35)),kept=t>=S[5]+RUN*.55,kk=ease(clamp((t-(S[5]+RUN*.55))/.3));
+ const flag=$('flag'),pd=$('pdot');
+ flag.style.opacity=fk;flag.style.transform=`scale(${.7+.3*fk+(kept?.08*Math.sin(Math.PI*kk):0)})`;
+ flag.textContent=kept?'✓ KEPT AT 8:12 AM':'CALL BY 10 AM';
+ flag.style.background=kept?'#F65663':'#F6F3EE';flag.style.color=kept?'#fff':'#F65663';
+ flag.style.border='1.5px solid '+(kept?'#F65663':'rgba(246,86,99,.6)');
+ pd.style.opacity=fk;pd.setAttribute('fill','#F65663');pd.setAttribute('r',11+(kept?3*Math.sin(Math.PI*kk):0));
+
+ // closing bar
+ const bk=ease(clamp((t-SB)/.4));
+ $('bar').style.opacity=bk;$('bar').style.transform=`translateY(${(1-bk)*24}px)`;
+ const bn=Math.round(BAR_TXT.length*clamp((t-SB-.3)/1.4));
+ $('bx').innerHTML=esc(BAR_TXT.slice(0,bn))+(bn>0&&bn<BAR_TXT.length?'<span class="caret" style="height:20px"></span>':'');
+ $('bn').style.opacity=ease(clamp((t-SB-1.8)/.4));
+};
+
+window.ready=document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))));
+if(!location.search.includes('capture')){const t0=performance.now();window.ready.then(()=>{const loop=()=>{render((performance.now()-t0)/1000);requestAnimationFrame(loop)};loop();});}
+else render(0);
+</script>
+</body></html>
