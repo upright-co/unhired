@@ -4,7 +4,7 @@ Rewritten every morning by the `personal-posts-review` routine from the numbers 
 and X (`scripts/posts-report.mjs` in the portal repo). The daily writer reads this before it picks
 stories, hooks and images. Score = 5 × comments + 3 × shares + reactions, because comments are the goal.
 
-Last updated: 2026-12-10 (0 measured posts, last 7 days; 23 over 30 days; none logged after 11-26)
+Last updated: 2026-12-11 (0 measured posts, last 7 days; 23 over 30 days; none logged after 11-26)
 
 ## Do more of
 - Use the story's own picture: the disputed site, a rendering of it, the real landscape or the real
@@ -30,8 +30,7 @@ Last updated: 2026-12-10 (0 measured posts, last 7 days; 23 over 30 days; none l
 - Outside-Alberta AI news with no local angle (6 ai_news posts avg 25; best, NY toy ban, 8 comments).
 
 ## Test next
-- Customer-rights questions with a number ("88% want to know…" 8 comments, "who is responsible?" 14;
-  2 posts).
+- Customer-rights questions with a number ("88% want to know…" 8, "who is responsible?" 14; 2 posts).
 - Side-picking closers: "Whose side are you on, the farmer or the cabin owners?" 99 comments vs "Should
   council have postponed until people could read the documents? Yes or no?" 206 (3 posts; no clear win).
 - Own-story closers ("What made you stop?", "What did they promise?", "What gave it away?") drew 0, 0
@@ -54,7 +53,7 @@ Last updated: 2026-12-10 (0 measured posts, last 7 days; 23 over 30 days; none l
   the site and the lake, credited, no people.
 - The report tags the fights as "statement" hooks though they open "Would you want"; ignore that
   split. Each post carries Brandon's own link comment, so 1 comment on a platform means nobody replied.
-- The 7-day list is empty again on 12-10 (seventh day running). Day files exist for 11-27, 11-28, 11-30,
-  12-02, 12-04, 12-05, 12-06 and 12-08 (none for 12-07, 12-09 or 12-10 at review time), but none
-  reached the portal, so nothing could be ticked or measured.
-  Every finding above still rests on the 23 posts measured over 30 days. Nothing new to confirm or drop.
+- The 7-day list is empty again on 12-11 (eighth day running). Day files and images exist for 9 days
+  from 11-27 to 12-10, but none reached the portal (the writer's 12-08, 12-09 and 12-10 runs stopped
+  at a shell command before the portal step), so nothing could be posted, ticked or measured. Every
+  finding above still rests on the 23 posts from 11-19, 11-24 and 11-26. Nothing new to confirm or drop.
