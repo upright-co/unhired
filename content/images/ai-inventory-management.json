@@ -1,0 +1,93 @@
+{
+ "images": [
+  {
+   "type": "cover",
+   "name": "cover",
+   "eyebrow": "AI Employee roles · Inventory",
+   "title": "The *AI inventory* clerk",
+   "sub": "Daily counts checked, reorder points kept current and purchase orders drafted before the shelf is empty.",
+   "avatar": "ai-bookkeeper",
+   "series": "The AI Employee · unhired.io"
+  },
+  {
+   "type": "stats",
+   "name": "accuracy",
+   "title": "How often the system and the shelf *disagree*",
+   "items": [
+    ["65%", "Of inventory records were inaccurate"],
+    ["37 stores", "Of one retailer, with nearly 370,000 records checked"]
+   ],
+   "source": "Source: DeHoratius and Raman, Management Science, 2008"
+  },
+  {
+   "type": "breakdown",
+   "name": "duties",
+   "title": "Inventory, *duty by duty*",
+   "rows": [
+    ["Keeping the count honest", "Sends a short count list every day, compares the counts to the records and looks into each difference.", "reports"],
+    ["Watching reorder points", "Recalculates each one from actual sales and delivery times. Subtracts stock promised to open orders.", "alone"],
+    ["Drafting purchase orders", "Routine reorders to approved suppliers go out under a dollar limit. Everything else waits.", "asks"],
+    ["Chasing suppliers", "Gets a confirmation and a ship date, follows up when it slips, and warns the buyer about a stockout.", "alone"],
+    ["Checking what arrives", "Compares the dock count to the purchase order and packing slip. Reports shortages to the supplier.", "reports"],
+    ["Slow stock and expiry", "Lists what hasn't moved in 90 days and what expires soon. A person decides what to do with it.", "reports"]
+   ]
+  },
+  {
+   "type": "table",
+   "name": "reorder-points",
+   "title": "How a *reorder point* is worked out",
+   "head": ["Item", "Daily use", "Supplier lead time", "Safety stock", "Reorder at"],
+   "rows": [
+    ["Hot cups, 12 oz", "6 cases", "10 days", "20 cases", "80 cases"],
+    ["Takeout containers", "9 cases", "14 days", "40 cases", "166 cases"],
+    ["Dish sanitizer", "3 cases", "5 days", "6 cases", "21 cases"]
+   ],
+   "source": "Daily use x lead time + safety stock. Example items."
+  },
+  {
+   "type": "timeline",
+   "name": "tuesday",
+   "title": "A Tuesday at a *20-person supply distributor*",
+   "avatar": "ai-bookkeeper",
+   "role": "AI Employee, inventory",
+   "roleSub": "Reports to the warehouse lead",
+   "rows": [
+    ["6:30 am", "Builds today's count list: 20 items in aisle 4, fast sellers first. Sends it to the opening shift."],
+    ["8:10 am", "Counts are in. 18 match the records. Asks for a second count on the other two."],
+    ["9:00 am", "Dish sanitizer is 5 cases short on both counts. Finds a delivery keyed in as 24 that the packing slip shows as 19.", "you"],
+    ["10:15 am", "Hot cups reach their reorder point of 80. Sends a routine order for cups and three other items from the same supplier."],
+    ["11:40 am", "A supplier moves takeout containers back nine days. Stock runs out in six. Sends the buyer two options.", "you"],
+    ["1:20 pm", "Truck arrives 2 cases of lids short against the packing slip. Emails the supplier with the photo."],
+    ["3:00 pm", "A quote for a new cleaning product comes from a supplier that isn't on the approved list.", "you"],
+    ["4:30 pm", "Sends the day's summary: 20 counted, 1 adjustment waiting, 1 order sent, 1 shortage claimed."]
+   ],
+   "source": "Example day"
+  },
+  {
+   "type": "cost",
+   "name": "cost",
+   "eyebrow": "The cost",
+   "title": "What an inventory seat *costs*",
+   "suffix": " / yr",
+   "highlight": null,
+   "rows": [
+    ["Shipping, receiving, and inventory clerks, US median", 45260, "About $21.76 an hour, May 2025."],
+    ["Clerk with benefits and payroll taxes", 64700, "Wages are about 70% of compensation."]
+   ],
+   "source": "Source: US Bureau of Labor Statistics, Occupational Outlook Handbook (May 2025) and ECEC"
+  },
+  {
+   "type": "flow",
+   "name": "setup",
+   "title": "How an AI inventory clerk *is set up*",
+   "steps": [
+    ["Clean the item list", "One code for each item, one unit of measure, and a supplier and lead time on every line."],
+    ["Set the reorder points", "Daily use, lead time and safety stock for the items that make up most of your sales."],
+    ["Write the limits", "How big an order it can send, how big an adjustment it can make, and which suppliers are approved."],
+    ["Connect with limited access", "Inventory system, sales orders to read, and a mailbox for suppliers. No deleting items, no new suppliers."],
+    ["Test on last quarter", "See what it would have ordered and when, next to the stockouts and rush orders you had."],
+    ["Run a month on approval", "Every purchase order held for a person, then loosen the limit once the drafts stop needing edits."]
+   ]
+  }
+ ]
+}
