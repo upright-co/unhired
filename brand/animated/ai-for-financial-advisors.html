@@ -1,0 +1,150 @@
+<!doctype html><html><head><meta charset="utf-8">
+<title>AI for financial advisors and mortgage brokers: the last page of a loan file</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=block" rel="stylesheet">
+<!-- Animated post, 1080x1350 (4:5), seamless loop of DURATION seconds.
+     Layout: stacked checklist that ticks off (one purchase file, six documents), then the hand-off.
+     Background: ink with a big coral/violet duotone shape (split disc, bottom right).
+     Open in a browser to watch it live. scripts/render-animation.mjs renders it to MP4. -->
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#09070F}
+.b{position:relative;width:1080px;height:1350px;overflow:hidden;background:#09070F;color:#fff;font-family:'DM Sans',sans-serif}
+.half{position:absolute;width:250px;height:500px;top:1100px}
+.half.c{left:710px;background:#F65663;border-radius:250px 0 0 250px}
+.half.v{left:960px;top:1160px;background:#9452F2;border-radius:0 250px 250px 0}
+.eyebrow{position:absolute;left:48px;top:46px;font:600 14px 'JetBrains Mono',monospace;letter-spacing:.16em;color:rgba(255,255,255,.65)}
+.tag{position:absolute;right:48px;top:36px;font:600 14px 'JetBrains Mono',monospace;letter-spacing:.14em;color:#fff;border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:9px 18px}
+.stage{position:absolute;inset:0}
+
+.list{position:absolute;left:48px;top:96px;width:984px;height:492px;background:#F4F2F8;border-radius:26px;color:#09070F;padding:22px 26px 0}
+.lh{display:flex;align-items:center;justify-content:space-between;height:40px}
+.lh .lt{display:flex;align-items:center;gap:12px;font:600 14px 'JetBrains Mono',monospace;letter-spacing:.13em;color:rgba(9,7,15,.6)}
+.day{font:600 13px 'JetBrains Mono',monospace;letter-spacing:.1em;padding:6px 10px;border-radius:7px;background:#09070F;color:#fff}
+.cnt{font:500 18px 'DM Sans';color:rgba(9,7,15,.6)}
+.cnt b{font:600 30px 'JetBrains Mono',monospace;letter-spacing:-1.5px;color:#09070F;margin-right:4px}
+.bar{margin-top:10px;height:6px;border-radius:3px;background:rgba(9,7,15,.1);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#F65663,#9452F2);border-radius:3px}
+.row{position:relative;display:flex;align-items:center;height:66px;margin:0 -12px;padding:0 12px;border-radius:12px;border-bottom:1px solid rgba(9,7,15,.08)}
+.row:last-child{border-bottom:none}
+.box{position:relative;width:32px;height:32px;border-radius:9px;flex:none}
+.box svg{position:absolute;inset:4px;width:24px;height:24px}
+.box em{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 20px 'Sora';font-style:normal;color:#fff}
+.nm{margin-left:18px;font:600 23px 'Sora',sans-serif;letter-spacing:-.6px}
+.st{margin-left:auto;font:600 13px 'JetBrains Mono',monospace;letter-spacing:.08em;padding:8px 12px;border-radius:8px;white-space:nowrap;transform-origin:right center}
+
+.msg{position:absolute;left:48px;top:612px;width:984px;height:168px;background:#17131F;border:1.5px solid rgba(255,255,255,.14);border-radius:24px;padding:24px 28px}
+.lbl{font:600 13px 'JetBrains Mono',monospace;letter-spacing:.13em}
+.msg .lbl{color:#FF8A94}
+.msg .tx{margin-top:14px;font:500 28px/1.36 'DM Sans';color:#fff}
+.bub{position:absolute;left:412px;top:802px;width:620px;height:108px;background:#fff;border-radius:24px 24px 6px 24px;padding:20px 26px;color:#09070F;transform-origin:right bottom}
+.bub .lbl{color:rgba(9,7,15,.55)}
+.bub .tx{margin-top:10px;font:500 27px/1.2 'DM Sans'}
+.hand{position:absolute;left:48px;top:932px;width:860px;height:128px;background:#9452F2;border-radius:24px;padding:20px 26px}
+.hand .lbl{color:rgba(255,255,255,.8)}
+.hand .tx{margin-top:10px;font:500 25px/1.3 'DM Sans';color:#fff}
+.caret{display:inline-block;width:2px;height:24px;background:currentColor;vertical-align:-3px;margin-left:2px}
+
+h1{position:absolute;left:48px;top:1128px;font:700 56px/1.05 'Sora',sans-serif;letter-spacing:-2.3px}
+h1 span{background:linear-gradient(90deg,#FF8A94,#B07CFF);-webkit-background-clip:text;color:transparent}
+.foot{position:absolute;left:48px;bottom:32px;display:flex;align-items:center;gap:18px;font:500 16px 'DM Sans';color:rgba(255,255,255,.55)}
+.foot img{height:24px;opacity:.7;display:block}
+</style></head><body><div class="b">
+<div class="half c"></div><div class="half v"></div>
+<div class="eyebrow">AI EMPLOYEE · MORTGAGE BROKERAGE</div>
+<div class="tag">1 FILE · 6 DOCUMENTS</div>
+
+<div class="stage" id="stage">
+ <div class="list">
+  <div class="lh"><div class="lt"><span>PURCHASE FILE · DOCUMENTS</span><span class="day" id="day">MON</span></div><div class="cnt"><b id="cnt">0</b>of 6 complete</div></div>
+  <div class="bar"><i id="bar"></i></div>
+  <div id="rows" style="margin-top:8px"></div>
+ </div>
+ <div class="msg" id="msg"><div class="lbl">AI EMPLOYEE · TEXT TO THE BORROWER · MON 4:10 PM</div><div class="tx" id="mtx"></div></div>
+ <div class="bub" id="bub"><div class="lbl">BORROWER · TUE 9:02 PM</div><div class="tx" id="btx"></div></div>
+ <div class="hand" id="hand"><div class="lbl">AI EMPLOYEE · HANDS IT TO THE LOAN OFFICER</div><div class="tx" id="htx"></div></div>
+</div>
+
+<h1>Chasing the last page<br><span>of a loan file</span></h1>
+<div class="foot"><img src="../facebook/logo-ondark.png" alt="Unhired"><span>Example purchase file at a mortgage brokerage</span></div>
+</div>
+
+<script>
+window.DURATION=20;
+const T=window.DURATION;
+const ROWS=[
+ {n:'Photo ID',at:.9},
+ {n:'Pay stubs, last 30 days',at:1.7},
+ {n:'W-2s, last two years',at:2.5},
+ {n:'Bank statement, March',at:3.3,bad:'PAGE 3 OF 5 MISSING',fix:9.8},
+ {n:'Bank statement, April',at:4.1,bad:'NOT UPLOADED',fix:10.5},
+ {n:'Signed purchase agreement',at:4.9},
+];
+const MSG={s:6.2,txt:'Got four of the six. Still needed: page 3 of 5 of the March statement, and the full April statement.'};
+const BUB={s:11.9,txt:'All uploaded. So what rate can I get?'};
+const HAND={s:13.9,txt:'Rates and terms need a license. Sent to the loan officer with the complete file.'};
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
+
+ROWS.forEach((r,i)=>{const el=document.createElement('div');el.className='row';el.id='r'+i;
+ el.innerHTML=`<div class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="22" stroke-dashoffset="22"/></svg><em>!</em></div><div class="nm">${r.n}</div><div class="st"></div>`;
+ $('rows').appendChild(el);});
+
+function typed(el,o,t,cps){
+ const blink=Math.floor(t*3)%2?0:1;
+ const n=Math.max(0,Math.min(o.txt.length,Math.floor((t-o.s)*cps)));
+ el.innerHTML=o.txt.slice(0,n)+(n>=o.txt.length?'':`<span class="caret" style="opacity:${blink}"></span>`);
+}
+function slideIn(el,t,s,dy){const p=clamp((t-s)/.45);el.style.opacity=t>=s?clamp(p*2.2):0;el.style.transform=`translateY(${(1-ease(p))*dy}px)`;}
+
+window.render=function(tt){
+ let t=((tt%T)+T)%T, op=1;
+ const fo=T-1.3;
+ if(t>=fo&&t<fo+.5)op=1-ease((t-fo)/.5);
+ if(t>=fo+.5){op=ease(clamp((t-fo-.5)/.5));t=0;}
+ $('stage').style.opacity=op;
+
+ let done=0;
+ ROWS.forEach((r,i)=>{
+  const el=$('r'+i),box=el.querySelector('.box'),st=el.querySelector('.st'),path=el.querySelector('path'),em=el.querySelector('em');
+  let state='req',since=0;
+  if(t>=r.at){if(r.bad&&t<r.fix){state='bad';since=t-r.at;}else{state='ok';since=t-(r.bad?r.fix:r.at);}}
+  const p=clamp(since/.4);
+  // row highlight while it is being checked
+  const chk=Math.max(clamp(1-Math.abs(t-r.at)/.45),r.bad?clamp(1-Math.abs(t-r.fix)/.45):0);
+  el.style.background=`rgba(148,82,242,${.13*chk})`;
+  if(state==='req'){
+   box.style.background='transparent';box.style.border='2px dashed rgba(9,7,15,.35)';path.style.strokeDashoffset=22;em.style.opacity=0;
+   st.textContent='REQUESTED';st.style.background='transparent';st.style.color='rgba(9,7,15,.5)';st.style.border='1.5px dashed rgba(9,7,15,.3)';st.style.transform='scale(1)';
+  }else if(state==='bad'){
+   box.style.background='#F65663';box.style.border='2px solid #F65663';path.style.strokeDashoffset=22;em.style.opacity=1;
+   st.textContent=r.bad;st.style.background='rgba(246,86,99,.15)';st.style.color='#B32634';st.style.border='1.5px solid #F65663';st.style.transform=`scale(${.85+.15*back(p)})`;
+  }else{
+   done++;
+   box.style.background='#09070F';box.style.border='2px solid #09070F';path.style.strokeDashoffset=22*(1-ease(p));em.style.opacity=0;
+   st.textContent=r.bad?'RECEIVED TUE':'RECEIVED MON';st.style.background='#09070F';st.style.color='#fff';st.style.border='1.5px solid #09070F';st.style.transform=`scale(${.85+.15*back(p)})`;
+  }
+ });
+ $('cnt').textContent=done;
+ $('cnt').style.color=done===6?'#7C3AED':'#09070F';
+ // bar eases toward the count
+ let w=0;ROWS.forEach(r=>{const s=r.bad?r.fix:r.at;w+=ease(clamp((t-s)/.5));});
+ $('bar').style.width=(100*w/6)+'%';
+ const tue=t>=ROWS[3].fix-.5;
+ $('day').textContent=tue?'TUE':'MON';
+ $('day').style.background=tue?'#9452F2':'#09070F';
+
+ slideIn($('msg'),t,MSG.s-.4,26);typed($('mtx'),MSG,t,34);
+ const bp=clamp((t-(BUB.s-.4))/.4);
+ $('bub').style.opacity=t>=BUB.s-.4?clamp(bp*2.2):0;$('bub').style.transform=`scale(${.88+.12*back(bp)})`;typed($('btx'),BUB,t,30);
+ slideIn($('hand'),t,HAND.s-.4,26);typed($('htx'),HAND,t,34);
+ const pulse=t>=HAND.s+2.6?3+1.5*Math.sin(t*6):0;
+ $('hand').style.boxShadow=`0 0 0 ${pulse}px rgba(176,124,255,.45)`;
+};
+
+window.ready=document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))));
+if(!location.search.includes('capture')){const t0=performance.now();window.ready.then(()=>{const loop=()=>{render((performance.now()-t0)/1000);requestAnimationFrame(loop)};loop();});}
+else render(0);
+</script>
+</body></html>

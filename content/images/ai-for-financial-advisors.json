@@ -1,0 +1,87 @@
+{
+ "images": [
+  {
+   "type": "cover",
+   "name": "cover",
+   "eyebrow": "AI Employees by industry · Finance",
+   "title": "*AI* for financial advisors",
+   "sub": "Meeting prep, paperwork and document chasing at advisory practices and mortgage brokerages, and what stays with the licensed person.",
+   "avatar": "ai-executive-assistant",
+   "series": "The AI Employee · unhired.io"
+  },
+  {
+   "type": "breakdown",
+   "name": "duties",
+   "title": "Advisors and mortgage brokers, *duty by duty*",
+   "rows": [
+    ["Review meeting prep", "Pulls account values, last year's notes and open items into an agenda.", "alone"],
+    ["Meeting follow-up", "Drafts the recap and task list from the advisor's notes. The advisor sends it.", "asks"],
+    ["Account and transfer forms", "Prefills, sends for signature and checks every page before the custodian sees it.", "reports"],
+    ["Mortgage documents", "Sends the list, checks each upload and asks again for what's missing.", "alone"],
+    ["File status and dates", "Answers \"where are we?\" and warns early on rate locks and closing dates.", "reports"],
+    ["Requests to move money", "Logs the request. A person verifies it by phone before anything happens.", "asks"]
+   ]
+  },
+  {
+   "type": "table",
+   "name": "by-practice",
+   "title": "Where the line sits, *by practice*",
+   "head": ["Practice", "The AI Employee handles", "It hands to the licensed person"],
+   "rows": [
+    ["Financial planning", "Agendas, data gathering, recap drafts, review booking", "The plan and every recommendation"],
+    ["Investment management", "Account forms, transfer tracking, statement requests", "Trades, allocations, moving money"],
+    ["Mortgage, purchase files", "Document lists, upload checks, status updates", "Rates, products, approval questions"],
+    ["Mortgage, refinances", "Past-client check-ins, updated documents", "Whether to refinance, and the terms"],
+    ["Any practice", "Scheduling, address changes, routine questions", "Complaints, life events, anyone who asks"]
+   ],
+   "source": "Examples. Every practice sets its own rules."
+  },
+  {
+   "type": "timeline",
+   "name": "monday",
+   "title": "A Monday at an *advisory practice*",
+   "avatar": "ai-executive-assistant",
+   "role": "AI Employee, client service",
+   "roleSub": "Reports to the lead advisor",
+   "rows": [
+    ["6:45 am", "Builds agendas for the week's four annual reviews from account values and last year's notes."],
+    ["7:30 am", "A rollover form came back not in good order. It sends the missing signature page to the spouse."],
+    ["8:15 am", "Sends a client last year's 1099 from the custodian's document vault."],
+    ["9:40 am", "A client emails asking to wire $40,000 to a new account. It goes to the advisor to verify by phone.", "you"],
+    ["11:00 am", "A review ends. It drafts the recap and three tasks from the advisor's notes for approval.", "you"],
+    ["1:30 pm", "Books nine clients whose annual reviews fall due next month."],
+    ["3:10 pm", "A client writes that her husband died last week. It flags the advisor and sends nothing itself.", "you"]
+   ],
+   "source": "Example day"
+  },
+  {
+   "type": "cost",
+   "name": "cost",
+   "eyebrow": "The cost",
+   "title": "What a support seat *costs*",
+   "suffix": " / yr",
+   "highlight": null,
+   "rows": [
+    ["Brokerage clerk, US median wage", 65750, "Operations seat at an advisory practice, May 2025."],
+    ["Brokerage clerk, with benefits and payroll taxes", 93900, "Wages are 70% of compensation."],
+    ["Loan interviewer or clerk, US median wage", 50020, "Processing seat at a mortgage brokerage, May 2025."],
+    ["Loan clerk, with benefits and payroll taxes", 71500, "Same 70% ratio."]
+   ],
+   "source": "Source: US Bureau of Labor Statistics, May 2025 wages and June 2026 ECEC"
+  },
+  {
+   "type": "flow",
+   "name": "setup",
+   "title": "How it *is set up* at a practice",
+   "steps": [
+    ["Read the rules that apply", "Home office AI policy, Regulation S-P or the Safeguards Rule, and the archiving setup."],
+    ["Map a month of tasks", "Tag each one: prep, paperwork, documents, status, service, advice."],
+    ["Write the paperwork rules", "A document list per loan type and a form checklist per custodian."],
+    ["Connect with limited access", "CRM, calendar, email and document portal. Read-only at the custodian."],
+    ["Write the handoff rules", "Advice, rates, money, complaints and life events go to a named person."],
+    ["Shadow for a few weeks", "It drafts every message while someone reads each one."],
+    ["Review the log every week", "Update it when custodians change forms or lenders change document rules."]
+   ]
+  }
+ ]
+}
