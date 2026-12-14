@@ -71,7 +71,7 @@ Every article must work for small and medium businesses across industries, never
 - [x] When an AI Employee should hand a conversation to a person (keyword: AI human handoff) → ai-human-handoff
 - [x] AI Inventory clerk: stock counts, reorder points and purchase orders (keyword: AI inventory management) → ai-inventory-management
 - [x] AI Employees for financial advisors and mortgage brokers (keyword: AI for financial advisors) → ai-for-financial-advisors
-- [ ] How to test an AI Employee before it talks to a customer (keyword: AI employee testing)
+- [x] How to test an AI Employee before it talks to a customer (keyword: AI employee testing) → ai-employee-testing
 - [ ] AI Purchasing assistant: quotes, purchase orders and supplier follow-up (keyword: AI purchasing assistant)
 - [ ] AI Employees for hotels and short-term rentals (keyword: AI for hotels)
 - [ ] AI Lead Qualification: who gets a call back first, and why (keyword: AI lead qualification)

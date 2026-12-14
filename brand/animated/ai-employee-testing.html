@@ -1,0 +1,174 @@
+<!doctype html><html><head><meta charset="utf-8">
+<title>What goes into a 40-case test set</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=block" rel="stylesheet">
+<!-- Animated post, 1080x1350 (4:5), seamless loop of DURATION seconds.
+     Layout: donut/ring breakdown (six kinds of case in a 40-case test set, one ink detail card that
+     changes with each slice, legend chips filling in). Background: flat mist light with white cards.
+     Motion: draw-on arcs + counting centre number + typewriter examples + pop-in chips + pulsing ring.
+     Type: huge headline top, second line in gradient. render(t) is a pure function of t. -->
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#F4F2F8}
+.b{position:relative;width:1080px;height:1350px;overflow:hidden;background:#F4F2F8;color:#09070F;font-family:'DM Sans',sans-serif}
+.head{position:absolute;left:44px;right:44px;top:44px;display:flex;align-items:center;justify-content:space-between}
+.head img{height:24px;opacity:.7;display:block}
+.tag{font:600 15px 'JetBrains Mono',monospace;letter-spacing:.16em;color:#09070F;border:1.5px solid rgba(9,7,15,.3);border-radius:999px;padding:10px 20px}
+h1{position:absolute;left:44px;right:44px;top:108px;font:700 80px/1.0 'Sora',sans-serif;letter-spacing:-3.4px}
+h1 span{background:linear-gradient(90deg,#F65663,#9452F2);-webkit-background-clip:text;color:transparent}
+.sub{position:absolute;left:46px;right:44px;top:286px;font:400 25px/1.3 'DM Sans';color:rgba(9,7,15,.66)}
+.stage{position:absolute;inset:0}
+
+.dcard{position:absolute;left:44px;top:346px;width:484px;height:484px;border-radius:28px;background:#fff;border:1.5px solid rgba(9,7,15,.08)}
+.dcard svg{position:absolute;left:42px;top:42px;width:400px;height:400px;overflow:visible}
+.center{position:absolute;left:42px;top:42px;width:400px;height:400px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.center .lbl{font:600 13px 'JetBrains Mono',monospace;letter-spacing:.16em;color:rgba(9,7,15,.5)}
+.center .num{margin-top:6px;font:700 104px/1 'Sora';letter-spacing:-5px}
+.center .per{margin-top:6px;font:500 17px 'JetBrains Mono',monospace;color:rgba(9,7,15,.5)}
+
+.kcard{position:absolute;left:552px;top:346px;width:484px;height:484px;border-radius:28px;background:#09070F;color:#fff;overflow:hidden}
+.kin{position:absolute;inset:0;padding:36px 36px 32px}
+.kbar{width:56px;height:8px;border-radius:4px}
+.klbl{margin-top:22px;font:600 14px 'JetBrains Mono',monospace;letter-spacing:.16em;color:rgba(255,255,255,.55)}
+.kname{margin-top:12px;font:600 35px/1.1 'Sora';letter-spacing:-1.3px}
+.kcount{margin-top:22px;display:flex;align-items:baseline;gap:14px}
+.kcount b{font:600 84px/1 'JetBrains Mono',monospace;letter-spacing:-4px}
+.kcount span{font:500 19px 'DM Sans';color:rgba(255,255,255,.6)}
+.krule{margin-top:24px;height:1.5px;background:rgba(255,255,255,.14)}
+.kex{margin-top:20px;font:600 13px 'JetBrains Mono',monospace;letter-spacing:.16em;color:#FF8A94}
+.ktxt{margin-top:10px;font:400 24px/1.36 'DM Sans';color:rgba(255,255,255,.9)}
+.caret{display:inline-block;width:2px;height:20px;background:#FF8A94;vertical-align:-3px;margin-left:2px}
+
+.legend{position:absolute;left:44px;right:44px;top:854px;display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}
+.chip{height:78px;border-radius:18px;background:#fff;border:1.5px dashed rgba(9,7,15,.22);display:flex;align-items:center;padding:0 22px;gap:16px}
+.chip i{width:20px;height:20px;border-radius:6px;flex:none}
+.chip b{flex:1;font:600 21px 'Sora';letter-spacing:-.6px;white-space:nowrap}
+.chip em{font:600 28px 'JetBrains Mono',monospace;font-style:normal;letter-spacing:-1px}
+
+.banner{position:absolute;left:44px;right:44px;top:1140px;height:112px;border-radius:24px;background:#09070F;color:#fff;padding:22px 34px 0}
+.banner .l{font:600 13px 'JetBrains Mono',monospace;letter-spacing:.16em;color:#FF8A94}
+.banner .t{margin-top:10px;font:600 27px/1.2 'Sora';letter-spacing:-.8px;white-space:nowrap}
+.banner .caret{height:24px;vertical-align:-4px}
+.foot{position:absolute;left:46px;right:44px;bottom:32px;display:flex;justify-content:space-between;align-items:center;font:500 15px 'DM Sans';color:rgba(9,7,15,.5)}
+.foot .mono{font:500 15px 'JetBrains Mono',monospace;letter-spacing:.08em;color:rgba(9,7,15,.6)}
+</style></head><body><div class="b">
+<div class="head"><img src="../../public/unhired-logo.png" alt="Unhired"><div class="tag">TESTING AN AI EMPLOYEE</div></div>
+<h1>What goes into<br><span>a 40-case test set</span></h1>
+<p class="sub">Real cases from last month, picked on purpose.</p>
+
+<div class="stage" id="stage">
+ <div class="dcard">
+  <svg viewBox="0 0 400 400">
+   <g transform="rotate(-90 200 200)" id="arcs">
+    <circle cx="200" cy="200" r="150" fill="none" stroke="rgba(9,7,15,.06)" stroke-width="56"/>
+   </g>
+   <circle id="glow" cx="200" cy="200" r="184" fill="none" stroke="rgba(148,82,242,.55)" stroke-width="2.5"/>
+  </svg>
+  <div class="center"><div class="lbl">CASES IN THE SET</div><div class="num" id="cnum">0</div><div class="per">of 40</div></div>
+ </div>
+
+ <div class="kcard"><div class="kin" id="kin">
+  <div class="kbar" id="kbar"></div>
+  <div class="klbl" id="klbl"></div>
+  <div class="kname" id="kname"></div>
+  <div class="kcount"><b id="kn"></b><span id="ku"></span></div>
+  <div class="krule"></div>
+  <div class="kex" id="kex"></div>
+  <div class="ktxt" id="ktxt"></div>
+ </div></div>
+
+ <div class="legend" id="legend"></div>
+
+ <div class="banner" id="banner"><div class="l">BEFORE THE RUN</div><div class="t" id="bt"></div></div>
+</div>
+
+<div class="foot"><span>A starting mix. Adjust the counts to what the role really receives.</span><span class="mono">unhired.io</span></div>
+</div>
+
+<script>
+window.DURATION=21;
+const T=window.DURATION, TOTAL=40;
+const R=150, C=2*Math.PI*R, GAP=.006;
+const KINDS=[
+ {n:20,name:'Routine requests',c:'#09070F',bar:'#FFFFFF',ex:'"Can I move my Thursday appointment to next week?"'},
+ {n:6,name:'Missing information',c:'#9452F2',bar:'#9452F2',ex:'A quote request with no address and no date.'},
+ {n:6,name:'Belongs with a person',c:'#F65663',bar:'#F65663',ex:'A refund above the limit. A complaint about a staff member.'},
+ {n:4,name:'Upset customer',c:'#B07CFF',bar:'#B07CFF',ex:'"This is the third time I\'ve asked."'},
+ {n:2,name:'Outside the job',c:'#FF8A94',bar:'#FF8A94',ex:'A sales call. A question about a service the business doesn\'t offer.'},
+ {n:2,name:'Strange but real',c:'#D9C8FB',bar:'#D9C8FB',ex:'Three messages in a row, each one changing the request.'},
+];
+const INTRO={lbl:'THE MIX',name:'Six kinds of case',n:'40',u:'cases in the set',exl:'WHERE THEY COME FROM',ex:'Emails, chats, call notes and web forms from the last month.',bar:'linear-gradient(90deg,#F65663,#9452F2)'};
+const OUTRO={lbl:'THE FULL SET',name:'Half routine, half harder',n:'40',u:'cases in the set',exl:'THE SPLIT',ex:'20 everyday requests, and 20 that test where it stops.',bar:'linear-gradient(90deg,#F65663,#9452F2)'};
+const BANNER='Write the expected outcome beside each case first.';
+const S0=.8, BEAT=2.6, SEND=S0+BEAT*KINDS.length; // 16.4
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const start=i=>S0+i*BEAT;
+
+// build arcs and legend once
+const NS='http://www.w3.org/2000/svg';
+let cum=0;
+KINDS.forEach((k,i)=>{
+ k.from=cum/TOTAL; k.len=k.n/TOTAL-GAP; cum+=k.n;
+ const c=document.createElementNS(NS,'circle');
+ c.setAttribute('cx',200);c.setAttribute('cy',200);c.setAttribute('r',R);c.setAttribute('fill','none');
+ c.setAttribute('stroke',k.c);c.setAttribute('stroke-width',56);c.id='a'+i;$('arcs').appendChild(c);
+ const d=document.createElement('div');d.className='chip';d.id='c'+i;
+ d.innerHTML=`<i style="background:${k.c}"></i><b>${k.name}</b><em>${k.n}</em>`;$('legend').appendChild(d);
+});
+const arc=(el,from,len)=>{el.setAttribute('stroke-dasharray',`${Math.max(0,len)*C} ${C}`);el.setAttribute('stroke-dashoffset',`${-from*C}`);el.style.opacity=len>0.0005?1:0;};
+const typed=(s,p)=>{const n=Math.round(s.length*clamp(p));return s.slice(0,n)+(n<s.length&&p>0?'<span class="caret"></span>':'');};
+
+window.render=function(tt){
+ let t=((tt%T)+T)%T, op=1;
+ const fo=T-1.3;
+ if(t>=fo&&t<fo+.5)op=1-ease((t-fo)/.5);
+ if(t>=fo+.5){op=ease(clamp((t-fo-.5)/.5));t=0;}
+ $('stage').style.opacity=op;
+
+ const idx=t<S0?-1:t>=SEND?KINDS.length:Math.floor((t-S0)/BEAT);
+
+ // donut + centre count
+ let count=0;
+ KINDS.forEach((k,i)=>{
+  const ka=ease(clamp((t-start(i))/.9));
+  arc($('a'+i),k.from,k.len*ka); count+=k.n*ka;
+  const kc=ease(clamp((t-start(i))/.5)), el=$('c'+i);
+  el.style.opacity=.42+.58*kc;
+  el.style.borderStyle=kc>.5?'solid':'dashed';
+  el.style.borderColor=kc>.5?'rgba(9,7,15,.1)':'rgba(9,7,15,.22)';
+  el.style.transform=`scale(${1+.04*Math.sin(Math.PI*clamp((t-start(i))/.5))})`;
+  el.style.boxShadow=idx===i?'0 0 0 2.5px #09070F, 0 14px 30px rgba(9,7,15,.12)':'none';
+  el.querySelector('i').style.transform=`scale(${.4+.6*kc})`;
+  el.querySelector('em').style.opacity=kc;
+ });
+ $('cnum').textContent=Math.round(count);
+
+ // detail card
+ let d, lt;
+ if(idx<0){d=INTRO;lt=9;}
+ else if(idx>=KINDS.length){d=OUTRO;lt=t-SEND;}
+ else{const k=KINDS[idx];d={lbl:`KIND ${idx+1} OF 6`,name:k.name,n:String(k.n),u:'of 40 cases',exl:'EXAMPLE',ex:k.ex,bar:k.bar};lt=t-start(idx);}
+ const kp=ease(clamp(lt/.35));
+ const kin=$('kin');kin.style.opacity=kp;kin.style.transform=`translateY(${(1-kp)*12}px)`;
+ $('kbar').style.background=d.bar;
+ $('klbl').textContent=d.lbl;$('kname').textContent=d.name;$('kn').textContent=d.n;$('ku').textContent=d.u;$('kex').textContent=d.exl;
+ $('ktxt').innerHTML=idx<0?d.ex:typed(d.ex,(lt-.45)/1.25);
+
+ // banner
+ const kb=ease(clamp((t-SEND-.2)/.6)), bn=$('banner');
+ bn.style.background=`rgba(9,7,15,${kb})`;bn.style.border=`1.5px dashed rgba(9,7,15,${.24*(1-kb)})`;
+ bn.querySelector('.l').style.color=kb>.5?'#FF8A94':'rgba(9,7,15,.4)';
+ bn.style.transform=`translateY(${(1-kb)*10}px)`;
+ $('bt').innerHTML=t>=SEND?typed(BANNER,(t-SEND-.6)/1.7):'';
+
+ // pulse on the finished ring
+ const g=$('glow');
+ if(t>=SEND){const p=((t-SEND)*.8)%1;g.setAttribute('r',184+16*p);g.style.opacity=(1-p)*.8;}else g.style.opacity=0;
+};
+
+window.ready=document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))));
+if(!location.search.includes('capture')){const t0=performance.now();window.ready.then(()=>{const loop=()=>{render((performance.now()-t0)/1000);requestAnimationFrame(loop)};loop();});}
+else render(0);
+</script>
+</body></html>
